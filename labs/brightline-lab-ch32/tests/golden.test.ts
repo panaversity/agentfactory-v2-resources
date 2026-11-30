@@ -1,4 +1,4 @@
-// Lab 32 answer key, Task 5: the five golden questions on the model named in MODEL.
+// Lab 32, Task 5: the five golden questions on the model named in MODEL.
 // Run: npm run golden                 (recorded Claude Haiku 5.5)
 //      MODEL=economy npm run golden   (recorded Qwen 3.7 Flash)
 import { env } from "cloudflare:test";
