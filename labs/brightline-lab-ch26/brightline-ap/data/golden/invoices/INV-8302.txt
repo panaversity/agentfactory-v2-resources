@@ -1,0 +1,9 @@
+Buckeye Janitorial Supply | Invoice INV-8302
+
+Date: 02/16/2027    Terms: Net 15    PO: PO-7002
+Bill to: Brightline Wholesale Supply, Accounts Payable    Vendor no.: V002
+
+Goods and services per purchase order PO-7002     $575.58
+Amount before tax                          $575.58
+Sales tax, 7.5%                             $43.17
+Invoice total                              $618.75

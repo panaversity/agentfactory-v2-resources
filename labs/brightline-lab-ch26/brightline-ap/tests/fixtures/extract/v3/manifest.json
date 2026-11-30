@@ -1,0 +1,10 @@
+{
+  "recorded": false,
+  "name": "extract-v3",
+  "commit": null,
+  "recorded_on": null,
+  "extraction": { "model": null, "prompt": "prompts/extract-invoice.v3.md" },
+  "judge": null,
+  "prices": null,
+  "note": "TODO(run): not recorded yet. The 16 extraction cases under the enforced schema go here, each a two-request exchange."
+}

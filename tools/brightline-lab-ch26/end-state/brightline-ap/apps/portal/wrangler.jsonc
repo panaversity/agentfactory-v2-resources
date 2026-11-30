@@ -1,0 +1,79 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // The AP portal (Lab 23), as the lab's tasks leave it. Only its staging and matrix Workers are deployed in this lab:
+  // `npm run deploy:staging` in apps/portal/ publishes brightline-portal-staging (Task 10a), and the
+  // matrix copy, brightline-portal-matrix, is deployed with each planted bug (Task 12b).
+  // Production is an extension: Task 21 writes it up in docs/deploy.md, and this lab does not run it.
+  "name": "brightline-portal",
+  "main": "src/index.ts",
+  // The extraction prompt is bundled as text (Lab 24, Task 2): src/index.ts imports prompts/extract-invoice.v3.md,
+  // and the full schema as JSON (Lab 25, Task 3).
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  // Settings, not secrets. Replace "your-subdomain" with your workers.dev subdomain, from docs/addresses.md.
+  // AP_ISSUER is the sign-in server's issuer, AP_RESOURCE the connector's address (every access token's aud).
+  "vars": {
+    "AP_ISSUER": "https://brightline-auth.your-subdomain.workers.dev/api/auth",
+    "AP_RESOURCE": "https://brightline-ap-ts.your-subdomain.workers.dev/mcp",
+    "PORTAL_URL": "https://brightline-portal.your-subdomain.workers.dev"
+    // No LAB_TODAY here: in production the portal uses the real date (Task 10b).
+  },
+  // The sign-in server, through a service binding: a Worker cannot fetch another of the same account by its
+  // workers.dev address. The portal sends its token requests through env.AUTH.fetch (src/sign-in.ts).
+  "services": [{ "binding": "AUTH", "service": "brightline-auth" }],
+  // Secrets, never here: you set them with `npx wrangler secret put <NAME> --env staging` in apps/portal/,
+  // pasting each value at the prompt (Tasks 9, 10a and 17 say where each comes from). Agents may not run that command.
+  "env": {
+    "staging": {
+      "workers_dev": true,
+      "preview_urls": false,
+      "observability": { "enabled": true, "head_sampling_rate": 1 },
+      "vars": {
+        "AP_ISSUER": "https://brightline-auth-staging.your-subdomain.workers.dev/api/auth",
+        "AP_RESOURCE": "https://brightline-ap-ts-staging.your-subdomain.workers.dev/mcp",
+        "PORTAL_URL": "https://brightline-portal-staging.your-subdomain.workers.dev",
+        // The lab's date, which starts every question (Task 10b), and which copy this is (Task 17's webhook_debug).
+        "LAB_TODAY": "Monday, April 5, 2027",
+        "PORTAL_ENV": "staging",
+        // The model the extraction step calls (Lab 24, Task 2): the worker's model, as src/sdk/config.json has it.
+        "EXTRACT_MODEL": "claude-sonnet-5-5"
+      },
+      // AUTH is the sign-in server's public entry. AUTH_INTERNAL is its private one, for GET /internal/membership:
+      // a named entrypoint, which only a service binding can reach, never the internet (Task 9).
+      "services": [
+        { "binding": "AUTH", "service": "brightline-auth-staging" },
+        { "binding": "AUTH_INTERNAL", "service": "brightline-auth-staging", "entrypoint": "Internal" }
+      ],
+      // The portal's own D1 database, for its tables (never the sign-in server's). Replace the id with the one
+      // `npx wrangler d1 create brightline-portal-staging` printed. It is not a secret (Task 9).
+      "d1_databases": [{ "binding": "DB", "database_name": "brightline-portal-staging", "database_id": "REPLACE-WITH-PORTAL-STAGING-DATABASE-ID", "migrations_dir": "migrations" }],
+      // The hourly reconcile job (Task 17), and the extraction step at 11:00 UTC on working days, which is
+      // 7:00 a.m. in New York in summer time, ten minutes before the 7:10 triage (Lab 24, Task 2).
+      "triggers": { "crons": ["0 * * * *", "0 11 * * MON-FRI"] }
+    },
+    "matrix": {
+      // The session matrix's own copy (Task 12): the same code, against staging's sign-in server and connector.
+      "workers_dev": true,
+      "preview_urls": false,
+      "observability": { "enabled": true, "head_sampling_rate": 1 },
+      "vars": {
+        "AP_ISSUER": "https://brightline-auth-staging.your-subdomain.workers.dev/api/auth",
+        "AP_RESOURCE": "https://brightline-ap-ts-staging.your-subdomain.workers.dev/mcp",
+        "PORTAL_URL": "https://brightline-portal-matrix.your-subdomain.workers.dev",
+        "LAB_TODAY": "Monday, April 5, 2027",
+        "PORTAL_ENV": "matrix"
+      },
+      "services": [
+        { "binding": "AUTH", "service": "brightline-auth-staging" },
+        { "binding": "AUTH_INTERNAL", "service": "brightline-auth-staging", "entrypoint": "Internal" }
+      ],
+      // The same D1 database as staging: the matrix copy works on staging's portal tables. It has no cron
+      // trigger, so the reconcile runs once, from the staging copy.
+      // Its secrets are staging's, which you set once with --env matrix (Task 12b).
+      "d1_databases": [{ "binding": "DB", "database_name": "brightline-portal-staging", "database_id": "REPLACE-WITH-PORTAL-STAGING-DATABASE-ID", "migrations_dir": "migrations" }]
+    }
+  }
+}

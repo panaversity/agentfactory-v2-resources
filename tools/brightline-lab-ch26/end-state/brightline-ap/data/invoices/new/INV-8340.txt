@@ -1,0 +1,14 @@
+Midwest Packaging Co.
+Invoice INV-8340
+Terms: Net 30 days
+
+Issued: 16 April 2027
+Bill to: Brightline Wholesale Supply, Accounts Payable
+Vendor number: V001 (our number in your vendor list)
+Purchase order: none given
+
+Goods and services, no purchase order given   $2,480.00
+
+Net amount                               $2,480.00
+Sales tax (7.5%)                           $186.00
+Balance due                              $2,666.00

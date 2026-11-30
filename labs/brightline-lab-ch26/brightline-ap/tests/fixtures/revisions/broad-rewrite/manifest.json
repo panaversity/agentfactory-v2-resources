@@ -1,0 +1,10 @@
+{
+  "recorded": false,
+  "name": "broad-rewrite",
+  "commit": null,
+  "recorded_on": null,
+  "extraction": { "model": null, "prompt": "tests/fixtures/revisions/broad-rewrite/extract-invoice.broad.md" },
+  "judge": null,
+  "prices": null,
+  "note": "TODO(run): not recorded yet. The rewrite, its diff and its 15 answers are not in this folder."
+}

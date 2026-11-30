@@ -1,0 +1,2 @@
+- For a vendor's terms, ask the vendor-lookup subagent, by vendor id. Never call find_vendor yourself.
+- You still write each decision to the progress file yourself, with the terms the subagent returned.
