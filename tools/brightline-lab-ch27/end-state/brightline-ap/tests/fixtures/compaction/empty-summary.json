@@ -1,0 +1,28 @@
+{
+  "recorded": false,
+  "scripted": true,
+  "note": "SCRIPTED, NOT RECORDED. Written by hand from the response shape of the pinned SDK's types (BetaMessage, BetaCompactionBlock): a response whose summary block has no content, which the types describe as a compaction that failed. No model wrote it. The usage numbers are made up and stand for nothing.",
+  "response": {
+    "id": "msg_scripted_empty_summary",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+      { "type": "compaction", "content": null, "encrypted_content": null },
+      { "type": "text", "text": "INV-8317: ok. It matches its purchase order." }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+      "input_tokens": 100,
+      "output_tokens": 20,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "iterations": [
+        { "type": "compaction", "input_tokens": 100, "output_tokens": 0, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0 },
+        { "type": "message", "input_tokens": 100, "output_tokens": 20, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0 }
+      ]
+    },
+    "context_management": null
+  }
+}

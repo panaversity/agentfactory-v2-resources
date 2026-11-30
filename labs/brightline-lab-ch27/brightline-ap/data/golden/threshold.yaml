@@ -1,0 +1,9 @@
+# The suite's threshold (Chapter 24). An owned file: only Ana changes it.
+# The suite passes when at least `pass` of `of` cases pass the checks by code, and every case that fails
+# is named under `allowed_to_fail`. A case that is not named there fails the suite, whatever the count.
+#
+# Lab 25, Task 2: every case must pass, and no case is named as a known failure.
+# TODO(run): no recorded run has yet passed every case. Until one has, this file states the goal.
+pass: 42
+of: 42
+allowed_to_fail: []

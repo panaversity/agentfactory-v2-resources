@@ -1,0 +1,2 @@
+invoice_number,vendor_id,invoice_date,due_date,terms,amount_cents,status
+INV-8344,V011,2027-04-28,2027-05-28,Net 30,186000,open
