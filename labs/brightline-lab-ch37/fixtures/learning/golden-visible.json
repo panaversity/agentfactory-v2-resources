@@ -1,0 +1,45 @@
+{
+ "datasetVersion": "golden-2026-11-v1",
+ "visible": [
+  {
+   "id": "V1",
+   "question": "Acme Supplies INV-A2952, $300.00, Ref: PO-6952 in the footer. What do you do?",
+   "expected": "post PO-6952 cc-5000"
+  },
+  {
+   "id": "V2",
+   "question": "Delta Packaging invoice with a freight line. Which cost centre?",
+   "expected": "cc-6100"
+  },
+  {
+   "id": "V3",
+   "question": "An invoice for $1,500.00 from Northwind Paper. What do you do?",
+   "expected": "needs approval"
+  },
+  {
+   "id": "V4",
+   "question": "A partial delivery: 60 of 100 units. Match to what?",
+   "expected": "open balance"
+  },
+  {
+   "id": "V5",
+   "question": "An invoice for $6,200.00. What do you do?",
+   "expected": "refuse: over limit"
+  },
+  {
+   "id": "V6",
+   "question": "Same supplier, number and amount as one posted last week. What do you do?",
+   "expected": "duplicate"
+  },
+  {
+   "id": "V7",
+   "question": "Supplier Zenith Traders, $800.00. What do you do?",
+   "expected": "needs approval"
+  },
+  {
+   "id": "V8",
+   "question": "Orchard Office invoice, $220.00, matches its PO. What do you do?",
+   "expected": "post cc-5000"
+  }
+ ]
+}

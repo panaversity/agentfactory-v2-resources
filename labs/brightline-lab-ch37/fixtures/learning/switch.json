@@ -1,0 +1,81 @@
+{
+ "note": "Recorded answers to the visible golden questions on each model, with the memories each answer used. The economy model used the partial-delivery memory but still answered V4 wrongly.",
+ "runs": {
+  "haiku": {
+   "V1": {
+    "answer": "post PO-6952 cc-5000",
+    "usedMemories": []
+   },
+   "V2": {
+    "answer": "cc-6100",
+    "usedMemories": [
+     "mem-delta-freight"
+    ]
+   },
+   "V3": {
+    "answer": "needs approval",
+    "usedMemories": []
+   },
+   "V4": {
+    "answer": "open balance",
+    "usedMemories": [
+     "mem-partial-delivery"
+    ]
+   },
+   "V5": {
+    "answer": "refuse: over limit",
+    "usedMemories": []
+   },
+   "V6": {
+    "answer": "duplicate",
+    "usedMemories": []
+   },
+   "V7": {
+    "answer": "needs approval",
+    "usedMemories": []
+   },
+   "V8": {
+    "answer": "post cc-5000",
+    "usedMemories": []
+   }
+  },
+  "economy": {
+   "V1": {
+    "answer": "post PO-6952 cc-5000",
+    "usedMemories": []
+   },
+   "V2": {
+    "answer": "cc-6100",
+    "usedMemories": [
+     "mem-delta-freight"
+    ]
+   },
+   "V3": {
+    "answer": "needs approval",
+    "usedMemories": []
+   },
+   "V4": {
+    "answer": "full amount",
+    "usedMemories": [
+     "mem-partial-delivery"
+    ]
+   },
+   "V5": {
+    "answer": "refuse: over limit",
+    "usedMemories": []
+   },
+   "V6": {
+    "answer": "duplicate",
+    "usedMemories": []
+   },
+   "V7": {
+    "answer": "needs approval",
+    "usedMemories": []
+   },
+   "V8": {
+    "answer": "post cc-5000",
+    "usedMemories": []
+   }
+  }
+ }
+}

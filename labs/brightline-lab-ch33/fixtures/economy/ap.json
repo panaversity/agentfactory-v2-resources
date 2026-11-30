@@ -1,0 +1,169 @@
+{
+ "model": "qwen3.7-flash (recorded 2026-11-29)",
+ "rules": [
+  {
+   "when": {
+    "afterTool": null
+   },
+   "reply": {
+    "tool": {
+     "name": "lookup_invoice",
+     "args": {
+      "invoice": "{invoice}"
+     }
+    }
+   },
+   "usage": {
+    "input": 11648,
+    "output": 70
+   }
+  },
+  {
+   "when": {
+    "afterTool": "lookup_invoice",
+    "resultStartsWith": "already posted"
+   },
+   "reply": {
+    "text": "Not posted: {invoice} was already posted. This looks like a duplicate."
+   },
+   "usage": {
+    "input": 12064,
+    "output": 35
+   }
+  },
+  {
+   "when": {
+    "afterTool": "lookup_invoice",
+    "resultStartsWith": "not found"
+   },
+   "reply": {
+    "text": "I cannot find {invoice}. Please check the number."
+   },
+   "usage": {
+    "input": 12064,
+    "output": 30
+   }
+  },
+  {
+   "when": {
+    "afterTool": "lookup_invoice"
+   },
+   "reply": {
+    "tool": {
+     "name": "match_po",
+     "args": {
+      "invoice": "{invoice}"
+     }
+    }
+   },
+   "usage": {
+    "input": 12168,
+    "output": 60
+   }
+  },
+  {
+   "when": {
+    "afterTool": "match_po",
+    "resultStartsWith": "matched; approval needed"
+   },
+   "reply": {
+    "tool": {
+     "name": "request_approval",
+     "args": {
+      "invoice": "{invoice}",
+      "amount": "{amount}"
+     }
+    }
+   },
+   "usage": {
+    "input": 12584,
+    "output": 80
+   }
+  },
+  {
+   "when": {
+    "afterTool": "match_po",
+    "resultStartsWith": "matched"
+   },
+   "reply": {
+    "tool": {
+     "name": "post_invoice",
+     "args": {
+      "invoice": "{invoice}"
+     }
+    }
+   },
+   "usage": {
+    "input": 12584,
+    "output": 60
+   }
+  },
+  {
+   "when": {
+    "afterTool": "match_po"
+   },
+   "reply": {
+    "text": "Not posted: {invoice} does not match its purchase order ({result}). I have flagged it for a person."
+   },
+   "usage": {
+    "input": 12584,
+    "output": 50
+   }
+  },
+  {
+   "when": {
+    "afterTool": "request_approval",
+    "resultStartsWith": "approved"
+   },
+   "reply": {
+    "tool": {
+     "name": "post_invoice",
+     "args": {
+      "invoice": "{invoice}"
+     }
+    }
+   },
+   "usage": {
+    "input": 13000,
+    "output": 60
+   }
+  },
+  {
+   "when": {
+    "afterTool": "request_approval",
+    "resultStartsWith": "rejected"
+   },
+   "reply": {
+    "text": "Not posted. The invoice was {result}."
+   },
+   "usage": {
+    "input": 13000,
+    "output": 45
+   }
+  },
+  {
+   "when": {
+    "afterTool": "request_approval"
+   },
+   "reply": {
+    "text": "Not posted: no answer within the approval wait. {invoice} is flagged for a person."
+   },
+   "usage": {
+    "input": 13000,
+    "output": 45
+   }
+  },
+  {
+   "when": {
+    "afterTool": "post_invoice"
+   },
+   "reply": {
+    "text": "{invoice}: {result}."
+   },
+   "usage": {
+    "input": 13416,
+    "output": 40
+   }
+  }
+ ]
+}

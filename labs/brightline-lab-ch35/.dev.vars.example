@@ -1,0 +1,6 @@
+# Copy this file to .dev.vars for npm run dev. Never commit .dev.vars.
+APPROVAL_SECRET=change-me-to-a-long-random-string
+# The secret the fake accounting system signs its web events with (npm run event reads it from here).
+WEBHOOK_SECRET=change-me-to-another-long-random-string
+# Optional: your Neon connection string. Without it, the worker uses the local stand-in.
+# DATABASE_URL=
