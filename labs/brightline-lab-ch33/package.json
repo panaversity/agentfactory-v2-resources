@@ -1,0 +1,30 @@
+{
+  "name": "brightline-lab-ch33",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "golden": "vitest run tests/golden.test.ts",
+    "batch": "vitest run tests/batch.test.ts --disableConsoleIntercept",
+    "dev": "wrangler dev --local",
+    "send": "node scripts/send.mjs",
+    "crash": "node scripts/crash.mjs",
+    "ledger": "node scripts/ledger.mjs",
+    "advance": "node scripts/advance.mjs",
+    "batch:live": "node scripts/batch-50.mjs"
+  },
+  "dependencies": {
+    "@earendil-works/pi-durable": "1.6.1",
+    "@neondatabase/serverless": "^1.2.2",
+    "@openai/agents": "^0.22.0",
+    "agents": "0.34.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.1",
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.12",
+    "wrangler": "4.169.1"
+  }
+}

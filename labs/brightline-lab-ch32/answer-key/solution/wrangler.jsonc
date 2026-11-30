@@ -1,0 +1,14 @@
+{
+  "name": "brightline-ap-lab-32",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": { "bindings": [
+    { "name": "AP_WORKER", "class_name": "ApWorker" },
+    { "name": "SDK_WORKER", "class_name": "SdkWorker" },
+    { "name": "SDK_DURABLE", "class_name": "DurableSdkWorker" },
+    { "name": "LEDGER", "class_name": "Ledger" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ApWorker", "SdkWorker", "DurableSdkWorker", "Ledger"] }],
+  "vars": { "MODEL": "haiku" }
+}

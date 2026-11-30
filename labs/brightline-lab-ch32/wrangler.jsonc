@@ -1,0 +1,16 @@
+{
+  "name": "brightline-ap-lab-32",
+  // src/index.ts ships with the lab. It exports ApWorker from src/pi-worker.ts (Task 2)
+  // and SdkWorker from src/sdk-worker.ts (Task 3), which you build.
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": { "bindings": [
+    { "name": "AP_WORKER", "class_name": "ApWorker" },   // Task 2: the Pi Durable worker
+    { "name": "SDK_WORKER", "class_name": "SdkWorker" },  // Task 3: the OpenAI Agents SDK worker
+    { "name": "LEDGER", "class_name": "Ledger" }          // the test ledger (src/ledger.ts)
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ApWorker", "SdkWorker", "Ledger"] }],
+  // MODEL picks the recorded answers: "haiku" or "economy".
+  "vars": { "MODEL": "haiku" }
+}

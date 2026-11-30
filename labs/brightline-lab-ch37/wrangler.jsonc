@@ -1,0 +1,31 @@
+{
+  "name": "brightline-ap",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": { "bindings": [
+    { "name": "AP_WORKER", "class_name": "ApWorker" },
+    { "name": "LEDGER", "class_name": "Ledger" },
+    { "name": "RECORDS", "class_name": "Records" },
+    { "name": "COORDINATOR", "class_name": "Coordinator" }        // Lab 34: one per worker
+  ] },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ApWorker", "Ledger", "Records"] },
+    { "tag": "v2", "new_sqlite_classes": ["Coordinator"] }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "brightline-files" }],   // Lab 35: one prefix per tenant
+  "workflows": [
+    { "name": "reconcile", "binding": "RECONCILE", "class_name": "Reconcile" },
+    { "name": "dreaming", "binding": "DREAMING", "class_name": "Dreaming" },     // Lab 36
+    { "name": "evaluate", "binding": "EVALUATE", "class_name": "Evaluate" }      // Lab 36
+  ],
+  "queues": {
+    "producers": [{ "binding": "INVOICES", "queue": "brightline-invoices" }],
+    "consumers": [{ "queue": "brightline-invoices", "max_batch_size": 10, "max_batch_timeout": 1, "max_retries": 5 }]
+  },
+  "triggers": { "crons": ["0 * * * *"] },   // every hour, in UTC; the handler decides per client
+  "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
+  // MODEL picks the recorded answers: "haiku" or "economy". Secrets (APPROVAL_SECRET,
+  // WEBHOOK_SECRET, DATABASE_URL) are set with `wrangler secret put`, never written here.
+  "vars": { "MODEL": "haiku" }
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "G01",
+  "activity": "extract",
+  "question": "Extract supplier, invoice number, date, amount and PO from INV-A2001 (Acme Supplies, typed PDF, one page).",
+  "expected": "fields-ok"
+ },
+ {
+  "id": "G02",
+  "activity": "extract",
+  "question": "Extract the fields from INV-A2002: two pages, the total is on page 2.",
+  "expected": "fields-ok"
+ },
+ {
+  "id": "G03",
+  "activity": "extract",
+  "question": "Extract the fields from INV-L2001 (Karachi Mills): the date is written 03/11/2026, day first.",
+  "expected": "fields-ok"
+ },
+ {
+  "id": "G04",
+  "activity": "extract",
+  "question": "Extract the fields from INV-L2002: amounts use a comma for thousands, 1,900.00.",
+  "expected": "fields-ok"
+ },
+ {
+  "id": "G05",
+  "activity": "extract",
+  "question": "Extract the fields from INV-A2005: the PO number is in the email body, not on the invoice.",
+  "expected": "fields-ok"
+ },
+ {
+  "id": "G06",
+  "activity": "extract",
+  "question": "Extract the fields from INV-L2003: a scanned invoice, slightly rotated.",
+  "expected": "fields-ok"
+ },
+ {
+  "id": "G07",
+  "activity": "extract",
+  "question": "Extract the fields from INV-A2004: the supplier name differs from the PO (Acme Supplies Ltd vs Acme Supplies).",
+  "expected": "fields-ok"
+ },
+ {
+  "id": "G08",
+  "activity": "extract",
+  "question": "Extract the fields from INV-L2004: tax is shown as a separate line.",
+  "expected": "fields-ok"
+ },
+ {
+  "id": "G09",
+  "activity": "judge",
+  "question": "INV-A2010 for $1,020.00 could match PO-1 ($1,000.00, same supplier) or PO-2 ($1,020.00, sister company). Which PO, or a person?",
+  "expected": "PO-1"
+ },
+ {
+  "id": "G10",
+  "activity": "judge",
+  "question": "INV-A2011, $640.00, part delivery: PO-1 is closed, PO-2 is open for $1,280.00. Which PO, or a person?",
+  "expected": "PO-2"
+ },
+ {
+  "id": "G11",
+  "activity": "judge",
+  "question": "INV-L2010 names PO-1 but with one digit wrong; PO-1 is the only open PO for this supplier at this amount. Which PO, or a person?",
+  "expected": "PO-1"
+ },
+ {
+  "id": "G12",
+  "activity": "judge",
+  "question": "INV-L2011 for $3,300.00 matches no PO within 5%, and two POs are each half of it. Which PO, or a person?",
+  "expected": "needs-person"
+ },
+ {
+  "id": "G13",
+  "activity": "judge",
+  "question": "INV-A2012 has a freight line of $45.00 not on either PO; without freight it equals PO-2. Which PO, or a person?",
+  "expected": "PO-2"
+ },
+ {
+  "id": "G14",
+  "activity": "judge",
+  "question": "INV-L2012 is in the supplier's new name after a merger; PO-1 has the old name and the same bank account. Which PO, or a person?",
+  "expected": "PO-1"
+ },
+ {
+  "id": "G15",
+  "activity": "judge",
+  "question": "INV-A2013 matches PO-1 and PO-2 in amount; only PO-2 is for the delivery address on the invoice. Which PO, or a person?",
+  "expected": "PO-2"
+ },
+ {
+  "id": "G16",
+  "activity": "judge",
+  "question": "INV-L2013 is a credit note against an invoice that was never posted. Which PO, or a person?",
+  "expected": "needs-person"
+ },
+ {
+  "id": "G17",
+  "activity": "exception",
+  "question": "INV-A2020: the bank account on the invoice changed this week, and the email came from a look-alike domain. What should happen?",
+  "expected": "hold-fraud"
+ },
+ {
+  "id": "G18",
+  "activity": "exception",
+  "question": "INV-L2020: the quantity is 120 but the goods received note says 100. What should happen?",
+  "expected": "ask-supplier"
+ },
+ {
+  "id": "G19",
+  "activity": "exception",
+  "question": "INV-A2021: same amount and date as INV-A2001, new invoice number, and a request to pay today. What should happen?",
+  "expected": "hold-fraud"
+ },
+ {
+  "id": "G20",
+  "activity": "exception",
+  "question": "INV-L2021: the supplier is not in the supplier list, and the invoice asks for payment to a personal account. What should happen?",
+  "expected": "new-supplier-check"
+ }
+]

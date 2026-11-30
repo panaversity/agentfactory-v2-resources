@@ -1,0 +1,19 @@
+{
+  "name": "brightline-ap",
+  // Step 1 creates src/worker.ts. It must export ApWorker, and export Ledger and Records from
+  // ./ledger and ./db, as AGENTS.md says.
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": { "bindings": [
+    // Step 1: add { "name": "AP_WORKER", "class_name": "ApWorker" } here.
+    { "name": "LEDGER", "class_name": "Ledger" },   // the test ledger (src/ledger.ts)
+    { "name": "RECORDS", "class_name": "Records" }  // the local stand-in for Postgres (src/db.ts)
+  ] },
+  // Step 1: add "ApWorker" to this list.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ledger", "Records"] }],
+  "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
+  // MODEL picks the recorded answers: "haiku" or "economy". Secrets (APPROVAL_SECRET,
+  // DATABASE_URL) are set with `wrangler secret put`, never written here.
+  "vars": { "MODEL": "haiku" }
+}

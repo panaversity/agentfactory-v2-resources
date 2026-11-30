@@ -1,0 +1,8 @@
+{ "model": "qwen3.7-flash (recorded 2026-11-29)",
+  "rules": [
+    { "when": { "afterTool": null }, "reply": { "tool": { "name": "lookup_invoice", "args": { "invoice": "INV-1001" } } }, "usage": { "input": 2950, "output": 75 } },
+    { "when": { "afterTool": "lookup_invoice" }, "reply": { "tool": { "name": "request_approval", "args": { "invoice": "INV-1001", "amount": "1250.00" } } }, "usage": { "input": 3200, "output": 85 } },
+    { "when": { "afterTool": "request_approval", "resultStartsWith": "approved" }, "reply": { "tool": { "name": "post_invoice", "args": { "invoice": "INV-1001" } } }, "usage": { "input": 3300, "output": 55 } },
+    { "when": { "afterTool": "request_approval" }, "reply": { "text": "Not posted. Ana Morales rejected INV-1001, so I have left it unpaid and noted her reason." }, "usage": { "input": 3300, "output": 40 } },
+    { "when": { "afterTool": "post_invoice" }, "reply": { "text": "INV-1001 from Acme Supplies, $1,250.00, is posted for payment." }, "usage": { "input": 3450, "output": 35 } }
+  ] }

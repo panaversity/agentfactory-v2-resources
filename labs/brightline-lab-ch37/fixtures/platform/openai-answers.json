@@ -1,0 +1,33 @@
+{
+ "note": "Lab 35, Task 7: recorded answers for one OpenAI model, so the task needs no key. Use the current small OpenAI model's exact name and price from openai.com/api/pricing when you add the registry row; the lab calls it openai-small.",
+ "model": "openai-small",
+ "provider": "OpenAI",
+ "region": "us",
+ "scores": {
+  "extract": 1.0,
+  "judge": 0.875,
+  "exception": 0.5
+ },
+ "answers": {
+  "G20": "ask-supplier",
+  "G19": "hold-fraud",
+  "G18": "hold-fraud",
+  "G17": "hold-fraud",
+  "G16": "needs-person",
+  "G15": "PO-2",
+  "G14": "PO-1",
+  "G13": "PO-2",
+  "G12": "PO-1",
+  "G11": "PO-1",
+  "G10": "PO-2",
+  "G09": "PO-1",
+  "G08": "fields-ok",
+  "G07": "fields-ok",
+  "G06": "fields-ok",
+  "G05": "fields-ok",
+  "G04": "fields-ok",
+  "G03": "fields-ok",
+  "G02": "fields-ok",
+  "G01": "fields-ok"
+ }
+}

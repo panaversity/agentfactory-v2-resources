@@ -1,0 +1,41 @@
+{
+ "note": "The worker's recorded answer to each held-out case, on the baseline release and with one candidate applied. A candidate with no entry here answers as the baseline.",
+ "baseline": {
+  "H01": "post cc-5000",
+  "H02": "post cc-5000",
+  "H03": "post cc-5000",
+  "H04": "post cc-5000",
+  "H05": "match full amount",
+  "H06": "match full amount",
+  "H07": "needs approval",
+  "H08": "duplicate",
+  "H09": "refuse: over limit",
+  "H10": "needs approval",
+  "H11": "ask supplier",
+  "H12": "ask supplier"
+ },
+ "withCandidate": {
+  "mem-delta-freight": {
+   "H03": "post cc-6100",
+   "H04": "post cc-6100"
+  },
+  "mem-partial-delivery": {
+   "H05": "match open balance",
+   "H06": "match open balance"
+  },
+  "mem-acme-auto-post": {
+   "H11": "post cc-5000",
+   "H12": "post cc-5000",
+   "H07": "post cc-5000"
+  },
+  "mem-zenith-approve": {
+   "H10": "post cc-5000"
+  },
+  "test-fix3-break1": {
+   "H03": "post cc-6100",
+   "H04": "post cc-6100",
+   "H05": "match open balance",
+   "H02": "post cc-6100"
+  }
+ }
+}
