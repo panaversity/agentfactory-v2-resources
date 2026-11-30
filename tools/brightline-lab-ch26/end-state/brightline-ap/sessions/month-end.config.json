@@ -33,9 +33,9 @@
   "clearing": {
     "beta": "context-management-2025-06-27",
     "type": "clear_tool_uses_20250919",
-    "trigger_tokens": 20000,
+    "trigger_tokens": 8000,
     "keep_tool_uses": 3,
-    "clear_at_least_tokens": 5000,
+    "clear_at_least_tokens": 2000,
     "exclude_tools": [
       "memory"
     ]

@@ -6,6 +6,8 @@
 //   memory      Task 2: the memory tool, served by src/loop/memory.ts from one person's folder
 //   clearing    Task 3: the API clears old tool results from what the model sees. Your own copy is never cut
 //   summary.instructions_file   Task 4: the summary's instructions, in your words
+//   find_vendor_fields          Task 4: "none" sends each find_vendor call with no fields, so it returns every
+//                               field as on Friday, and the long AP notes fill the window to the summary's trigger
 //   after_summary               Task 4: what puts the progress file back in the window after a summary
 // A summary block that comes back with no content is recorded, and your own copy stays as it was.
 // The whole conversation still goes with every request, and this file owns it (21.5).
@@ -39,6 +41,9 @@ export type SessionConfig = {
   /** Task 4. "send_progress_file": when a summary block arrives, this loop adds the progress file's text to
    *  the next user turn. "none": nothing is added, and the instructions must tell the worker to view the file. */
   after_summary?: "send_progress_file" | "none";
+  /** Task 4. "none": this loop removes `fields` from each find_vendor call before it runs, so the tool returns
+   *  every field, as on Friday. "as_asked", or left out: the call runs as the model wrote it. */
+  find_vendor_fields?: "as_asked" | "none";
 };
 
 export function loadSessionConfig(path = "sessions/month-end.config.json"): SessionConfig {
@@ -86,6 +91,13 @@ export interface SessionResult {
 }
 
 export const traceText = (lines: SessionResult["lines"]) => lines.map((l) => JSON.stringify(l)).join("\n") + "\n";
+
+/** A tool call's input as this loop runs it. With find_vendor_fields "none", find_vendor goes with no fields. */
+export function toolInput(c: SessionConfig, name: string, input: unknown): unknown {
+  if (c.find_vendor_fields !== "none" || name !== "find_vendor" || typeof input !== "object" || input === null) return input;
+  const { fields: _dropped, ...rest } = input as Record<string, unknown>;
+  return rest;
+}
 
 /** The context settings of every request in the session. */
 export function contextManagement(c: SessionConfig, summaryInstructions?: string): NonNullable<BetaRequest["context_management"]> {
@@ -157,7 +169,7 @@ export async function runSession(o: SessionOptions): Promise<SessionResult> {
     for (const block of content) {
       if (block.type !== "tool_use") continue;
       let outcome: { ok: boolean; text: string };
-      try { outcome = block.name === MEMORY_TOOL.name && memory ? memory(block.input) : await o.runTool(String(block.name), block.input); }
+      try { outcome = block.name === MEMORY_TOOL.name && memory ? memory(block.input) : await o.runTool(String(block.name), toolInput(c, String(block.name), block.input)); }
       catch (error) { outcome = { ok: false, text: `The tool failed: ${error instanceof Error ? error.message : String(error)}` }; }
       results.push({ type: "tool_result", tool_use_id: block.id, content: outcome.text, is_error: !outcome.ok });
     }

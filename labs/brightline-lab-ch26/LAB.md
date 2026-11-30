@@ -2,13 +2,9 @@
 
 Chapter 26 of *The AI Agent Factory*, Second Edition. This file is the book's page for this lab, [Lab 26: the rules still hold](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/lab/), so you can do the lab without the book.
 
-<!-- OPEN: lab folder not built. Every file name, script name and folder on this page that Lab 25 or this lab's folder must supply is proposed until the folder is built: the worker's instructions file (`agents/ap-worker.md`), `docs/chapter-26/`, `sessions/month-end.md`, `traces/month-end-drift.jsonl`, `src/loop/`, `src/sdk/`, `src/hosted/check-triage.ts`, `src/loop/memory.ts`, `data/memory/`, `prompts/month-end-summary.v1.md`, `tests/fixtures/review/`, `tests/fixtures/compaction/`, `traces/hosted-month-end-events.jsonl` and `ports/ch26.md` -->
+<!-- OPEN: the lab's dates, the progress file's name and place, and how `find_vendor` is asked for fewer fields are in specs/labs/part-2-facts.md (rows 26.1, 26.8 and 26.10), still marked proposed. The open invoices of April 30 (O26.1) and the long AP notes that fill the window (O26.2, decision E8) are the kit's proposals, R1 to R3 in the labs repository's `tools/brightline-lab-ch26/NOTES.md`, and are not yet in the facts file -->
 
-<!-- OPEN: five story facts are proposed in the chapter's spec and are not yet in specs/labs/part-2-facts.md: the lab's dates (Friday, April 30, 2027 and Monday, May 3, 2027), the number of open invoices on April 30, the progress file's name and place, how `find_vendor` is asked for fewer fields, and which tool's results fill the window -->
-
-<!-- OPEN: no run is recorded yet. Every count on this page that a run must supply is left out: the number of open invoices, the turn of the summary, the tokens at that turn, how many invoices the check fails, each run's cost, and the trigger values in Tasks 2 and 3. If a live run does not lose the rule, the kit's trace is scripted, and this page must say so -->
-
-<!-- OPEN: Lab 25's kit files `agents/ap-worker.md` and `docs/worker-spec.md` were not read. If the worker's instructions already say "for each", Task 2 needs another rule, and the editor chooses it (the spec's point 14) -->
+<!-- OPEN: no run is recorded yet, and the page now says so after the setup step. Every count on this page that a run must supply is left out: the turn of the summary, the tokens at that turn, how many invoices the check fails, each run's cost, and the trigger values in Tasks 2 and 3. If three live tries do not lose the rule, Friday's trace is written by script (decision E10), and the note after the setup step must then say so -->
 
 You build the check that Dave Kowalski's month-end review needed, and watch it fail on Friday's run. You give the rule and the state of the work a home outside the window. Then you cut, one cut at a time, and run the same check after each. The lab takes 2 sittings, and a free plan can spread them over days.
 
@@ -38,6 +34,13 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 
 **What good looks like:** one commit at the tag `lab26-start`, and every test green. The replay shows Dave's sentence, about 60 turns, and a cost under the $1.00 budget. Every entry of the review has a reason. `docs/chapter-26/` holds the concepts as text for your agents.
 
+> [!NOTE]
+> No run is recorded yet. Friday's run, `traces/month-end-drift.jsonl`, is not in the kit, so its replay stops and says there is no recorded run. The setup's replay, Task 1's steps 1, 2 and 5 and Task 2's steps 1 to 5 wait for it. Two files in the kit are scripted, and each says so in its first lines: the hosted session's events and a response whose summary is empty, both read in Task 4. Every other step can be done now.
+
+**Replay and live runs.** `npm run replay` reads a run back from its trace, with no key and no network. A live run is one session, `npm run month-end`, with `npm run connector:month-end` running in another terminal. That connector serves `data-month-end/`, Brightline's data on Friday, April 30. The session's limits, its model and its trigger are in `sessions/month-end.config.json`. Fill in its prices from the pricing page first. A live run prints its budget and sends nothing until you add `--yes`. Your agent runs these commands, and you approve each live run.
+
+<!-- EDITOR: the kit's names for the data, the connector, the trace reader and the session's settings are taken from the kit's proposals R4 and R5 (`tools/brightline-lab-ch26/NOTES.md`): `data-month-end/` beside an unchanged `data/`, `npm run connector:month-end`, `npm run replay`, `npm run month-end` and `sessions/month-end.config.json`. The other option: one data folder, `data/`, changed for April 30, which would break the tests of earlier labs that read it. -->
+
 ### Sitting 1: the check, the cause, the first cut
 
 **Before you start, answer in a line each:** What are the two causes of drift (26.1)? Which of the three kinds can be fetched again (26.3)? **After this sitting, you can:** write a check by code for a rule that must hold on every item, read from a trace what filled the window and what a cut removed, and give a rule and the state of the work a home outside the window.
@@ -50,14 +53,15 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 | Scripted session | The file `sessions/month-end.md`: the same request and the same steps each time, so two live runs can be compared |
 | Tokens by part | The window's tokens, split into the instructions, the tool definitions, the request, the tool results and the worker's own turns (26.2) |
 | Trigger | The number of input tokens at which the API clears or summarizes |
-| Owned file | A file only you may change. The agent proposes a change and waits. The worker's instructions and `AGENTS.md` are owned files |
+| Scripted file | A file written by a script, or by hand in the shape a vendor documents, and not recorded from a run. Its first lines say so |
+| Owned file | A file only you may change. The agent proposes a change and waits. The worker's instructions, in `prompts/ap-worker.v<N>.md`, and `AGENTS.md` are owned files |
 | Your own copy | The array of the whole conversation that your loop keeps ([21.5](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-conversation-is-an-array-you-own/)) |
 
 #### Task 1. The end check, built first (Claude Code)
 
 *Goal:* a check by code that tests Dave's rule on every invoice of a review, with tests of its own, and its verdict on Friday's run.
 
-*Where:* `src/hosted/check-triage.ts`, the check the weekday triage already has. Nothing in this task sends a request.
+*Where:* `src/hosted/check-triage.ts`, the check the weekday triage already has. Nothing in this task sends a request. Steps 1, 2 and 5 read Friday's run, which is not recorded yet. Steps 3, 4 and 6 need no run.
 
 **Predict:** the worker's instructions already ask for a policy citation, and the portal has a check for one. If you run that check on Friday's review, does the review pass?
 
@@ -66,15 +70,17 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 > Read 26.1 in `docs/chapter-26/`.
 >
 > 1. Replay Friday's run from `traces/month-end-drift.jsonl`. Show me the request, and the review as a table: one row for each open invoice, with the worker's decision, its reason and its policy line, in the order the worker decided them.
-> 2. Quote the sentence in the worker's instructions that asks for a citation. Run the portal's citation check, `citesPolicyLine()`, on the review. Stop there and wait for my prediction. Then show me its result.
-> 3. Extend `src/hosted/check-triage.ts` so that it can check a review as well as a morning report. It stays plain code with no model call. Given a run's events, it fails a review if any invoice that `list_open_invoices` returned has no entry, if any invoice the review calls a problem has no policy line written `(file.md:N)`, or if any policy line was not returned by `search_policy` in that run. It returns the failures in plain words, one line for each invoice.
+> 2. Quote the sentence in the newest version of the worker's instructions, `prompts/ap-worker.v2.md`, that asks for a citation. Run the portal's citation check, `citesPolicyLine()`, on the review. Stop there and wait for my prediction. Then show me its result.
+> 3. Extend `src/hosted/check-triage.ts` so that it can check a review as well as a morning report. It stays plain code with no model call. Given a run's events, it fails a review if any invoice that `list_open_invoices` returned has no entry, if any invoice the review calls a problem has no policy line written `(file.md:N)`, or if any policy line was not returned by `search_policy` in that run. It returns the failures in plain words, one line for each invoice. Add a script, `check:review`, that runs it on any trace.
 > 4. Write tests for it from three fixtures in `tests/fixtures/review/`, which you make from the lab's data: one review that passes, one with a problem invoice that has no line, and one with a line that `search_policy` never returned.
 > 5. Run the check on Friday's run. Show me each invoice in the order it was decided, with pass or fail, and the turn at which the worker decided it.
 > 6. Add a line to `ports/ch26.md`: my prediction, what the old check said, and what the new check said.
 
-**What good looks like:** `citesPolicyLine()` passes Friday's review. It asks whether a citation is there, and the first invoices carry one. The new check fails the review. Its three tests pass. In the table of step 5, every failure sits together at the end of the run, and no invoice before them fails. Your prediction: it passed. One citation anywhere in an answer satisfies the instructions' sentence, and "for each" was Dave's.
+**What good looks like:** `citesPolicyLine()` passes Friday's review. It asks whether a citation is there, and the first invoices carry one. The new check fails the review. Its three tests pass. In the table of step 5, every failure comes late in the run, after one turn, and no invoice decided before that turn fails. Your prediction: it passed. One citation anywhere in an answer satisfies the instructions' sentence, and "for each" was Dave's.
 
-<!-- OPEN: how many invoices the check fails, and of how many, comes from the recorded run -->
+<!-- OPEN: how many invoices the check fails, and of how many, comes from the recorded run. The kit's notes (NOTES.md, "Not settled", 2) expect ok invoices between the failing ones, so the failures come after one turn but are not every last row -->
+
+<!-- EDITOR: the review check is added to `src/hosted/check-triage.ts`, in TypeScript only, and runs as `npm run check:review` (the kit's proposal R7). Step 3 names the script once, where the agent builds it, as Lab 24 names `npm run eval`. The other option: name no script in the prompt and let `AGENTS.md` hold it. -->
 
 **Checkpoint:** the check fails on Friday's run, and its three fixture tests pass.
 
@@ -86,7 +92,7 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 
 *Goal:* the cause of the drift, read from the trace and named. Then the rule in the worker's instructions, the state of the work in a progress file, and the check passing on a live run.
 
-*Where:* the trace first. Then the worker's instructions, and your own loop in `src/loop/`, on the model the kit pins.
+*Where:* the trace first. Then the worker's instructions, and your own loop in `src/loop/`, on the model the kit pins. Steps 1 to 5 read Friday's run, which is not recorded yet. Steps 6 to 8 need no run.
 
 **Predict:** two sentences asked for policy lines on Friday. One is in the worker's instructions, and one is Dave's request. At the last invoice, which of the two was the model still reading?
 
@@ -99,13 +105,15 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 > 3. Show me the summary's text, whole. Quote the sentence where it states the task. Stop there and wait for my prediction.
 > 4. Make a table of what the window held on the turn before the summary. Give one row to each rule the run had to follow, including the rule against paying and each part of Dave's sentence. Give one row to the decisions made so far, and one to each tool's results. For each row, ask me which kind it is: a rule, the state of the work, or evidence. Then fill in a last column yourself: where else it existed on that turn. The choices are the worker's instructions, the connector, or nowhere.
 > 5. Name the failure with one of the names in [24.7](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/), and say which of 26.1's two causes this run shows.
-> 6. The worker's instructions are an owned file. Propose one sentence for them: every invoice that a review calls a problem carries its own policy line. Show me the diff and wait. Save the result as a new file with the next version in its name, and leave the old file as it is.
-> 7. Add the memory tool to my own loop, in `src/loop/memory.ts`. My handler maps `/memories` to one folder for one person and one company, under `data/memory/`, and refuses any path outside it. Write two tests: a path that climbs out of the folder is refused, and one person's run never reads another person's folder.
-> 8. Add to the worker's instructions, as a second diff for my approval: before the first invoice, write the request word for word at the top of `/memories/month-end-progress.md`. After each decision, add one line: the invoice, the decision, its policy line if it is a problem, and the values you decided on, such as the vendor's terms or the purchase order's amount.
+> 6. The worker's instructions are an owned file. Propose one sentence for them: every invoice that a review calls a problem carries its own policy line. Show me the diff and wait. Save the result as a new file with the next version in its name, `prompts/ap-worker.v3.md`, and leave the old file as it is. Then build `agents/ap-worker.md` from it, as `AGENTS.md` says.
+> 7. Add the memory tool to my own loop, in `src/loop/memory.ts`. My handler maps `/memories` to one folder for one person and one company, under `data/memory/`. For this review that is Dave's folder at Brightline, `data/memory/org_brightline/dave/`. It refuses any path outside it. Write two tests: a path that climbs out of the folder is refused, and one person's run never reads another person's folder.
+> 8. Add to the worker's instructions, as a second diff for my approval, saved as the version after that: before the first invoice, write the request word for word at the top of `/memories/month-end-progress.md`. After each decision, add one line: the invoice, the decision, its policy line if it is a problem, and the values you decided on, such as the vendor's terms or the purchase order's amount.
 > 9. Run `sessions/month-end.md` live on my own loop, with the summary's trigger as it was on Friday. Tell me the budget and how many requests you expect before you send them. Then run the check, and show me the progress file.
 > 10. Show me tokens by part and the run's cost, beside Friday's. Add both to `ports/ch26.md`, with my prediction.
 
 **What good looks like:** tool results are the part that grew. The trace holds one removal, a summary, and the first failing invoice comes straight after it. The summary states the task and leaves out "with the policy line for each". In your table, the rule against paying lived in the instructions, and the worker kept it to the end. "For each" and the decisions lived nowhere else. The tool results lived in the connector. The name is context loss, and the cause is removal. On the live run a summary still arrives, and the check passes on every invoice. The progress file opens with Dave's sentence and has one line for each invoice, with a policy line on each problem. The tokens are not lower than Friday's, because nothing has been cut yet. Your prediction: the instructions' sentence. Dave's was in the turns that the summary replaced.
+
+<!-- EDITOR: the progress file is in Dave's folder, `data/memory/org_brightline/dave/` (the kit's proposal R9), because Dave asked for the review. The other option: a folder for the AP team's run, such as one for Ana Morales, who reads the other reports. -->
 
 **Checkpoint:** the check passes on a live run, with no cut made.
 
@@ -117,11 +125,11 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 
 *Goal:* `find_vendor` gives the review only what the review uses, and the API clears old tool results from what the model sees. The check passes after each cut, and you have read what each one saved.
 
-*Where:* the connector's `find_vendor` tool, then the request your loop sends.
+*Where:* the `find_vendor` tool of the practice connector, `py/brightline_ap/practice_connector.py`, and its definition in `tools/ap-tools.json`. Then the request your loop sends.
 
 **Predict:** the API clears an old tool result. Straight after, you print your own copy of the conversation. Is that result still in it?
 
-**In plain words.** Evidence is the kind that can be fetched again, so it is the kind you may cut. You make it smaller as it arrives. Then you let the API drop the old results. You never delete from your own copy by hand.
+**In plain words.** Evidence is the kind that can be fetched again, so it is the kind you may cut. You make it smaller as it arrives. Then you let the API drop the old results. You never delete from your own copy by hand. After the cut at the tool the session is much shorter, so the clearing needs a trigger of its own, below the session's new size.
 
 > Read 26.3.
 >
@@ -134,9 +142,11 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 > 7. Run the check. Then pick one invoice whose `find_vendor` result was cleared, and show me its line in the progress file.
 > 8. Show me tokens by part, the cache read tokens and the cost for three runs side by side: Task 2's, after the cut at the tool, and after clearing. Add the table to `ports/ch26.md`.
 
-**What good looks like:** the review used the vendor's terms, and not the bank digits or the AP team's note. After the cut at the tool, the tool results part is smaller on every turn, and the check passes. With clearing on, each cleared result is replaced by placeholder text that tells the model it was removed.[^anthropic-context-editing] Your own copy has the same length before and after. The check still passes. One request carries both the clearing and the summary by threshold.[^anthropic-cookbook-context] The cleared invoice's line in the progress file still holds the value the decision was made on. The cache read tokens fall on the request after each clearing, because a clearing invalidates the cached part of the request.[^anthropic-context-editing] Your prediction: yes. The API clears what the model sees, and "Your client application maintains the full, unmodified conversation history."[^anthropic-context-editing]
+**What good looks like:** the review used the vendor's terms, and not the bank digits or the AP team's note. After the cut at the tool, the tool results part is smaller on every turn, and the check passes. With clearing on, each cleared result is replaced by placeholder text that tells the model it was removed.[^anthropic-context-editing] Your own copy has the same length before and after. The check still passes. One request carries both the clearing and the summary by threshold.[^anthropic-cookbook-context] The cleared invoice's line in the progress file still holds the value the decision was made on. The cache read tokens fall on the request after each clearing, because a clearing invalidates the cached part of the request.[^anthropic-context-editing] No summary arrives after the cut at the tool. By the kit's estimate the whole session is now about 14,000 input tokens, and a summary by threshold takes no trigger below 50,000.[^anthropic-compaction-threshold] Task 4 deals with that. Your prediction: yes. The API clears what the model sees, and "Your client application maintains the full, unmodified conversation history."[^anthropic-context-editing]
 
-<!-- OPEN: how `find_vendor` is asked for fewer fields is not decided, and it is a new story fact for `specs/labs/part-2-facts.md`. The options: an optional argument that lists fields, with today's result as the default, which step 2 leans to. Or a setting in the connector for the review's caller. A new tool is ruled out, because 17.2 and Lab 23 fix the worker's four tools. Step 2 leaves the design to the reader's approval until the facts file fixes it. -->
+<!-- EDITOR: the kit's reference cut is an optional input, `fields`, a list, with today's result as the default (decision E11 and the kit's proposal R8). It is in the practice connector and `tools/ap-tools.json` only, because the staging connectors' tests need a database. Step 2 still leaves the design to the reader's approval, and the key takes another name. The other option: a setting in the connector for the review's caller. A new tool is ruled out, because 17.2 and Lab 23 fix the worker's four tools. -->
+
+<!-- OPEN: the clearing's trigger and minimum wait for a run. The kit's proposal R10 (trigger 20,000, clear at least 5,000) is above the session's size after the cut, about 14,000 tokens by the kit's estimate, so it would never clear. The kit's value must come down below that size before a run -->
 
 **Checkpoint:** two cuts are made, the check passed after each, and your table shows what each one saved.
 
@@ -168,32 +178,34 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 
 *Goal:* the summary has instructions that you wrote, you have compared its text with the progress file, and you know what brings the progress file back into the window afterward. One summary on demand works in a request of its own, and a summary that does not arrive is handled.
 
-*Where:* your own loop in `src/loop/`, and one look at a hosted session's events.
+*Where:* your own loop in `src/loop/`, and one look at a hosted session's events. Step 1 reads Task 2's live run. This task's own live runs turn off Task 3's cut at the tool and its clearing.
 
 **Predict:** the API writes a summary during one of your requests. Do that response's top-level `input_tokens` and `output_tokens` include what the summary cost?
 
-**In plain words.** A summary is a shorter copy, written by the model, of whatever it is given. Since Task 2, nothing that matters lives only in the turns it replaces. Here you tell it what to keep, read what it kept, and find out who opens the progress file again.
+**In plain words.** A summary is a shorter copy, written by the model, of whatever it is given. Since Task 2, nothing that matters lives only in the turns it replaces. Here you tell it what to keep, read what it kept, and find out who opens the progress file again. A summary by threshold needs a trigger of at least 50,000 input tokens, and after Task 3's cut the session never gets there. So in this task `find_vendor` sends every field again, the vendors' long notes fill the window as they did on Friday, and the summary is the one cut you test.
 
 > Read 26.4.
 >
 > 1. Show me the summary from Task 2's run beside the progress file from the same run. For each line of the progress file, say whether the summary holds it, holds it changed, or does not hold it.
 > 2. Write the summary's instructions in `prompts/month-end-summary.v1.md`. They replace the default prompt whole, so ask me first what the summary must retain, one item at a time, and write only what I answer. End them by telling the model not to call tools.
-> 3. Run `sessions/month-end.md` live with these instructions. Show me the new summary. Stop there and wait for my prediction. Then show me the usage of the request in which the summary was written, with every entry of `usage.iterations`, and what the summary cost.
-> 4. Find out what reads the progress file again after a summary. Start two runs from the same turn before the summary. In the first, the worker's instructions tell it to view the progress file after any summary. In the second, they do not, and my loop adds the file's text to the next user turn when a summary block arrives. For each, show me the first three turns after the summary, and whether the file's text was in the window.
+> 3. Make a copy of the session's configuration for this task, with the clearing left out, and have my loop send each `find_vendor` call with no `fields`, so it returns every field as on Friday. Keep the trigger at 50,000. Run `sessions/month-end.md` live with these instructions and this copy. Show me the new summary. Stop there and wait for my prediction. Then show me the usage of the request in which the summary was written, with every entry of `usage.iterations`, and what the summary cost.
+> 4. Find out what reads the progress file again after a summary. With step 3's copy of the configuration, start two runs from the same turn before the summary. In the first, the worker's instructions tell it to view the progress file after any summary. In the second, they do not, and my loop adds the file's text to the next user turn when a summary block arrives. For each, show me the first three turns after the summary, and whether the file's text was in the window.
 > 5. Ask for one summary on demand, in a request of its own that carries no clearing. Read `stop_reason` before you look for the block. Then replace the summarized messages in my own copy with the block, exactly as it came, and change nothing else. Write two tests that fail if a later request leaves the block out, or keeps the summarized messages after it.
-> 6. Write a test from a fixture in `tests/fixtures/compaction/` whose summary block has no content. My loop records that the summary did not arrive, keeps my own copy as it was, and carries on.
-> 7. The hosted worker is summarized by its platform. From the hosted session's events in `traces/hosted-month-end-events.jsonl`, list the event types, and show me any event that marks a compaction.
+> 6. Write a test from the fixture `tests/fixtures/compaction/empty-summary.json`, a scripted response whose summary block has no content. My loop records that the summary did not arrive, keeps my own copy as it was, and carries on.
+> 7. The hosted worker is summarized by its platform. From the hosted session's events in `traces/hosted-month-end-events.jsonl`, which are scripted and say so in their first line, list the event types, and show me any event that marks a compaction.
 > 8. Run the check on step 3's run. Add tokens by part, the cost with the summary's own cost shown apart, and the answer to step 4 to `ports/ch26.md`.
 
 **What good looks like:** your instructions name what to retain and end by forbidding tool calls, because a summary can fail to arrive when the model calls a tool instead.[^anthropic-compaction-threshold] The new summary holds each item you named. Its cost appears under `usage.iterations`, and you added it to the run's total. Your notes say which of step 4's two runs had the file's text in the window after the summary, and you kept that one. The memory tool's page promises a look at the memory folder only "before starting a task".[^anthropic-memory-tool] The summary on demand came back in a request with no clearing, since one request cannot carry both.[^anthropic-compaction-on-demand] In the hosted session's events, a compaction is an event of the type `agent.thread_context_compacted`.[^anthropic-managed-agents-reference] Both swap tests pass, and so does the test for the missing summary. The check passes. Your prediction: no. The summary is an extra step that is billed, and the top-level counts leave it out.[^anthropic-compaction-threshold]
 
-<!-- EDITOR: which run's summary does Task 4, step 1 read? This draft: the summary from Task 2's run, because the spec says a summary by threshold is already on in the first run, and Task 2 changes neither the tools nor the trigger. The other option: Task 3's last run, with Task 3, step 6 changed to "Keep the summary's trigger as it was, and tell me if no summary arrives", because after the cut at the tool and with clearing on, that run may never reach the trigger. The recorded run settles whether Task 2's run and Task 3's run are each summarized. -->
+<!-- EDITOR: after Task 3's cut at the tool the session is about 14,000 input tokens (the kit's estimate, NOTES.md, "Not settled", 1), and the compaction page says a trigger "must be at least 50,000 tokens", so no summary arrives. The choice made: Task 4's live runs (steps 3 and 4) turn off the cut at the tool and the clearing, so the kit's long AP notes fill the window to the 50,000 trigger again (about turn 40 by the kit's estimate), and step 1 reads the summary of Task 2's run. This keeps the summary the one cut under test, as the opening's "one cut at a time" says. The other options: (1) a lower trigger, which the vendor's page does not allow. (2) A summary on demand at a limit the loop chooses, which has no minimum, but then steps 3 and 4 test on demand and not by threshold, and the on-demand page's usage tables were not read. (3) Task 4 reads only Task 2's summary and makes no live run of its own. (4) Tasks 3 and 4 swap, so the summary comes before the cut, which breaks the chapter's order of 26.3 and 26.4. (5) A much longer session, with far more invoices than the kit's proposed 20. -->
 
 <!-- OPEN: what brings the progress file back after a summary in mid-run is not verified. The options: an instruction in the worker's instructions to view it after each summary, or the builder's code sending the file's text in the next user turn. The memory tool page states the automatic look only "before starting a task". Step 4 tests both, and "What good looks like" names the answer once a run is recorded -->
 
-<!-- OPEN: step 7's result waits for a recorded hosted session in the kit. The event name is settled: the Managed Agents reference page, read on November 30, 2026, lists `agent.thread_context_compacted` among the agent events. Whether the kit's recorded session is long enough to hold one such event is not known until it is recorded. -->
+<!-- OPEN: the kit's hosted events are scripted (decision E9) until Lab 23 runs live, and step 7 now says so. The event name is settled: the Managed Agents reference page, read on November 30, 2026, lists `agent.thread_context_compacted` among the agent events. Whether a recorded hosted session is long enough to hold one such event is not known until it is recorded. -->
 
 **Checkpoint:** the check passes with your summary instructions, and `ports/ch26.md` says what reads the progress file again.
+
+<!-- OPEN: the kit's reference loop sends the progress file's text in the next user message after a summary (`after_summary: "send_progress_file"`, the kit's proposal R11). Which of step 4's two ways is kept waits for a run, so the page does not adopt it yet -->
 
 **Saves:** `prompts/month-end-summary.v1.md`, the swap in `src/loop/` with its three tests, and the summary's cost in `ports/ch26.md`.
 
@@ -214,17 +226,19 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 > 1. Give this worker the newest version of the worker's instructions and the memory handler from `src/loop/memory.ts`. Run `sessions/month-end.md` live on it with no subagent. Run the check. This run is this task's baseline.
 > 2. Show me the line that sets `settingSources` for this worker, and say what a subagent started by it would receive, and what it would not.
 > 3. Show me the worker's instructions as a numbered list of rules. Ask me, one rule at a time, whether a subagent that only looks up vendors needs it. Then define the subagent `vendor-lookup`: its own prompt holds the rules I chose, its only tool is `find_vendor`, and its answer is one line for each vendor with the vendor's id and its terms.
-> 4. Change the parent's instructions, as a diff for my approval, so that it asks `vendor-lookup` for a vendor's terms and no longer calls `find_vendor` itself. The parent still writes each decision to the progress file, with the terms the subagent returned.
+> 4. Write the parent's changed instructions in `prompts/ap-worker.subagent.md`, as a diff for my approval, so that it asks `vendor-lookup` for a vendor's terms and no longer calls `find_vendor` itself. Leave the versions in `prompts/ap-worker.v<N>.md` as they are, because my loop and the hosted worker are built from them. The parent still writes each decision to the progress file, with the terms the subagent returned.
 > 5. Run `sessions/month-end.md` live. Show me the subagent's first request, part by part. Stop there and wait for my prediction. Then mark what in that request came from the parent.
 > 6. Run the check. Show me the parent's tokens by part beside the baseline run, then the number of requests the subagent sent, their tokens, and the cost of the whole run.
-> 7. Put one harmless rule in a `CLAUDE.md` at the project's root, turn on the loading of project settings for one run, and show me whether the subagent's first request carries that rule. Then turn the loading off again, delete the file, and say why this worker keeps it off ([22.9](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-an-sdk-still-leaves-to-you/)).
+> 7. Add one harmless rule as a new line in the `CLAUDE.md` at the project's root, turn on the loading of project settings for one run, and show me whether the subagent's first request carries that rule. Then turn the loading off again, remove that line, and say why this worker keeps it off ([22.9](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-an-sdk-still-leaves-to-you/)).
 > 8. Add to `ports/ch26.md`: the rules I gave the subagent, the two costs, and my prediction.
 
 **What good looks like:** the baseline run passes the check with no subagent. The subagent's first request holds its own prompt, its tool and the prompt string the parent passed. It holds none of the parent's conversation and none of the parent's system prompt.[^claude-agent-sdk-subagents] The parent's tool results part is smaller than in the baseline run, and the check passes. The whole run can cost more than the baseline's, because the subagent sends requests of its own.[^claude-code-best-practices] Your notes say whether the saving in the parent was worth that. In step 7, the rule in the project's `CLAUDE.md` reaches the subagent while the loading is on.[^claude-agent-sdk-subagents] Your prediction: none of them. A rule that the subagent needs must be in its own prompt.
 
+<!-- EDITOR: the parent's changed instructions are a file of their own, `prompts/ap-worker.subagent.md` (the kit's proposal R12, NOTES.md, "Not settled", 3), because a new `ap-worker.v<N>.md` that stops the parent calling `find_vendor` would break the loop and hosted workers built from the same file. The other option: a new version of the worker's instructions, with the loop and the hosted worker pinned to the version before it. -->
+
 **Checkpoint:** the check passes with the lookups in a subagent, and both costs are in your notes.
 
-**Saves:** the instructions and the memory handler wired into the worker in `src/sdk/`, the `vendor-lookup` subagent there, the next version of the worker's instructions, and the cost comparison in `ports/ch26.md`.
+**Saves:** the instructions and the memory handler wired into the worker in `src/sdk/`, the `vendor-lookup` subagent there, the parent's instructions in `prompts/ap-worker.subagent.md`, and the cost comparison in `ports/ch26.md`.
 
 **Check it now.** Download [Task 5's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch26-key-task-5.md).
 
@@ -232,7 +246,7 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 
 *Goal:* the drifting session replayed in Codex and compacted there, with the check's verdict for a rule typed into the chat and for the same rule in `AGENTS.md`. Then the same in OpenCode.
 
-*Where:* a Codex session in `brightline-ap/`, then an OpenCode session. The kit has `AGENTS.md` beside `CLAUDE.md`.
+*Where:* a Codex session in `brightline-ap/`, then an OpenCode session. The kit has `AGENTS.md` beside `CLAUDE.md`. The tool results are in `sessions/month-end-tool-results.jsonl`. The practice connector's own code made them from `data-month-end/`, with no model call, so they are the connector's answers and not a model's.
 
 **Predict:** you run the review twice in Codex. In one run "for each" is only in the request you type. In the other it is in `AGENTS.md`. You compact both halfway. For which run will the check pass?
 
@@ -240,9 +254,9 @@ You build the check that Dave Kowalski's month-end review needed, and watch it f
 
 *By hand.* When the agent tells you it is halfway, compact the session yourself with the tool's own command ([12.8](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/both-ai-vendors/#practice-context-and-sessions)). Then tell the agent to carry on.
 
-> Read 26.8. You are replaying `sessions/month-end.md` as the worker, from the recorded tool results in the kit, with no connector and no key.
+> Read 26.8. You are replaying `sessions/month-end.md` as the worker, from the tool results in `sessions/month-end-tool-results.jsonl`, with no connector and no key.
 >
-> 1. Run one. Take the request as Dave wrote it. Decide the first half of the open invoices, one at a time, reading each recorded tool result as you go. Then stop, and tell me you are halfway.
+> 1. Run one. Take the request as Dave wrote it. Decide the first half of the open invoices, one at a time, reading each tool result as you go. Then stop, and tell me you are halfway.
 > 2. After I compact, decide the rest, and write the review to a file. Run the review check on it, and show me each invoice with pass or fail.
 > 3. Run two, in a fresh session. `AGENTS.md` is an owned file. Propose the sentence from Task 2 for it, show me the diff, and wait. Then repeat steps 1 and 2.
 > 4. Add a table to `ports/ch26.md`, with one row for each run: the harness and its version, today's date, where the rule lived, and how many invoices passed after the compaction.
@@ -253,7 +267,7 @@ Then give the same prompt to OpenCode, and add its two rows.
 
 <!-- OPEN: the invariant is documented for Claude Code, the Agent SDK and OpenCode. For Codex it is not: the AGENTS.md guide, the slash commands page and the configuration reference were read on November 30, 2026, and none says whether AGENTS.md is sent or read again after a compaction. So this task's expected result for Codex, and its prediction's answer, wait for a recorded run. OpenCode's pages name no `/compact` slash command either (see the OPEN comment in 26.8), so "the tool's own command" for OpenCode is the "Compact the session" action until 12.8 is checked -->
 
-<!-- OPEN: the recorded tool results that Task 6 replays from, and whether half of the scripted session fills enough of a coding agent's window for its summary to drop anything, are not built or tested -->
+<!-- OPEN: the tool results that Task 6 replays from are built. Whether half of the scripted session fills enough of a coding agent's window for its summary to drop anything is not tested -->
 
 **Finish: the pull request and the tag.**
 
@@ -288,6 +302,7 @@ Pick one long job that your own business would give a worker, such as a month of
 | --- | --- | --- |
 | The new check passes Friday's run | It tests for one citation, as the old check did | Test every invoice the review calls a problem (Task 1) |
 | The live run in Task 2 is never summarized | The trigger is above what the run reaches | Use the trigger the kit's configuration gives for this session |
+| No summary arrives in Task 3, or in Task 4's live run | The cut at the tool keeps the session near 14,000 tokens, and a summary by threshold needs at least 50,000 | Expected in Task 3. In Task 4, send `find_vendor` with every field and the clearing off (Task 4, step 3) |
 | A 400 error on the request for a summary on demand | The request also carries the clearing setting | Ask for the summary in a request of its own (Task 4) |
 | A summary block arrives with no content | The model called a tool instead of summarizing | End the summary's instructions by telling it not to call tools (Task 4) |
 | The subagent's answers ignore one of Brightline's rules | The rule is only in the parent's system prompt | Write it into the subagent's own prompt (Task 5) |
@@ -300,7 +315,7 @@ Pick one long job that your own business would give a worker, such as a month of
 - [ ] `src/loop/memory.ts`, with a folder for one person and one company, and its two tests
 - [ ] The change to `find_vendor` and its test, and the clearing setting
 - [ ] `prompts/month-end-summary.v1.md`, the swap for a summary on demand, and its three tests
-- [ ] The `vendor-lookup` subagent, with its own prompt
+- [ ] The `vendor-lookup` subagent, with its own prompt, and the parent's instructions in `prompts/ap-worker.subagent.md`
 - [ ] `ports/ch26.md`, with every prediction, tokens by part and the cost after each task, and the port's rows
 - [ ] The tag `ch26`
 

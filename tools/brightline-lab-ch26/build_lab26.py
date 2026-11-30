@@ -404,6 +404,16 @@ def size(root):
     # Task 3's cut at the tool: find_vendor answers with the vendor's id and its terms only.
     cut = turns[-1][2] - per_tool["find_vendor"] + sum(est('{"vendors":[{"vendor_id":"V000","terms":"Net 30"}]}') for l in results if l["tool"] == "find_vendor")
     print(f"  after the cut at the tool (find_vendor asked for the terms only): about {cut:,} input tokens at the last turn, with no memory tool.")
+    short = est('{"vendors":[{"vendor_id":"V000","terms":"Net 30"}]}')
+    sized = [short if l["tool"] == "find_vendor" else est(l["text"]) for l in results]
+    saved = lambda t: sum(est(l["text"]) - short for l in results[:t] if l["tool"] == "find_vendor")   # turn t+1 holds results[:t]
+    cross = next((t for t in range(len(turns)) if turns[t][2] - saved(t) >= CLEAR_TRIGGER), None)
+    if cross is None or cut <= CLEAR_TRIGGER:
+        print(f"  the clearing's trigger of {CLEAR_TRIGGER:,} is NEVER reached after the cut: lower it (R10).")
+        return 1
+    clearable = sum(sized[: max(cross - 3, 0)])
+    print(f"  the clearing's trigger of {CLEAR_TRIGGER:,} is first reached at turn {cross + 1} after the cut, with about {clearable:,} tokens of tool results "
+          f"older than the last 3 tool uses (clear at least {CLEAR_AT_LEAST:,}).")
     if cut < TRIGGER:
         print(f"  So after Task 3's cut, a summary by threshold never arrives: {TRIGGER:,} is the lowest trigger the API takes. See NOTES.md, \"Not settled\".")
     return 0
@@ -763,13 +773,28 @@ END_SCRIPTS = {
     "check:review": "node scripts/check-review.ts",
     "month-end:sdk": "tsx scripts/sdk-month-end.ts",
 }
-# R9. Whose folder /memories is. R10. The clearing's trigger and its minimum to clear: TODO(run).
+# R9. Whose folder /memories is. R10. The clearing's trigger and its minimum to clear, below the session's
+# size after Task 3's cut (about 14,000 input tokens by `size`), so it clears at least once: TODO(run).
+CLEAR_TRIGGER, CLEAR_AT_LEAST = 8_000, 2_000
 END_CONFIG = {
     "memory": {"company": "org_brightline", "person": "dave", "progress_file": "month-end-progress.md"},
-    "clearing": {"beta": "context-management-2025-06-27", "type": "clear_tool_uses_20250919", "trigger_tokens": 20000, "keep_tool_uses": 3,
-                 "clear_at_least_tokens": 5000, "exclude_tools": ["memory"]},
+    "clearing": {"beta": "context-management-2025-06-27", "type": "clear_tool_uses_20250919", "trigger_tokens": CLEAR_TRIGGER, "keep_tool_uses": 3,
+                 "clear_at_least_tokens": CLEAR_AT_LEAST, "exclude_tools": ["memory"]},
     "after_summary": "send_progress_file",
 }
+# Task 4, step 3: a copy of the session's settings with the clearing left out, and find_vendor sent with no
+# fields, so the long AP notes fill the window to the summary's trigger again. The record's runs 6 and 7 use it.
+TASK4_CONFIG = "sessions/month-end.task-4.config.json"
+TASK4_READ_ME = ("Task 4's copy of sessions/month-end.config.json (Task 4, step 3): the clearing is left out, and find_vendor_fields "
+                 "\"none\" has the loop send each find_vendor call with no fields, so it returns every field as on Friday and the "
+                 "AP notes fill the window to the summary's trigger, 50,000, again. Everything else is the same as the main file.")
+
+
+def task4_config(main):
+    c = {k: v for k, v in main.items() if k != "clearing"}
+    c["_read_me"] = TASK4_READ_ME + " " + re.sub(r" TODO\(run\): the clearing's [^.]*\.", "", main["_read_me"])
+    c["find_vendor_fields"] = "none"
+    return c
 FIELDS_DESCRIPTION = ("Only these fields of each vendor, with its vendor_id: any of vendor_name, terms, bank_account_last4, note. "
                       "Name the ones you will use. Leave it empty for every field.")
 INSTALLS = {"node_modules", ".venv", ".wrangler", "__pycache__", ".pytest_cache"}
@@ -893,6 +918,8 @@ def build_end_state(out):
         c["summary"]["instructions_file"] = "prompts/month-end-summary.v1.md"
         c.update(END_CONFIG)
     json_edit(out, "sessions/month-end.config.json", settings)
+    main = json.loads((out / "sessions/month-end.config.json").read_text(encoding="utf-8"))
+    (out / TASK4_CONFIG).write_text(json.dumps(task4_config(main), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     results = tool_results(out, files)
     assert results is not None
@@ -926,6 +953,11 @@ def check_end_state(root, files):
     c = json.loads((root / "sessions/month-end.config.json").read_text(encoding="utf-8"))
     if c.get("clearing", {}).get("keep_tool_uses") != 3 or c.get("clearing", {}).get("exclude_tools") != ["memory"] or c.get("memory", {}).get("progress_file") != "month-end-progress.md":
         bad.append("the session's settings must keep the last 3 tool uses, leave the memory tool out of the clearing, and name the progress file")
+    if (c.get("clearing", {}).get("trigger_tokens"), c.get("clearing", {}).get("clear_at_least_tokens")) != (CLEAR_TRIGGER, CLEAR_AT_LEAST):
+        bad.append(f"the clearing's trigger and minimum must be R10's, {CLEAR_TRIGGER:,} and {CLEAR_AT_LEAST:,}")
+    t4 = root / TASK4_CONFIG
+    if not t4.is_file() or json.loads(t4.read_text(encoding="utf-8")) != task4_config(c):
+        bad.append(f"{TASK4_CONFIG} must be the main settings with the clearing left out and find_vendor_fields \"none\"")
     summary = (root / "prompts/month-end-summary.v1.md").read_text(encoding="utf-8")
     if "word for word" not in summary or not summary.rstrip().endswith("Do not call any tool. Answer with the summary as text only."):
         bad.append("the summary's instructions must keep the request word for word and end by forbidding tool calls")

@@ -17,7 +17,7 @@ const FULL: SessionConfig = {
   ...CONFIG,
   summary: { ...CONFIG.summary, instructions_file: "prompts/month-end-summary.v1.md" },
   memory: { company: "org_brightline", person: "dave", progress_file: "month-end-progress.md" },
-  clearing: { beta: "context-management-2025-06-27", type: "clear_tool_uses_20250919", trigger_tokens: 20000, keep_tool_uses: 3, clear_at_least_tokens: 5000, exclude_tools: ["memory"] },
+  clearing: { beta: "context-management-2025-06-27", type: "clear_tool_uses_20250919", trigger_tokens: 8000, keep_tool_uses: 3, clear_at_least_tokens: 2000, exclude_tools: ["memory"] },
   after_summary: "send_progress_file",
 };
 const session = readSession("sessions/month-end.md");
@@ -31,7 +31,7 @@ describe("the settings of every request (Tasks 2 and 3)", () => {
     await start(client, FULL, "Keep the request word for word. Do not call any tool.");
     expect(requests[0].betas).toEqual(["context-management-2025-06-27", "compact-2026-01-12"]);
     expect(requests[0].context_management).toEqual({ edits: [
-      { type: "clear_tool_uses_20250919", trigger: { type: "input_tokens", value: 20000 }, keep: { type: "tool_uses", value: 3 }, clear_at_least: { type: "input_tokens", value: 5000 }, exclude_tools: ["memory"] },
+      { type: "clear_tool_uses_20250919", trigger: { type: "input_tokens", value: 8000 }, keep: { type: "tool_uses", value: 3 }, clear_at_least: { type: "input_tokens", value: 2000 }, exclude_tools: ["memory"] },
       { type: "compact_20260112", trigger: { type: "input_tokens", value: 50000 }, instructions: "Keep the request word for word. Do not call any tool." },
     ] });
     expect(requests[0].tools!.map((t) => ("name" in t ? t.name : ""))).toEqual(["find_vendor", "list_open_invoices", "get_purchase_order", "search_policy", "memory"]);
@@ -48,6 +48,22 @@ describe("the settings of every request (Tasks 2 and 3)", () => {
     expect(c.clearing?.exclude_tools).toEqual(["memory"]);
     expect(c.memory).toEqual({ company: "org_brightline", person: "dave", progress_file: "month-end-progress.md" });
     expect(readFileSync(c.summary.instructions_file!, "utf8").trim().endsWith("Do not call any tool. Answer with the summary as text only.")).toBe(true);
+  });
+  it("Task 4's copy has no clearing, keeps the trigger at 50,000, and sends find_vendor with no fields", async () => {
+    const c = loadSessionConfig("sessions/month-end.task-4.config.json");
+    expect(c.clearing).toBeUndefined();
+    expect(c.summary.trigger_tokens).toBe(50000);
+    expect(c.find_vendor_fields).toBe("none");
+    expect({ ...c, _read_me: "", clearing: undefined, find_vendor_fields: undefined }).toEqual({ ...loadSessionConfig(), _read_me: "", clearing: undefined, find_vendor_fields: undefined });
+    const responses = twoInvoiceRun();
+    responses[1] = { content: [use("t2", "find_vendor", { vendor_id: "V002", name: null, fields: ["terms"] })] };
+    const asked: unknown[] = [];
+    const { client, requests } = scriptedClient(responses);
+    await runSession({ client, config: c, instructions: "x", request: session.request, firstMessage: firstMessage(c.today, session), memoryRoot: root,
+      runTool: async (name, input) => { if (name === "find_vendor") asked.push(input); return runTool(name, input); } });
+    expect(asked).toEqual([{ vendor_id: "V002", name: null }, { vendor_id: "V004", name: null }]);
+    expect(requests[0].betas).toEqual(["compact-2026-01-12"]);
+    expect(JSON.stringify(requests[2].messages)).toContain('"fields":["terms"]'); // your own copy keeps the call as the model wrote it
   });
   it("a clearing leaves your own copy at its full length", async () => {
     const responses = twoInvoiceRun();

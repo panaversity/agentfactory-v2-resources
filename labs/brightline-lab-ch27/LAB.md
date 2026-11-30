@@ -2,11 +2,11 @@
 
 Chapter 27 of *The AI Agent Factory*, Second Edition. This file is the book's page for this lab, [Lab 27: who decides each step](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/lab/), so you can do the lab without the book.
 
-<!-- OPEN: the lab folder is not built. Every file name, script name and folder on this page that Lab 26 or this lab's folder must supply is proposed until it is: `docs/architecture.md` (the template), `docs/chapter-27/`, `sessions/month-end.md`, `traces/month-end-pass.jsonl`, `traces/broken/` and the names of its three files, `src/workflows/month-end.ts`, `src/agents/month-end-orchestrator.ts`, `src/sdk/`, `src/hosted/check-triage.ts`, `src/loop/memory.ts`, `tests/fixtures/openai/`, the place of the port's code, and `ports/ch27.md`. -->
+<!-- OPEN: the lab's day and clock, Dave's three needs, who asks and which invoices are open are in specs/labs/part-2-facts.md (rows 27.1 to 27.5), still marked proposed. The unusual vendor (O27.1), the invoice the auditors ask about (O27.2) and what each broken trace holds (O27.3) are the kit's proposals S1 to S3, in the labs repository's `tools/brightline-lab-ch27/NOTES.md`, and are not yet in the facts file. -->
 
-<!-- OPEN: six story facts are proposed in the chapter's spec (raised point 3) and are not yet in specs/labs/part-2-facts.md: the lab's day and clock (Wednesday, May 5, 2027, 9:15 a.m.), Dave's three sentences on Brightline's audit needs, who asks (Brightline's outside auditors, through Dave), the unusual vendor and what is unusual about it, which invoices are open (Lab 26's scripted session), and what each broken trace holds. The invoice the auditors ask about is also not chosen. -->
+<!-- EDITOR: the invoice the auditors ask about is INV-8342, from Lakefront Labels Inc. (V006), $1,940.00, over PO-7016 ($1,800.00) by $140.00, which Lab 26's reference review calls a problem (the kit's proposal S2). The page now names it in the job. The other option: another invoice that the review calls a problem, such as one with no purchase order. -->
 
-<!-- OPEN: no run of this lab is recorded yet. Every count on this page that a run must supply is left out: the number of open invoices, each run's turns, tokens, cost and time, how many times the first broken trace repeats its call, and every id and quoted line of the three broken traces. Whether the workflow passes the check twice by the same steps, and what the orchestrator does with the unusual vendor, are the spec's expected results, not recorded ones. -->
+<!-- OPEN: no run of this lab is recorded yet, and the page now says so after the setup step. Every count on this page that a run must supply is left out: each run's turns, tokens, cost and time, how many times the first broken trace repeats its call, and every id and quoted line of the three broken traces. Whether the workflow passes the check twice by the same steps, and what the orchestrator does with the unusual vendor, are the spec's expected results, not recorded ones. -->
 
 <!-- OPEN: the lab's size is not measured. The plan gives it 3 sittings. The spec adds the table, two runs of each build, the unusual vendor and one handoff test, and expects an overrun. Report the measured size once learners have run it. -->
 
@@ -27,7 +27,7 @@ You write down who decides each step of Dave Kowalski's month-end review, before
 
 **What you need.** Node, Python with uv, git, the GitHub CLI, and Claude Code and Codex, each signed in. Your staging key for the Claude API goes in `.secrets/anthropic.env`. No key passes through a chat.
 
-**The job.** It is Wednesday, May 5, 2027, 9:15 a.m. Monday's review passed its check. Now Brightline's outside auditors ask, through Dave, about one invoice. Which steps led the review to call it "a problem"? And would it go through the same steps next month? Dave's three needs for the review are in the kit's `README.md`. Task 1 reads them with you.
+**The job.** It is Wednesday, May 5, 2027, 9:15 a.m. Monday's review passed its check. Now Brightline's outside auditors ask, through Dave, about one invoice, INV-8342. Which steps led the review to call it "a problem"? And would it go through the same steps next month? Dave's three needs for the review are in the kit's `README.md`. Task 1 reads them with you.
 
 **How a task works.** Start a fresh session with the named coding agent in `brightline-ap/`, and give it the task's prompt in plan mode. Write your prediction before the agent shows the result. Check the evidence against **What good looks like**, then download the answer key. End with a line in `ports/ch27.md`.
 
@@ -56,11 +56,16 @@ You write down who decides each step of Dave Kowalski's month-end review, before
 
 **What good looks like:** one commit at the tag `lab27-start`, and every test passing. The replay shows Dave's sentence, "Tell me which open invoices are a problem, and why, with the policy line for each." The check passes, and the cost is under the $1.00 budget. `docs/chapter-27/` holds the concepts as text for your agents.
 
+> [!NOTE]
+> No run is recorded yet. Monday's run, `traces/month-end-pass.jsonl`, is not in the kit, so its replay stops and says there is no recorded run. The setup's replay and Task 1's step 1 wait for it. The three broken traces of Task 3 and the fixtures of Task 4 are not recorded either, so those two tasks have nothing to read yet. No file in this lab stands in for a run. Every other step can be done now.
+
+**Replay and live runs.** `npm run replay` reads a run back from its trace, and `npm run check:review` runs the review check on it, with no key and no network. A live run is one run of a build: `npm run month-end:workflow` or `npm run month-end:orchestrator`, with `npm run connector:month-end` running in another terminal. Each prints its limits and its $1.00 budget, and sends nothing until you add `--yes`. Each refuses to start while its build is still the kit's stub. The tests you write in Tasks 1 and 3 run with `npm run test:architecture`, and the port's with `npm run test:port:py`. Your agent runs these commands, and you approve each live run.
+
 #### Task 1. Build both (Claude Code)
 
 *Goal:* the table, filled before any code. Then the review as a workflow, and the review as an orchestrator with its limits. Each ends with the review check.
 
-*Where:* `docs/architecture.md` first. Then `src/workflows/month-end.ts`, which is your own code calling the Messages API. Then `src/agents/month-end-orchestrator.ts`, on the Claude Agent SDK, with the worker in `src/sdk/`.
+*Where:* `docs/architecture.md` first. Then `src/workflows/month-end.ts`, which is your own code calling the Messages API. Then `src/agents/month-end-orchestrator.ts`, on the Claude Agent SDK, with the worker in `src/sdk/`. Step 1 of the first prompt reads Monday's run, which is not recorded yet.
 
 **Predict:** Monday's worker took the open invoices one at a time. In Monday's trace, what made it do so: a line of your code, or the model?
 
@@ -91,7 +96,7 @@ Then give it the second prompt, for the orchestrator.
 
 **What good looks like:** in Monday's column, the model decided every step but the check. Each was a tool call it chose, or its own choice of which invoice to take next. Your workflow column gives code the steps that are known before the run: listing the invoices, taking the next one, and the two lookups by id. The model keeps the step of finding the policy line and deciding, with `search_policy` as its only tool, a turn limit and the review check. The table has six columns, with "who decides" written three times, and four run rows under the steps. The workflow's spans show your code's calls in the order your code fixed. The orchestrator's trace shows a split that you did not write: the model chose when to start a subagent and what to tell it.[^claude-agent-sdk-subagents] The built-in subagent is off and forks are denied, so the list of subagents is yours.[^claude-agent-sdk-subagents] Both runs pass the check, under $1.00 each. Your prediction: the model. The instructions asked for every open invoice, and no line of code made it happen.
 
-<!-- OPEN: with whose access the workflow's own code calls the connector (23.11), and what enforces the $1.00 budget on that code, are not decided (spec, raised point 8). Until they are, step 7 of the first prompt asks only for the budget and the number of requests. -->
+<!-- OPEN: with whose access the workflow's own code calls the connector (23.11), and what enforces the $1.00 budget on that code, are not decided (spec, raised point 8), and decision E14 keeps this open on the page. The kit's reference build uses the builder's test token for the practice connector and the loop's own meter (proposal S9), marked for the editor. Until they are decided, step 7 of the first prompt asks only for the budget and the number of requests. -->
 
 <!-- OPEN: whether this lab's orchestrator waits for a background subagent. The SDK's page says a subagent runs in the background by default, that its report "arrives in a later turn", and that the builder can ask for a wait in the prompt. So the means is documented, and only the run's result is open. The second prompt's step 2 asks the agent to say what it did, and "What good looks like" names the answer once a run is recorded. -->
 
@@ -118,12 +123,14 @@ Then give it the second prompt, for the orchestrator.
 | Word in a prompt | What it means |
 | --- | --- |
 | In the same place | A step that ran at the same position in the order, in both runs of one build |
-| The unusual vendor | One invoice from a vendor that no branch of your workflow covers. The kit names it |
+| The unusual vendor | One invoice from a vendor that no branch of your workflow covers: INV-8344, in `data-unusual-vendor/`. The kit's `README.md` says how to run it |
 | `needs_review` | The status of a result that code would not accept. It waits for Ana Morales and is never posted as done |
 | Limit stop | A run that ended because it reached a turn limit or a budget, not because the model finished ([22.6](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-counts-as-done/)) |
 | Missing or misapplied | A pattern is missing when nobody chose the row's owner. It is misapplied when the row has an owner and the wrong value (27.6) |
 
-<!-- OPEN: the unusual vendor, what is unusual about it, and who receives a review's `needs_review` are not decided (spec, raised point 3d). For the last, this page says Ana Morales, as Lab 24 does, which is the spec's proposal. The other option is Dave Kowalski, who asked for the review. -->
+<!-- EDITOR: the unusual vendor's invoice is INV-8344, from vendor id `V011`, which is in no vendor list, dated 2027-04-28, $1,860.00, Net 30, with no purchase order (the kit's proposal S1). `find_vendor` returns an error for it, so a workflow whose branches are "has a purchase order" and "has none" has no branch for it, and `docs/policies/ap-triage-rules.md:5` already says such an invoice is an exception. The other options, from the spec: an invoice with no purchase order, or one with no due date, which the spec doubts are unusual enough. -->
+
+<!-- EDITOR: a review's `needs_review` waits for Ana Morales, as Lab 24 does (decision E13, the spec's proposal). The other option is Dave Kowalski, who asked for the review. -->
 
 #### Task 2. Compare and choose (Claude Code)
 
@@ -140,17 +147,17 @@ Then give it the second prompt, for the orchestrator.
 > 1. Tell me the budget and how many requests you expect. Then run `sessions/month-end.md` live once more on each build, so that each has two runs. Run the review check on both.
 > 2. For each build and each step of the table, say whether the step ran in the same place in both runs. Stop there and wait for my prediction. Then show me, for one invoice, the workflow's spans from both runs side by side, with each `search_policy` query.
 > 3. Add those results to `docs/architecture.md`: for each step, one cell for each build.
-> 4. Run each build once on the unusual vendor's invoice, as the kit's `README.md` describes. Show me what each build did with it, step by step, and what the review check said about that invoice.
+> 4. Run each build once on the unusual vendor's invoice. It is served by its own connector, `npm run connector:unusual`, and each build takes that connector's address with `--connector`, as the kit's `README.md` describes. Each build then reviews that one invoice only. Show me what each build did with it, step by step, and what the review check said about that invoice.
 > 5. Under the table, write one line for each build: the check's result, the unusual vendor's result, and the cost of each run.
 > 6. Now the audit need, as two questions. For each build, and for the invoice the auditors asked about, which `README.md` names: did the same steps run in the same order in both runs? Is there a record of each step, with the values it used? Answer from the traces, and quote the spans.
 > 7. The hosted worker gets no build here. For each row of the table, tell me whether my code could hold that row if the review ran as one hosted session, and which sentence of 27.5 says so.
 > 8. Ask me for my choice between the two builds, and for its price in my own words. Write both at the end of `docs/architecture.md`, as a diff for my approval. Then ask me for my answer to the auditors' two questions, and add it to `ports/ch27.md` with my prediction.
 
-**What good looks like:** four live runs, and each passes the check. The workflow's code steps ran in the same place both times, because your code fixed their order. Inside the model's step the search queries can differ, and its one tool, its turn limit and the check still limit it. Your table says whether the orchestrator's two runs took the same path. A different path is not a failure: both of its runs are recorded. A record answers the auditors' first question for either build. Only steps that code holds answer their second. The workflow marks the unusual vendor's invoice `needs_review`, and it waits for Ana. The orchestrator handles it by a path of its own. Your choice names its price. For the workflow, the price is every case no branch covers. For the orchestrator, it is a higher cost and a path that nothing promises. Your prediction: not always. A model's wording changes from run to run, so the step the model keeps cannot promise the same searches.
+**What good looks like:** four live runs, and each passes the check. The workflow's code steps ran in the same place both times, because your code fixed their order. Inside the model's step the search queries can differ, and its one tool, its turn limit and the check still limit it. Your table says whether the orchestrator's two runs took the same path. A different path is not a failure: both of its runs are recorded. A record answers the auditors' first question for either build. Only steps that code holds answer their second. The workflow marks the unusual vendor's invoice `needs_review`, and it waits for Ana. The review check passes that entry, because the invoice has one, and a person decides it. The orchestrator handles it by a path of its own. Your choice names its price. For the workflow, the price is every case no branch covers. For the orchestrator, it is a higher cost and a path that nothing promises. Your prediction: not always. A model's wording changes from run to run, so the step the model keeps cannot promise the same searches.
 
 <!-- OPEN: every result in Task 2's "What good looks like" is the spec's expected result, not a recorded one. The recorded runs confirm or change each: whether the workflow passes twice by the same steps, whether the orchestrator's two paths differ, what the orchestrator does with the unusual vendor, and each cost. -->
 
-<!-- OPEN: whether an invoice marked `needs_review` passes the review check is the editor's call (spec, raised point 20). The spec proposes that it has an entry, so the check passes it, and "it may never skip one" holds because a person decides it. The other choice: the check fails the review until a person has decided the invoice. Task 2's step 4 shows what the check says, and "What good looks like" names the answer once that is decided. -->
+<!-- EDITOR: an invoice marked `needs_review` passes the review check, because it has an entry, and "it may never skip one" holds because a person decides it (decision E13, the spec's proposal, now in "What good looks like"). The other choice: the check fails the review until a person has decided the invoice. -->
 
 **Checkpoint:** the table has a result for each step and each build, one line of results under it for each build, and your choice with its price.
 
@@ -162,7 +169,7 @@ Then give it the second prompt, for the orchestrator.
 
 *Goal:* each of three faults named from its trace and placed on a run row of your table, before you read any code. Then the same row set in your own two builds, with one test for each fault.
 
-*Where:* the three traces in `traces/broken/`, with no key and no network. Then your own builds. The kit has no broken code.
+*Where:* the three traces in `traces/broken/`, `trace-1.jsonl` to `trace-3.jsonl`, with no key and no network. Their names say nothing of the fault. Then your own builds. The kit has no broken code. The three traces are not recorded yet, so this task waits for them.
 
 **Predict:** a builder starts a run on the Claude Agent SDK and sets no limits at all. The model repeats one tool call again and again. What ends the run?
 
@@ -180,7 +187,9 @@ Then give it the second prompt, for the orchestrator.
 
 **What good looks like:** you named each fault before step 4. The first trace repeats one call, and it has no limit stop. Its row is "when the run stops", and its pattern is tool-use loop termination. The second trace shows a subagent whose first request holds the parent's conversation. Its row is "what a helper sees", and its pattern is subagent isolation ([26.5](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/isolation-with-subagents/)). The third trace shows a note saved for Cedar Ridge in a Brightline run, so the answer holds a fact that no Brightline tool result holds. Its row is "whose notes the run may read", and its pattern is memory, with one store for each person and company ([26.6](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/memory-outside-the-window/)). The third has a name in 24.7's list, hallucination. The first two have none, and you invented none. In your own builds, the memory handler already kept one folder for one person and one company, so the new test there is for a company. All three tests pass, and both builds still pass the check. Your prediction: nothing ends it. On that SDK, the turn limit and the budget are both "No limit" unless you set them.[^anthropic-sdk-agent-loop]
 
-<!-- OPEN: no key for Task 3 can be written until the three broken traces are recorded: what makes the first run loop, how many times its call repeats, where each fault began (24.8), whether each pattern is missing or misapplied, and the words of the Cedar Ridge note in the third. -->
+<!-- EDITOR: what each broken trace holds follows the kit's proposal S3. The first: the SDK worker with no limit, the practice connector's `search_policy` answering "try again", the same call repeated, and the run stopped from outside, so no limit stop. The second: an orchestrator whose third `vendor-lookup` received the parent's first message and two decisions before its brief. The third: a memory folder shared by every company, holding Cedar Ridge's own rule, "An invoice over $2,500.00 needs the general manager's approval before payment.", so Brightline's INV-8301 ($4,825.00) is called a problem with no Brightline tool result behind it. The other option: other faults on the same three run rows, chosen when the traces are recorded. -->
+
+<!-- OPEN: no key for Task 3 can be finished until the three broken traces are recorded: how many times the first trace's call repeats, where each fault began (24.8), and whether each pattern is missing or misapplied. The second trace needs a copy of the orchestrator that allows a fork, because the reference build denies forks (NOTES.md, "Not settled", 4). -->
 
 **Checkpoint:** three faults named from their traces, three tests passing, and both builds still passing the review check.
 
@@ -211,13 +220,13 @@ Then give it the second prompt, for the orchestrator.
 
 *Goal:* the orchestrator on the OpenAI Agents SDK, with agents as tools and a turn limit your code passes. Then one handoff, and what the second agent received.
 
-*Where:* the port's folder in the kit, run from the fixtures in `tests/fixtures/openai/`, with no key.
+*Where:* the port's folder, `ports/openai/month_end/`, in Python, run from the fixtures in `tests/fixtures/openai/month-end/`, with no key. The folder holds the kit's replay model, which answers from a fixture and keeps every request it receives, with two tests. The fixtures are not recorded yet, so this task waits for them.
 
 **Predict:** you change one specialist from a tool into a handoff, and set no filter. What does that agent's first request hold?
 
 **In plain words.** The table does not change when the SDK does. You rebuild the same column, "the orchestrator", with another vendor's parts. Then you make one change on purpose, and read in a request what it did to one run row.
 
-> Read 27.7. Use only the fixtures in `tests/fixtures/openai/`. Send no live request.
+> Read 27.7. Use only the fixtures in `tests/fixtures/openai/month-end/`. Send no live request.
 >
 > 1. Build the month-end orchestrator on the OpenAI Agents SDK. One manager agent gets Dave's request. Each subagent from Task 1 becomes a specialist agent that the manager calls as a tool, with the same prompt and the same tools.
 > 2. Pass the turn limit yourself on every run, with the value from my table. Do not rest on the SDK's default. Write a test from a fixture: a run that passes the limit ends with the SDK's own error for it, and my code records a limit stop.
@@ -228,9 +237,11 @@ Then give it the second prompt, for the orchestrator.
 
 **What good looks like:** the manager calls each specialist as a tool and keeps control of the conversation.[^openai-agents-sdk-orchestration] Your code passes `max_turns`, and the test shows the SDK's `MaxTurnsExceeded` error recorded as a limit stop.[^openai-agents-sdk-running] The review check runs on the port's answer unchanged, because it reads the answer and the tool results, and never the SDK. As a tool, the specialist's first request holds what the manager passed. After the handoff, the second agent's first request holds the earlier conversation.[^openai-agents-sdk-handoffs] That is the second broken trace's fault, on another vendor's SDK. Your prediction: the whole conversation so far. A handoff shares it unless you set an `input_filter`.[^openai-agents-sdk-handoffs]
 
-<!-- OPEN: Task 4's fixtures in `tests/fixtures/openai/` are not built. Whether they can show a specialist's first request, and the second agent's first request after a handoff, is not tested. The port's language and folder are also not decided. -->
+<!-- EDITOR: the port is Python, in `ports/openai/month_end/`, on `openai-agents` 0.24.0, which `py/pyproject.toml` already pins (decision E15 and the kit's proposal S6). Its fixtures are `manager-as-tools.json`, `one-handoff.json` and `past-the-limit.json` in `tests/fixtures/openai/month-end/`, not `tests/fixtures/openai/`, which holds Lab 24's and Lab 25's. A fixture holds the model's answers only, so the first request an agent received is read from the SDK's own run, and the kit's test shows that this works. The other option: a TypeScript port, beside the kit's other TypeScript code. -->
 
-<!-- OPEN: does Lab 27 get an OpenCode task? The spec gives it none, because no page on OpenCode's subagents could be read when it was written. OpenCode's Agents and Permissions pages (opencode.ai/docs/agents/ and opencode.ai/docs/permissions/) were read on November 30, 2026, and 27.7 now says what they say: the model starts a subagent, the parent's permission rules say which ones, and `steps` is its limit. So a fifth task on OpenCode can now be written. The editor chooses. -->
+<!-- OPEN: Task 4's three fixtures are not recorded, so steps 3 to 5 are not yet tested on them. `ports/openai/month_end/` is not under any type-check config, so `npm run check:py` does not check it (NOTES.md, "Not settled", 6). -->
+
+<!-- EDITOR: Lab 27 gets no OpenCode task (decision E15). OpenCode's Agents and Permissions pages were read on November 30, 2026, and 27.7 says what they say, so a fifth task could be written. The other option: a fifth task that runs the orchestrator's split on OpenCode, with `steps` as its limit. -->
 
 **Finish: the pull request and the tag.**
 
@@ -252,7 +263,7 @@ Then give it the second prompt, for the orchestrator.
 
 *Required:* the setup and Tasks 1 to 3. *Practice:* Task 4, on the fixtures.
 
-<!-- OPEN: is Task 4, the port, required? The spec does not say. The line above makes it practice, as Lab 24 does for the OpenAI part of its port, because the developer exam examines Claude. The other option: all four tasks are required. -->
+<!-- EDITOR: Task 4, the port, is practice (decision E15), as Lab 24 makes the OpenAI part of its port, because the developer exam examines Claude. The other option: all four tasks are required. -->
 
 ### Apply it to your vertical (optional)
 

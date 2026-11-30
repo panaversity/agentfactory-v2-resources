@@ -13,14 +13,14 @@ All commands run in the end state, `../end-state/brightline-ap`, with `npm run c
 | 3 | Task 3: after the cut at the tool | The same | The same, with the `fields` instructions on | 1 |
 | 4 | Task 3: one request with both the clearing and the summary by threshold, for its status code | Task 3's key, check 7 | Not built as a command: the first request of run 5 carries both | 1 request |
 | 5 | Task 3: with clearing on | The keys | `npm run month-end -- --out traces/task-3-clearing.jsonl --yes` | 1 |
-| 6 | Task 4: with the summary's instructions, for `usage.iterations` | The keys | The same command, with `summary.instructions_file` naming `prompts/month-end-summary.v1.md` | 1 |
-| 7 | Task 4, step 4: two short runs from the same turn | Task 4's key, check 4 | Two config copies, `after_summary` set and not set | 2 |
+| 6 | Task 4: with the summary's instructions, for `usage.iterations` | The keys | `npm run month-end -- --config sessions/month-end.task-4.config.json --out traces/task-4.jsonl --yes`. That copy names `prompts/month-end-summary.v1.md`, leaves the clearing out and sends `find_vendor` with no `fields`, so the AP notes reach the 50,000 trigger (about turn 40 by `size`) | 1 |
+| 7 | Task 4, step 4: two short runs from the same turn | Task 4's key, check 4 | First `sessions/month-end.task-4.config.json` as shipped (`after_summary: "send_progress_file"`), then a copy of it with `after_summary: "none"` and instructions that tell the worker to view the progress file after a summary | 2 |
 | 8 | Task 4: one summary on demand | Task 4's key, check 5 | `summarizeNow()` in `src/loop/compaction.ts`. No script calls it yet | 1 request |
 | 9 | Task 5: the baseline, the run with `vendor-lookup`, one short run with project settings on | Task 5's key. The second is also Lab 27's `traces/month-end-pass.jsonl` | `npm run month-end:sdk -- --yes`, then with `--subagent`, then with `--subagent --project-settings` | 3 |
 | 10 | Task 6: two Codex and two OpenCode sessions, each compacted by hand halfway | `ports/ch26.md` | By hand, from `sessions/month-end.md` | 4 sessions |
 | 11 | A hosted session long enough to be compacted | `traces/hosted-month-end-events.jsonl` | Needs Lab 23 live. Until then the file is scripted (E9) | |
 
-Rows 2 to 8 need config copies that the reference build does not ship: write each beside `sessions/month-end.config.json` and pass it with `--config`.
+Rows 6 and 7 use `sessions/month-end.task-4.config.json`, which the reference build ships. Rows 2 and 3, and row 7's second run, need config copies that it does not ship: write each beside `sessions/month-end.config.json` and pass it with `--config`.
 
 After the recordings:
 

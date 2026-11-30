@@ -34,7 +34,8 @@ E2 (the end state is here, outside every zip), E3 (one rules file: `prompts/ap-w
 - **R7.** The review check is appended to `src/hosted/check-triage.ts`, with `npm run check:review`. It is TypeScript only.
 - **R8.** `find_vendor`'s new input is `fields`, a list. It is in the practice connector and `tools/ap-tools.json` only.
 - **R9.** The memory folder is `data/memory/org_brightline/dave/`.
-- **R10.** The clearing: trigger 20,000 tokens, keep 3 tool uses, clear at least 5,000. Both numbers wait for a run.
+- **R10.** The clearing: trigger 8,000 tokens, keep 3 tool uses, clear at least 2,000. The first proposal, 20,000 and 5,000, was above the session's size after Task 3's cut, about 14,000 tokens, so it would never clear. The context-editing page sets no minimum for either (its defaults: trigger 100,000, `clear_at_least` none). By `size`, 8,000 is first reached at about turn 33 after the cut, with about 3,700 tokens of tool results older than the last 3 tool uses, so one clearing can take 2,000. Both numbers wait for a run.
+- **R10a.** Task 4's copy of the settings, `sessions/month-end.task-4.config.json`: the main file with the clearing left out and `find_vendor_fields: "none"`, which has the loop (`toolInput()` in `src/loop/session.ts`) send each `find_vendor` call with no `fields`. The AP notes then reach the 50,000 trigger again, at about turn 40. The record's runs 6 and 7 use it. `build_lab26.py check` holds it to the main file.
 - **R11.** `prompts/month-end-summary.v1.md`, the summary's instructions. After a summary, the reference loop sends the progress file's text in the next user message (`after_summary: "send_progress_file"`): which of step 4's two ways is kept waits for a run.
 - **R12.** Task 5: `src/sdk/vendor-lookup.ts` and `src/sdk/month-end.ts`, with `npm run month-end:sdk`. The parent's changed instructions are `prompts/ap-worker.subagent.md`.
 - **R13.** The session's limits: 80 turns, $1.00, 30 minutes, on `claude-sonnet-5-5`. Prices are empty until the day of a run (O26.4, O26.8).
@@ -42,7 +43,7 @@ E2 (the end state is here, outside every zip), E3 (one rules file: `prompts/ap-w
 
 ## Not settled
 
-1. **After Task 3's cut at the tool, no summary arrives.** By the kit's estimate (4 characters a token) the session is about 77,000 input tokens, 63,000 of them `find_vendor` results, and the trigger is reached at turn 40, after 12 invoices. With the notes cut, the whole session is about 14,000 tokens, far below the lowest trigger a summary by threshold takes. Tasks 3 (the request with both edits) and 4 (steps 1, 3 and 4) need a summary.
+1. **After Task 3's cut at the tool, no summary arrives.** By the kit's estimate (4 characters a token) the session is about 77,000 input tokens, 63,000 of them `find_vendor` results, and the trigger is reached at turn 40, after 12 invoices. With the notes cut, the whole session is about 14,000 tokens, far below the lowest trigger a summary by threshold takes. The page now expects that in Task 3, and Task 4's live runs use R10a's copy, with every field and no clearing. Task 3's request with both edits still needs only its status code. Whether the run with R10a's copy is summarized waits for the run.
 2. With a summary at turn 40, the invoices the check fails are the ones called a problem after it. In the E10 fallback they are INV-8316, 8340, 8341 and 8342, with ok invoices between them: "together at the end" is true of the turns, not of every row.
 3. `prompts/ap-worker.subagent.md` is not a new `ap-worker.v<N>.md`: a version that stops the parent calling `find_vendor` would break the loop and hosted workers built from the same file.
 4. Version 4's progress-file lines reach the hosted worker, which has no memory tool. The lines begin "when you have the memory tool".
@@ -55,7 +56,7 @@ E2 (the end state is here, outside every zip), E3 (one rules file: `prompts/ap-w
 1. Say that Friday's run is not recorded yet, so the setup step cannot show its replay, and Task 1's steps 1, 2 and 5 and Task 2's steps 1 to 5 wait. If the run is scripted after three tries, say so (E10, the page's third OPEN).
 2. Say that `traces/hosted-month-end-events.jsonl` is scripted (E9), at Task 4, step 7, and that the empty-summary fixture is scripted.
 3. Name what the kit ships: `sessions/month-end.config.json`, `data-month-end/`, `sessions/month-end-tool-results.jsonl`, `npm run replay`, `npm run month-end`, `npm run connector:month-end`; and what the reader makes: `npm run check:review`. The OPEN comments can take these names.
-4. Tasks 3 and 4: say what the reader does when the cut at the tool leaves the window below 50,000 tokens (Not settled, 1). One way: Task 4 reads the summary of Task 2's run, or runs with the notes left in.
+4. Tasks 3 and 4: say what the reader does when the cut at the tool leaves the window below 50,000 tokens (Not settled, 1). Done on the page: Task 4 reads Task 2's summary, and its live runs send every field with the clearing off (R10a). The page's OPEN at Task 3 on the clearing's values can take R10's 8,000 and 2,000.
 5. Task 5, step 4: name where the parent's changed instructions go (Not settled, 3).
 6. Task 5, step 7: the kit has a `CLAUDE.md` at the root already, so "add one line, then take it out", not "delete the file".
 7. Task 1: the page's C26.3 is settled: version 2's sentence has no "for each".

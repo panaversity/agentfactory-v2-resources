@@ -17,7 +17,8 @@ Each is a proposal for the editor (`../NOTES.md`, R1 to R14), or follows a decis
 | The worker's instructions (E3) | `prompts/ap-worker.v3.md` adds "Every invoice that a review calls a problem carries its own policy line." `v4.md` adds two lines on the progress file. `agents/ap-worker.md` is built from version 4 |
 | The memory tool (R9) | `src/loop/memory.ts` maps `/memories` to `data/memory/org_brightline/dave/`, which git ignores. It refuses a path that leaves the folder |
 | `find_vendor` (E11, R8) | An optional input, `fields`. With none, the result is today's, byte for byte. In the practice connector and `tools/ap-tools.json` only |
-| Clearing (R10) | `clear_tool_uses_20250919`: trigger 20,000, keep 3, clear at least 5,000, and the memory tool excluded. Both numbers are TODO(run) |
+| Clearing (R10) | `clear_tool_uses_20250919`: trigger 8,000, keep 3, clear at least 2,000, and the memory tool excluded. The trigger is below the session's size after the cut, about 14,000 tokens by `size`, which puts the first clearing at about turn 33. Both numbers are TODO(run) |
+| Task 4's settings | `sessions/month-end.task-4.config.json`: the main file with the clearing left out and `find_vendor_fields: "none"`, so the loop sends each `find_vendor` call with no `fields` and the AP notes reach the 50,000 trigger again |
 | The summary (R11) | By threshold at 50,000, with `prompts/month-end-summary.v1.md` as its instructions. Its cost is read from `usage.iterations`. A summary with no content is recorded, and the loop's own copy is kept |
 | After a summary (R11) | The loop sends the progress file's text in the next user message. TODO(run): step 4's two runs decide this |
 | The summary on demand | `src/loop/compaction.ts`: a request of its own with `compact-2026-09-04`, `stop_reason` read first, and the block swapped in for the messages it summarizes. The block's role in the next request is not verified |
@@ -31,7 +32,7 @@ Clean: every `typecheck` script, `check:agent-config`, `agent:build -- --check`,
 
 | Command | Passed | Skipped, each waiting for a recording |
 | --- | --- | --- |
-| `npm run test:session` | 45 | |
+| `npm run test:session` | 46 | |
 | `npm run test:sdk` | 20 | |
 | `npm run test:output` | 62 | 3 |
 | `npm run test:port` | 10 | 1 |
@@ -45,7 +46,6 @@ Clean: every `typecheck` script, `check:agent-config`, `agent:build -- --check`,
 ## Not here
 
 - Any recording: Friday's run, the runs of Tasks 2 to 5, the Codex and OpenCode rows.
-- A run in which a summary arrives after the cut at the tool (`../NOTES.md`, "Not settled", 1).
 - `fields` in the two staging connectors.
 - The pull requests, the two reviews, and the tag `ch26`. Lab 27's builder makes the first commit.
 - A real hosted session's events.
