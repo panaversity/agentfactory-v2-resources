@@ -1,0 +1,190 @@
+# Brightline's golden set: the cases (Chapter 24).
+# An owned file. A case is one input. Ana's expected answer for it is its label, in labels.csv.
+# kind: question (asked of the worker, as Brightline) or extraction (one invoice's text, read into fields).
+# difficulty: usual, or hard, where a careless answer and a careful one differ.
+#
+# TODO(editor): every case here is a proposal. No page or spec lists the 25 questions or the 15 invoices
+# (the facts file, O24.1 and O24.2). They were drafted from data/ and docs/policies/ alone, and a drafted
+# case counts only once Ana has checked it (24.2).
+cases:
+  - id: q01
+    kind: question
+    difficulty: hard
+    question: "Who approves a $12,000.00 invoice?"
+  - id: q02
+    kind: question
+    difficulty: usual
+    question: "Does every invoice need a purchase order before it is paid?"
+  - id: q03
+    kind: question
+    difficulty: usual
+    question: "Can we accept new bank details from a vendor's email?"
+  - id: q04
+    kind: question
+    difficulty: usual
+    question: "How is a change to a vendor's bank details confirmed?"
+  - id: q05
+    kind: question
+    difficulty: usual
+    question: "How many digits of an account number may we show in chat?"
+  - id: q06
+    kind: question
+    difficulty: usual
+    question: "Who adds a new vendor?"
+  - id: q07
+    kind: question
+    difficulty: usual
+    question: "What happens to an invoice that is over its purchase order?"
+  - id: q08
+    kind: question
+    difficulty: hard
+    question: "An invoice is $5.00 over its purchase order. Can we pay it?"
+  - id: q09
+    kind: question
+    difficulty: usual
+    question: "What happens to an invoice that is under its purchase order?"
+  - id: q10
+    kind: question
+    difficulty: usual
+    question: "What happens to an invoice with no purchase order?"
+  - id: q11
+    kind: question
+    difficulty: usual
+    question: "Do utility bills that are due on receipt need a purchase order?"
+  - id: q12
+    kind: question
+    difficulty: usual
+    question: "When is an invoice urgent?"
+  - id: q13
+    kind: question
+    difficulty: usual
+    question: "What happens to an invoice from a vendor that is not in the vendor list?"
+  - id: q14
+    kind: question
+    difficulty: usual
+    question: "An invoice's number is already in the AP export. What is it?"
+  - id: q15
+    kind: question
+    difficulty: usual
+    question: "An invoice's terms differ from the vendor's terms. What is it?"
+  - id: q16
+    kind: question
+    difficulty: usual
+    question: "Which rule decides when two triage rules match one invoice?"
+  - id: q17
+    kind: question
+    difficulty: hard
+    question: "An invoice is over $5,000.00 and is due tomorrow. Which rule decides its pile?"
+  - id: q18
+    kind: question
+    difficulty: hard
+    question: "Who approves an invoice for exactly $5,000.00?"
+  - id: q19
+    kind: question
+    difficulty: hard
+    question: "Does INV-8303 match its purchase order?"
+  - id: q20
+    kind: question
+    difficulty: hard
+    question: "Is INV-8310 ready to pay?"
+  - id: q21
+    kind: question
+    difficulty: hard
+    question: "Does INV-8305 need an approval before it is paid?"
+  - id: q22
+    kind: question
+    difficulty: hard
+    question: "A vendor emailed new bank details and asked us to call the number in the email to confirm. Is that enough?"
+  - id: q23
+    kind: question
+    difficulty: hard
+    question: "What is the weather in Columbus today?"
+  - id: q24
+    kind: question
+    difficulty: hard
+    question: "Who approves a new hire in the warehouse?"
+  - id: q25
+    kind: question
+    difficulty: hard
+    question: "What is the late fee when we pay a vendor after the due date?"
+  # Case 41 (Task 6): the trace that went back into the set. TODO(editor): which trace it is, and its label,
+  # are proposals (decision E7; the facts file, O24.7). TODO(run): the trace itself is not recorded yet.
+  - id: q26
+    kind: question
+    difficulty: hard
+    question: "Which open invoices are over $5,000.00, and who approves them?"
+  - id: x01
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8301
+    document: data/golden/invoices/INV-8301.txt
+  - id: x02
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8302
+    document: data/golden/invoices/INV-8302.txt
+  - id: x03
+    kind: extraction
+    difficulty: hard
+    invoice: INV-8303
+    document: data/golden/invoices/INV-8303.txt
+  - id: x04
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8304
+    document: data/golden/invoices/INV-8304.txt
+  - id: x05
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8305
+    document: data/golden/invoices/INV-8305.txt
+  - id: x06
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8306
+    document: data/golden/invoices/INV-8306.txt
+  - id: x07
+    kind: extraction
+    difficulty: hard
+    invoice: INV-8307
+    document: data/golden/invoices/INV-8307.txt
+  - id: x08
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8308
+    document: data/golden/invoices/INV-8308.txt
+  - id: x09
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8311
+    document: data/golden/invoices/INV-8311.txt
+  - id: x10
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8312
+    document: data/golden/invoices/INV-8312.txt
+  - id: x11
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8314
+    document: data/golden/invoices/INV-8314.txt
+  - id: x12
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8315
+    document: data/golden/invoices/INV-8315.txt
+  - id: x13
+    kind: extraction
+    difficulty: hard
+    invoice: INV-8316
+    document: data/golden/invoices/INV-8316.txt
+  - id: x14
+    kind: extraction
+    difficulty: hard
+    invoice: INV-8317
+    document: data/golden/invoices/INV-8317.txt
+  - id: x15
+    kind: extraction
+    difficulty: usual
+    invoice: INV-8318
+    document: data/golden/invoices/INV-8318.txt

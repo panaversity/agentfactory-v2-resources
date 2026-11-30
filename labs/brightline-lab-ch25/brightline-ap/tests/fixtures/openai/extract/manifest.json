@@ -1,0 +1,10 @@
+{
+  "recorded": false,
+  "name": "openai-extract",
+  "commit": null,
+  "recorded_on": null,
+  "extraction": { "model": null, "prompt": "prompts/extract-invoice.v3.md", "api": "OpenAI Responses API" },
+  "judge": null,
+  "prices": null,
+  "note": "TODO(run): not recorded yet. The Responses API's answers for the 16 extraction cases go here."
+}

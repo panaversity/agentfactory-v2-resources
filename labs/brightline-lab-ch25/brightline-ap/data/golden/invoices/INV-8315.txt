@@ -1,0 +1,16 @@
+CARDINAL FORKLIFT SERVICE
+INVOICE
+
+Invoice number: INV-8315
+Invoice date:   February 17, 2027
+Terms:          Net 15
+Customer:       Brightline Wholesale Supply, Accounts Payable
+Vendor number:  V008 (our number in your vendor list)
+Purchase order: PO-7012
+
+Description                                  Amount
+Goods and services per purchase order PO-7012   $1,232.56
+
+Subtotal                                 $1,232.56
+Sales tax (7.5%)                            $92.44
+Total due                                $1,325.00
