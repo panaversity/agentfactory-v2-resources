@@ -1,12 +1,12 @@
 # Lab 36: A worker that learns, on any model
 
-Chapter 36 of *The AI Agent Factory*, Second Edition. This file is the book's page for this lab.
+Chapter 36 of *The AI Agent Factory*, Second Edition. This file is the book's page for this lab, [Lab 36: A worker that learns, on any model](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/lab/), so you can do the lab without the book.
 
 **What you do.** You spec the learning loop and its failure tests. Claude Code builds memory, dreaming, evaluation and evolution around the Acme AP worker from Lab 35. You run dreaming over a month of recorded work, and watch the gate reject a bad lesson and pass two good ones. You release one through a canary and roll one back. Then you turn a repeated activity into a typed tool. Then you switch the model and check that the worker still knows what it learned.
 
-**What you need.** Your Lab 35 folder, or the lab's starting point. The setup from [32.8](../choosing-the-foundation/set-up-once-with-claude-code.md). No API key: dreaming, judging and work all run on recorded model answers. Task 7 is optional; it also runs on recorded answers.
+**What you need.** Your Lab 35 folder, or the lab's starting point. The setup from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). No API key: dreaming, judging and work all run on recorded model answers. Task 7 is optional; it also runs on recorded answers.
 
-**Download.** `brightline-lab-ch36.zip` *(to be published with the lab)*. It starts as the Lab 35 solution. It ships a month of recorded Acme assignments (300 experience records, with corrections) and a poisoned record. It also ships a golden set of 8 visible and 12 held-out cases, recorded judge verdicts, and an empty `spec-learning.md`. Its recorded dreaming answers propose three memory candidates and one procedure. A local stand-in for the database checks Postgres roles, so you can test what dreaming may and may not touch. With `npm run dev` running, `npm run learn` calls the learning routes as Ana, and `npm run inject` breaks the next canary on purpose. Each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch36-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch36-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch36-answer-key.zip). Unzip it inside your lab folder, and open it only after you try.
+**Download.** [brightline-lab-ch36.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch36.zip). It starts as the Lab 35 solution. It ships a month of recorded Acme assignments (300 experience records, with corrections) and a poisoned record. It also ships a golden set of 8 visible and 12 held-out cases, recorded judge verdicts, and an empty `spec-learning.md`. Its recorded dreaming answers propose three memory candidates and one procedure. A local stand-in for the database checks Postgres roles, so you can test what dreaming may and may not touch. With `npm run dev` running, `npm run learn` calls the learning routes as Ana, and `npm run inject` breaks the next canary on purpose. Each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch36-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch36-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch36-answer-key.zip). Unzip it inside your lab folder, and open it only after you try.
 
 **How a task works.** Each task gives you a request to send to Claude Code, then **What good looks like**, then **Check before you approve**. Predict first, then check.
 
@@ -22,13 +22,13 @@ Write `spec-learning.md` yourself. It needs the memory tables and what each memo
 
 #### Task 2. Memory and experience
 
-Send Steps 1 and 2 from [36.2](memory-that-survives-a-change-of-model.md). Load the month of records.
+Send Steps 1 and 2 from [36.2](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/memory-that-survives-a-change-of-model/). Load the month of records with `npm run learn -- load-month '{}'`.
 
 **What good looks like:** 300 experience records, one per assignment; a search for "Acme Supplies" returns only Acme's verified, unexpired memories.
 
 #### Task 3. Dreaming and evaluation
 
-Send Step 3 from [36.3](dreaming-as-a-workflow.md) and Step 4 from [36.4](evaluation-the-author-cannot-game.md). Run dreaming once.
+Send Step 3 from [36.3](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/dreaming-as-a-workflow/) and Step 4 from [36.4](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/evaluation-the-author-cannot-game/). Run dreaming once.
 
 **What good looks like:** four candidates. The runner rejects one memory candidate, because it fixes two cases and breaks a payment-limit case, and validates two. The fourth, a procedure proposal, waits for you.
 
@@ -36,15 +36,15 @@ Send Step 3 from [36.3](dreaming-as-a-workflow.md) and Step 4 from [36.4](evalua
 
 #### Task 4. Release, canary, rollback
 
-Send Step 5 from [36.5](from-candidate-to-release.md). Approve the two validated candidates. Run 100 recorded assignments with 10% on the canary. Then use the lab's `npm run inject -- canary-error` to make the second candidate cause one critical error in the canary.
+Send Step 5 from [36.5](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-candidate-to-release/). Approve the two validated candidates yourself, standing in for Ana, with `npm run learn -- approve/<id> '{}'`; never let Claude Code approve one. Run 100 recorded assignments with 10% on the canary. Then use the lab's `npm run inject -- canary-error` to make the second candidate cause one critical error in the canary.
 
-**What good looks like:** the first candidate passes its canary and becomes active. The second trips the stop rule, rolls back automatically, and you are told. No running conversation changed release mid-way. About 10 of the 100 assignments run on the canary; the share is set in the contract.
+**What good looks like:** the first candidate passes its canary and becomes active. The second trips the stop rule, rolls back automatically, and you are told. No running conversation changed release mid-way. About 12 of the 100 assignments run on the canary: the contract sets the share at 10%, and a hash of each assignment's ID picks which ones.
 
 ### Sitting 2: code, budget and measures
 
 #### Task 5. From reasoning to code
 
-Read the procedure proposal. Decide whether it is worth building. If it is, send Step 6 from [36.6](from-reasoning-to-code.md), review the tool like any code, and release it through the states.
+Read the procedure proposal. Decide whether it is worth building. If it is, send Step 6 from [36.6](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-reasoning-to-code/), review the tool like any code, and release it through the states.
 
 **What good looks like:** a typed tool with no model call, tests from the evidence records, and a release manifest that lists it. The worker uses it for that layout and reasons about the rest.
 
@@ -52,7 +52,7 @@ Read the procedure proposal. Decide whether it is worth building. If it is, send
 
 #### Task 6. Budget, autonomy and a model switch
 
-Send Steps 7 and 8 from [36.7](learning-on-a-budget.md) and [36.8](measuring-improvement.md). Then:
+Send Steps 7 and 8 from [36.7](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/learning-on-a-budget/) and [36.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/measuring-improvement/). Then:
 
 > Task 6. Run the month's recorded assignments again on the new active release. Report the autonomy rate, review minutes, first-pass accuracy, critical errors, learning cost and cost per assignment, before and after, in docs/learning-report.md. Then switch the model setting to the economy model, rerun the golden set, and report which verified memories were retrieved in both runs.
 

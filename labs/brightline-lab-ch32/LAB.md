@@ -1,12 +1,12 @@
-# Lab 32: Choose the foundation, with evidence
+# Lab 32: One worker, two foundations, one memo
 
-Chapter 32 of *The AI Agent Factory*, Second Edition. This file is the book's page for this lab.
+Chapter 32 of *The AI Agent Factory*, Second Edition. This file is the book's page for this lab, [Lab 32: One worker, two foundations, one memo](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/lab/), so you can do the lab without the book.
 
 **What you do.** You build the same small AP worker twice, with Claude Code. The first is on Pi Durable in a Durable Object, the second on the OpenAI Agents SDK in a Durable Object. You crash both in the same place and see which one carries on. You move the Pi Durable worker to an economy model and compare. Then you write a one-page memo that chooses Brightline's foundation, with numbers.
 
-**What you need.** Claude Code, Node.js 24 or later, a free Cloudflare account with Wrangler, and a free Neon account. You do not use Neon until a later lab, but set it up now. No API key: every test runs on recorded model answers. Task 5 has an optional live run that needs a model key and costs a few cents.
+**What you need.** Claude Code, Node.js 24 or later, a free Cloudflare account with Wrangler, and a free Neon account. You do not use Neon until a later lab, but set it up now. No API key: every test runs on recorded model answers.
 
-**Download.** `brightline-lab-ch32.zip` *(to be published with the lab; the spike it grew from is in the project files)*. It ships a spec template, a test ledger, recorded model answers, `model.ts`, and the `CLAUDE.md` from [32.8](set-up-once-with-claude-code.md). It also ships test helpers and scripts to send an invoice, answer an approval, crash the worker and read the ledger. Each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch32-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch32-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch32-answer-key.zip). Unzip it inside your lab folder, and open it only after you try.
+**Download.** [brightline-lab-ch32.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch32.zip). It ships a spec template, a test ledger, recorded model answers, `model.ts`, and the `CLAUDE.md` from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). It also ships test helpers and scripts to send an invoice, answer an approval, crash the worker and read the ledger. Each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch32-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch32-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch32-answer-key.zip). Unzip it inside your lab folder, and open it only after you try.
 
 **How a task works.** Each task gives you a request to send to Claude Code, then **What good looks like**, then **Check before you approve**. Predict first, then check.
 
@@ -42,17 +42,19 @@ Fill in `spec.md` yourself. The worker has three tools: `lookup_invoice` (reads,
 
 #### Task 2. Build the worker on Pi Durable
 
+`PiHarness` and `Lifecycle` are the parts of Cloudflare's `agents` package that host Pi Durable in a plain Durable Object ([32.5](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/why-this-open-stack/)).
+
 > Task 2. Build the worker in src/pi-worker.ts on PiHarness and Lifecycle, one Durable Object per conversation, until the three tests pass. Read the installed Pi docs first, as CLAUDE.md says.
 
 **What good looks like:** all three tests pass. `post_invoice` is marked `replay: "safe"` and saves its idempotency key with `api.memo()` before calling the ledger.
 
-**Check before you approve.** Use the checklist in 32.8. Where is the registry created? Where is the key made? Kill the object yourself with the lab's `npm run crash` and read the ledger: how many posts, how many post calls?
+**Check before you approve.** Use the checklist in [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). Where is the registry created? Where is the key made? Kill the object yourself: start the worker with `npm run dev`, and in another terminal run `npm run crash`, then `npm run send -- "Pay invoice INV-1001" c1`, and answer its approval with `npm run answer -- c1 yes`. Then read the ledger with `npm run ledger`: how many posts, how many post calls?
 
 #### Task 3. Build it again on the OpenAI Agents SDK
 
 > Task 3. From the same spec.md, build src/sdk-worker.ts on @openai/agents in a Durable Object, using needsApproval and RunState for the approval. Do not add any other durability. Run the same three tests.
 
-**What good looks like:** tests (b) and (c) pass. Test (a) fails: after the crash, the run does not resume, and nothing records that the invoice was posted.
+**What good looks like:** tests (b) and (c) pass. Test (a) fails: after the crash, the run does not resume. The invoice was posted, and no record says the step had finished.
 
 **Check before you approve.** Explain in one sentence why (b) passes and (a) fails.
 
@@ -70,15 +72,15 @@ Fill in `spec.md` yourself. The worker has three tools: `lookup_invoice` (reads,
 
 > Task 5. Run the five golden AP questions in golden/ against the Pi Durable worker on the recorded Claude Haiku answers and on the recorded economy-model answers. Change only the model setting. Report how many each gets right, and the token cost of each from model.ts.
 
-**What good looks like:** a small table: right answers and cost for each model. *Optional live run:* with a model key and the spending limit set, run the same five questions live and compare.
+**What good looks like:** a small table: right answers and cost for each model.
 
-**Check before you approve.** If the economy model gets one question fewer right, what would that cost in review minutes a month for a medium worker? Use the review numbers in 32.3.
+**Check before you approve.** If the economy model gets one question fewer right, what would that cost in review minutes a month for a medium worker? Use the review numbers in [32.3](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-model-is-the-biggest-bill/).
 
 #### Task 6. Write the memo
 
 **Goal:** a decision someone can act on.
 
-Write `docs/foundation-memo.md` yourself, in one page. Use the cost table in 32.4 and your numbers from Tasks 4 and 5. Answer four questions:
+Write `docs/foundation-memo.md` yourself, in one page. Use the cost table in [32.4](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/price-your-own-worker/) and your numbers from Tasks 4 and 5. Answer four questions:
 
 1. Which foundation should Brightline use for this worker, today?
 2. How much would it save a month, against the cost-tuned Claude setup?
@@ -89,7 +91,7 @@ Then:
 
 > Task 6. Read docs/foundation-memo.md. Check every number against model.ts and my results. List any number that does not match, and any claim the evidence does not support. Do not rewrite the memo.
 
-**Check before you approve.** Does your memo name the data rule from 32.7? A memo that ignores where the data may go is not finished.
+**Check before you approve.** Does your memo name the data rule from [32.7](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/when-each-fits/)? A memo that ignores where the data may go is not finished.
 
 ### What you have now
 
