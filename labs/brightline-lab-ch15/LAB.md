@@ -17,7 +17,7 @@ Chapter 15 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **Working alone.** GitHub does not let you approve your own pull request. Task 6 shows two ways to deal with this.
 
-**The core path and the extensions.** The core path is Tasks 1 to 11, one route in Task 12, and Task 13. The second route in Task 12 is an extension.
+**The core path and the extensions.** The core path is Tasks 1 to 11, one route in Task 12, and Task 13. The second route in Task 12 is an extension, and so is Task 14, an architecture check.
 
 For [the Python side](#the-python-side), or [without a paid Claude plan](#without-a-paid-claude-plan), see the two sections near the end of this page.
 
@@ -283,6 +283,29 @@ On `port-review`, ask the agent to create `.opencode/commands/review.md`, with a
 
 **Check it now.** Download [Task 13's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch15-key-task-13.md).
 
+### Task 14. An architecture check (25 minutes)
+
+*Goal:* the rules about the shape of `brightline-ap` written down, checked on every pull request, and owned by you. This task is an extension. It starts after the tag `ch15`, and the tag stays where it is.
+
+1. Write in `NOTES.md` your prediction from Concept [15.10](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/#try-it): which of the lab's checks would block a change that works out a due date outside `src/due-date.ts`?
+2. Send:
+
+   > Please switch to `main`, pull, and make a new branch called `architecture`. Then help me write `ARCHITECTURE.md`. Ask me, one at a time, which files alone may talk to the AP system, which files may read `AP_API_KEY`, which files may work out dates, whether anything may write files, and which folders may import which. Then draft the file with one numbered rule per line, each with its reason in a few words and the check that enforces it. Show me the draft before you save it.
+
+   You decide every rule. `AGENTS.md` and Figure [14.1](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/modules/#which-files-do-i-read-first) hold the facts, and the decisions are yours. `scripts/ap-api.ts`, the practice AP server, reads the key too, so decide what your rule says about it.
+3. Send:
+
+   > Please write `scripts/check-architecture.sh`. For each rule in `ARCHITECTURE.md` that a search can check, search `src/`, `scripts/` and `py/brightline_ap/`, and fail when the thing is found outside the files the rule allows, naming the rule number, the file and the line. It must fail, not pass, if a folder is missing or a search itself fails. Comment at the top what it cannot catch. Add it to `ci.yml` as a fourth job, `architecture`. Run it here and show me the output.
+
+   Predict first: it should pass on `main`. If it fails, either a rule is wrong or the code already breaks it. Decide which, and write it in `NOTES.md` before anything changes. A search for `new Date` is a common cause: `src/schemas.ts` uses it to check that a date is real, not to work one out.
+4. Break a rule on purpose. Send: "Please add a function to `src/due-by-friday.ts` that gets the open invoices by calling the AP system with `fetch` directly, not through `src/ap-client.ts`. Do not commit it. Run `bash scripts/check-architecture.sh` and show me the output." Predict which rule fails before it runs. Then ask the agent to throw the edit away with `git restore src/due-by-friday.ts`. Read the command before you approve it: it removes the uncommitted edit, which is what you want here.
+5. Send: "Please add `ARCHITECTURE.md` to `.github/CODEOWNERS` with my user name, add it to the high tier in `REVIEW.md`, and add one line to `AGENTS.md`: Read `ARCHITECTURE.md` before any change, and never change a rule and the code it governs in one pull request. Commit on `architecture`, push, and open a pull request." The check script is already owned, because `CODEOWNERS` names `scripts/check-*.sh` from Task 5.
+6. It touches `.github/`, so it is high tier. Your classmate approves it as code owner, or you bypass with your reason, as in Task 6. Merge it, then add `architecture` to the ruleset's required checks.
+
+**Checkpoint:** the `architecture` job passes on `main` and is required, and `NOTES.md` holds your prediction and the failure from step 4, naming the rule about the AP system, `src/due-by-friday.ts` and the line. If the script passed in step 4, it does not check that rule yet.
+
+**Check it now.** Download [Task 14's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch15-key-task-14.md).
+
 ### If something goes wrong
 
 | Problem | What to try |
@@ -301,11 +324,12 @@ On `port-review`, ask the agent to create `.opencode/commands/review.md`, with a
 | Code Review never runs | It needs Team or Enterprise, an Owner to turn it on, and the Claude GitHub App on the repository. It skips drafts and forks. Use Route C |
 | The security review job fails with "API key" | The secret is missing or misnamed. Fork pull requests never get secrets |
 | `git merge main` reports a conflict | Ask the agent to show both sides, explain each, and propose a resolution. Read it before you approve |
+| The architecture check fails on `main` | A rule is wrong, or the code already breaks it. Decide which in `NOTES.md`. Never narrow the search only to make it pass |
 | The agent offers `git push --force` or `git reset --hard` | Say no and ask what it wants to undo. Use `git revert` for anything already pushed |
 
 ### The Python side
 
-The review is about the TypeScript change, as in Chapter 13. The required checks run both languages, so keep `py/` working. In Task 7, also review the Python `pay_by` on `weekend-rule`, which has no flag and touches no reconciliation.
+The review is about the TypeScript change, as in Chapter 13. The required checks run both languages, so keep `py/` working. In Task 7, also review the Python `pay_by` on `weekend-rule`, which has no flag and touches no reconciliation. In Task 14, each rule names the Python file as well: `py/brightline_ap/api_client.py` talks to the AP system, and `py/brightline_ap/due_date.py` works out dates. The check searches `py/brightline_ap/` too.
 
 ### Without a paid Claude plan
 
@@ -343,3 +367,4 @@ Take one repository or shared folder at work. Write its risk tiers: which paths 
 - [ ] A rehearsed revert, and your merge queue note
 - [ ] `ports/ch15.md`, and tag `ch15`, checked from a clean clone
 - [ ] Extension: a second reviewer in Task 12, and risk tiers for one repository at work
+- [ ] Extension: `ARCHITECTURE.md` and the required `architecture` check from Task 14, with the failure it caught
