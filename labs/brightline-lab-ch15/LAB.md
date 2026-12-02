@@ -290,12 +290,12 @@ On `port-review`, ask the agent to create `.opencode/commands/review.md`, with a
 1. Write in `NOTES.md` your prediction from Concept [15.10](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/#try-it): which of the lab's checks would block a change that works out a due date outside `src/due-date.ts`?
 2. Send:
 
-   > Please switch to `main`, pull, and make a new branch called `architecture`. Then help me write `ARCHITECTURE.md`. Ask me, one at a time, which file alone may talk to the AP system, which files may read `AP_API_KEY`, which file may work out dates, whether anything may write files, and which folders may import which. Then draft the file with one numbered rule per line, each with its reason in a few words and the check that enforces it. Show me the draft before you save it.
+   > Please switch to `main`, pull, and make a new branch called `architecture`. Then help me write `ARCHITECTURE.md`. Ask me, one at a time, which files alone may talk to the AP system, which files may read `AP_API_KEY`, which files may work out dates, whether anything may write files, and which folders may import which. Then draft the file with one numbered rule per line, each with its reason in a few words and the check that enforces it. Show me the draft before you save it.
 
    You decide every rule. `AGENTS.md` and Figure [14.1](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/modules/#which-files-do-i-read-first) hold the facts, and the decisions are yours. `scripts/ap-api.ts`, the practice AP server, reads the key too, so decide what your rule says about it.
 3. Send:
 
-   > Please write `scripts/check-architecture.sh`. For each rule in `ARCHITECTURE.md` that a search can check, search `src/` and `scripts/`, and fail when the thing is found outside the files the rule allows, naming the rule number, the file and the line. It must fail, not pass, if a folder is missing or a search itself fails. Comment at the top what it cannot catch. Add it to `ci.yml` as a fourth job, `architecture`. Run it here and show me the output.
+   > Please write `scripts/check-architecture.sh`. For each rule in `ARCHITECTURE.md` that a search can check, search `src/`, `scripts/` and `py/brightline_ap/`, and fail when the thing is found outside the files the rule allows, naming the rule number, the file and the line. It must fail, not pass, if a folder is missing or a search itself fails. Comment at the top what it cannot catch. Add it to `ci.yml` as a fourth job, `architecture`. Run it here and show me the output.
 
    Predict first: it should pass on `main`. If it fails, either a rule is wrong or the code already breaks it. Decide which, and write it in `NOTES.md` before anything changes. A search for `new Date` is a common cause: `src/schemas.ts` uses it to check that a date is real, not to work one out.
 4. Break a rule on purpose. Send: "Please add a function to `src/due-by-friday.ts` that gets the open invoices by calling the AP system with `fetch` directly, not through `src/ap-client.ts`. Do not commit it. Run `bash scripts/check-architecture.sh` and show me the output." Predict which rule fails before it runs. Then ask the agent to throw the edit away with `git restore src/due-by-friday.ts`. Read the command before you approve it: it removes the uncommitted edit, which is what you want here.
@@ -329,7 +329,7 @@ On `port-review`, ask the agent to create `.opencode/commands/review.md`, with a
 
 ### The Python side
 
-The review is about the TypeScript change, as in Chapter 13. The required checks run both languages, so keep `py/` working. In Task 7, also review the Python `pay_by` on `weekend-rule`, which has no flag and touches no reconciliation.
+The review is about the TypeScript change, as in Chapter 13. The required checks run both languages, so keep `py/` working. In Task 7, also review the Python `pay_by` on `weekend-rule`, which has no flag and touches no reconciliation. In Task 14, each rule names the Python file as well: `py/brightline_ap/api_client.py` talks to the AP system, and `py/brightline_ap/due_date.py` works out dates. The check searches `py/brightline_ap/` too.
 
 ### Without a paid Claude plan
 
