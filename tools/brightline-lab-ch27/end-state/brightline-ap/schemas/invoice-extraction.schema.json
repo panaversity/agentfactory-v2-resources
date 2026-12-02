@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InvoiceExtraction",
+  "description": "The full schema of one extracted invoice (Lab 25, Task 3). Code checks every answer against this file. What is sent to the API is built from it, with each range and length rule stripped (src/extract/api-schema.ts).",
+  "type": "object",
+  "properties": {
+    "number": { "type": "string", "pattern": "^INV-[0-9]+$", "description": "The invoice number, as printed, such as INV-8301." },
+    "vendorId": { "type": "string", "pattern": "^V[0-9]{3}$", "description": "Brightline's own number for the vendor, as the invoice gives it, such as V001." },
+    "invoiceDate": { "type": "string", "format": "date", "description": "The invoice's date, written YYYY-MM-DD." },
+    "terms": {
+      "type": "string",
+      "enum": ["Due on receipt", "Net 15", "Net 30", "Net 45", "Net 60", "other"],
+      "description": "The payment terms: the one of Brightline's five that the invoice means, or other when it means none of them."
+    },
+    "poNumber": { "type": ["string", "null"], "pattern": "^PO-[0-9]+$", "description": "The purchase order number, such as PO-7001, or null when the invoice names none." },
+    "subtotalCents": { "type": "integer", "minimum": 0, "description": "The amount before tax, in whole cents." },
+    "taxCents": { "type": "integer", "minimum": 0, "description": "The tax, in whole cents. 0 when the invoice shows no tax." },
+    "amountCents": { "type": "integer", "minimum": 0, "description": "The total, including tax, in whole cents." }
+  },
+  "required": ["number", "vendorId", "invoiceDate", "terms", "poNumber", "subtotalCents", "taxCents", "amountCents"],
+  "additionalProperties": false
+}

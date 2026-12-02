@@ -1,0 +1,7 @@
+{
+  "recorded": false,
+  "scripted": false,
+  "note": "TODO(run): not recorded yet. The place for a response that is valid against the schema, with amountCents equal to subtotalCents. It is made from the recorded red answer of the suite, put into the new answer's shape.",
+  "invoice": null,
+  "response": null
+}

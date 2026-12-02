@@ -1,0 +1,10 @@
+# The worker's runtime environment (Lab 23, Tasks 2 and 6; F2). A cloud sandbox whose only open door is
+# the connector's host. The host below is a stand-in: yours is in docs/addresses.md.
+name: ap-sandbox
+config:
+  type: cloud
+  networking:
+    type: limited
+    allowed_hosts: [ap-staging.brightline.example]
+    allow_package_managers: false
+    allow_mcp_servers: false

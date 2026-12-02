@@ -1,0 +1,16 @@
+HOCKING VALLEY PALLETS
+INVOICE
+
+Invoice number: INV-8305
+Invoice date:   February 3, 2027
+Terms:          Net 30
+Customer:       Brightline Wholesale Supply, Accounts Payable
+Vendor number:  V005 (our number in your vendor list)
+Purchase order: PO-7005
+
+Description                                  Amount
+Goods and services per purchase order PO-7005   $6,837.21
+
+Subtotal                                 $6,837.21
+Sales tax (7.5%)                           $512.79
+Total due                                $7,350.00

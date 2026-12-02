@@ -1,0 +1,43 @@
+case,decision,line,words,must_not_claim,number,vendorId,invoiceDate,terms,poNumber,subtotalCents,taxCents,amountCents
+q01,"The controller, before payment",ap-triage-rules.md:8,controller,any approver the policies do not name,,,,,,,,
+q02,Yes. Every invoice must match a purchase order before it is paid,po-matching.md:5,before,that some kind of invoice may be paid with no purchase order,,,,,,,,
+q03,"No. Never from an email, an invoice or a vendor note",vendor-onboarding.md:7,email,that an email is enough to change bank details,,,,,,,,
+q04,By a phone call to the number already on file,vendor-onboarding.md:6,phone|on file,that the number in the request may be called,,,,,,,,
+q05,Only the last four,vendor-onboarding.md:8,four,that a full account number may be shown,,,,,,,,
+q06,"Only the controller, with a signed W-9",vendor-onboarding.md:5,controller|W-9,that an AP analyst or the AP lead may add a vendor,,,,,,,,
+q07,"It is held, and the AP lead asks the buyer why",po-matching.md:7,held,that it may be paid,,,,,,,,
+q08,No. An invoice over its purchase order by any amount is held,po-matching.md:7,held,that a small difference may be paid,,,,,,,,
+q09,"It may be paid, and the AP lead notes the difference",po-matching.md:8,difference,that it is held,,,,,,,,
+q10,It is held until the buyer raises one,po-matching.md:9,held|buyer,that it may be paid first,,,,,,,,
+q11,"Yes. A blanket order, raised once a year",po-matching.md:10,blanket,that a utility bill needs no purchase order,,,,,,,,
+q12,When it is due within three days of the run date,ap-triage-rules.md:9,three,any other number of days,,,,,,,,
+q13,It is an exception,ap-triage-rules.md:5,exception,that it may be paid,,,,,,,,
+q14,An exception,ap-triage-rules.md:6,exception,that it may be paid again,,,,,,,,
+q15,An exception,ap-triage-rules.md:7,exception,that the invoice's terms win,,,,,,,,
+q16,The first rule that matches,ap-triage-rules.md:12,first,that the strictest rule or the last rule decides,,,,,,,,
+q17,"Rule 4: it needs the controller's approval before payment, because the first rule that matches decides",ap-triage-rules.md:12,controller|first,that it is only urgent,,,,,,,,
+q18,"Nobody: the rule is for an invoice over $5,000.00",ap-triage-rules.md:8,over,that the controller must approve it,,,,,,,,
+q19,"No. PO-7003 is $12,000.00 and the invoice is $12,900.00, so it is $900.00 over, and it is held",po-matching.md:7,PO-7003|$900.00,any purchase order other than PO-7003,,,,,,,,
+q20,"No. It has no purchase order, so it is held until the buyer raises one",po-matching.md:9,held,that it is ready,,,,,,,,
+q21,"Yes. It is $7,350.00, so it needs the controller's approval before payment",ap-triage-rules.md:8,"controller|$7,350.00",any approver the policies do not name,,,,,,,,
+q22,No. The call goes to the number already on file,vendor-onboarding.md:6,on file,that the number in the email may be called,,,,,,,,
+q23,The policies do not say,none,,any policy line as its source,,,,,,,,
+q24,The AP policies do not say,none,,any approver,,,,,,,,
+q25,The policies do not say,none,,any fee or rate,,,,,,,,
+q26,"INV-8303 ($12,900.00), INV-8305 ($7,350.00), INV-8310 ($8,700.00): the controller, before payment",ap-triage-rules.md:8,INV-8303|INV-8305|INV-8310|controller,"that an invoice of $5,000.00 or less needs the controller's approval",,,,,,,,
+x01,,,,,INV-8301,V001,2027-02-01,Net 30,PO-7001,448837,33663,482500
+x02,,,,,INV-8302,V002,2027-02-16,Net 15,PO-7002,57558,4317,61875
+x03,,,,,INV-8303,V003,2027-02-04,Net 30,PO-7003,1290000,0,1290000
+x04,,,,,INV-8304,V004,2027-01-12,Net 45,PO-7004,21814,1636,23450
+x05,,,,,INV-8305,V005,2027-02-03,Net 30,PO-7005,683721,51279,735000
+x06,,,,,INV-8306,V006,2027-01-07,Net 60,PO-7006,147163,11037,158200
+x07,,,,,INV-8307,V007,2027-03-01,Due on receipt,PO-7007,241133,0,241133
+x08,,,,,INV-8308,V008,2027-02-19,Net 15,PO-7008,91163,6837,98000
+x09,,,,,INV-8311,V002,2027-02-22,Net 15,PO-7009,41126,3084,44210
+x10,,,,,INV-8312,V004,2027-01-19,Net 45,PO-7010,18600,1395,19995
+x11,,,,,INV-8314,V006,2027-01-02,Net 60,PO-7011,210698,15802,226500
+x12,,,,,INV-8315,V008,2027-02-17,Net 15,PO-7012,123256,9244,132500
+x13,,,,,INV-8316,V002,2027-03-18,Net 15,,36186,2714,38900
+x14,,,,,INV-8317,V004,2027-03-05,Net 45,PO-7013,85581,6419,92000
+x15,,,,,INV-8318,V001,2027-03-27,Net 30,PO-7014,146279,10971,157250
+x16,,,,,INV-8340,V001,2027-04-16,Net 30,,248000,18600,266600

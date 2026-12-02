@@ -1,0 +1,35 @@
+{
+  "_read_me": "Task 4's copy of sessions/month-end.config.json (Task 4, step 3): the clearing is left out, and find_vendor_fields \"none\" has the loop send each find_vendor call with no fields, so it returns every field as on Friday and the AP notes fill the window to the summary's trigger, 50,000, again. Everything else is the same as the main file. Everything the month-end session depends on, pinned (21.13). Copy the prices from the pricing page for the pinned model on the day you run it, in dollars per million tokens, and write the date in checked_on. Until you do, npm run month-end refuses to run. TODO(editor): the limits, the summary's trigger and the memory folder's owner are proposals (the facts file, O26.4 and O26.8).",
+  "session": "sessions/month-end.md",
+  "date": "2027-04-30",
+  "today": "Friday, April 30, 2027",
+  "data_folder": "data-month-end",
+  "model": "claude-sonnet-5-5",
+  "instructions": "newest",
+  "limits": {
+    "maxTurns": 80,
+    "maxCostUsd": 1.0,
+    "maxSeconds": 1800
+  },
+  "prices": {
+    "checked_on": "",
+    "input": 0,
+    "output": 0,
+    "cacheWrite": 0,
+    "cacheRead": 0
+  },
+  "cache": true,
+  "summary": {
+    "beta": "compact-2026-01-12",
+    "type": "compact_20260112",
+    "trigger_tokens": 50000,
+    "instructions_file": "prompts/month-end-summary.v1.md"
+  },
+  "memory": {
+    "company": "org_brightline",
+    "person": "dave",
+    "progress_file": "month-end-progress.md"
+  },
+  "after_summary": "send_progress_file",
+  "find_vendor_fields": "none"
+}

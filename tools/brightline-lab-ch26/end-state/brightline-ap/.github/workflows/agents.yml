@@ -1,0 +1,104 @@
+name: agents
+# Lab 23, Task 13 (23.13, field guide F6): the hosted worker's files, applied from GitHub with no stored key.
+# Reference build, not yet run live. Three jobs:
+#   check       every pull request. No platform token at all: pull-request code is not yet trusted,
+#               and the federation rule accepts only main.
+#   apply       a merge to main that changes the worker's files. Workload identity: `id-token: write`,
+#               and no ANTHROPIC_API_KEY anywhere. A merge that changes only lock files matches none of
+#               the paths below, so it applies nothing (and cannot start a loop with the third job).
+#   lock-file   after an apply that changed claude-lock.staging.json. It may write to the repository and
+#               open a pull request, and it has no id-token, so it can never reach the platform.
+# Repository variables (ids, not secrets), set with `gh variable set`:
+#   ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID (brightline-ci),
+#   ANTHROPIC_WORKSPACE_ID (brightline-staging), ANTHROPIC_OIDC_AUDIENCE (the audience your issuer expects).
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["agents/**", "environments/**", "skills/**", "deployments/**", "prompts/**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm run agent:build -- --check
+      - run: npm run check:agent-config
+      - run: npm run test:hosted
+      - name: What this pull request changes in the worker's files (files only, no platform call)
+        run: git diff --stat "origin/${{ github.base_ref }}...HEAD" -- agents environments skills deployments
+
+  apply:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # lets the job ask GitHub for an OpenID Connect token. There is no key to store
+    outputs:
+      lock_changed: ${{ steps.lock.outputs.changed }}
+    env:
+      ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+      ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/github-oidc-token
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.26" }
+      - run: npm ci
+      - name: The pinned ant CLI (F2)
+        run: go install github.com/anthropics/anthropic-cli/v2/cmd/ant@v2.5.0 && ant --version
+      - name: GitHub's token for this job, written to a file and never printed
+        env:
+          AUDIENCE: ${{ vars.ANTHROPIC_OIDC_AUDIENCE }}
+        run: |
+          umask 077
+          curl -sS --fail -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUDIENCE" | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+      - name: The plan, then the apply
+        run: npm run agent:apply -- --env staging --ci --apply
+      - id: lock
+        run: |
+          if git diff --quiet -- claude-lock.staging.json && [ -z "$(git status --porcelain -- claude-lock.staging.json)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.lock.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with: { name: lock-file, path: claude-lock.staging.json }
+
+  lock-file:
+    needs: apply
+    if: needs.apply.outputs.lock_changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: lock-file }
+      - name: A pull request with the new lock file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="lock-file/${{ github.sha }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add claude-lock.staging.json
+          git commit -m "Lock file after applying ${{ github.sha }}"
+          git push origin "$branch"
+          gh pr create --title "Lock file after applying the worker's files" \
+            --body "What staging now runs, written by ant apply for ${{ github.sha }}. It changes only claude-lock.staging.json, so merging it applies nothing." \
+            --base main --head "$branch"

@@ -1,0 +1,12 @@
+Great Lakes Freight
+Statement of charges INV-8303
+
+Billed on: 2027-02-04
+Payment terms: Net 30
+Your purchase order: PO-7003
+Account: Brightline Wholesale Supply (vendor number V003 in your list)
+
+Goods and services per purchase order PO-7003  $12,900.00
+Charges before tax                      $12,900.00
+Tax                                          $0.00
+Amount due                              $12,900.00
