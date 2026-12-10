@@ -50,7 +50,7 @@ Findings: duplicate: u03867 repeats call c00011 (u00011); counted once; duplicat
 - Static routing: a person sets the routes from golden-set scores.
 - Every improvement is approved by a person. The learning loop never changes code.
 - No learning across companies.
-- Pi Durable is experimental: pinned to `agents` 0.34.1 and Pi Durable 1.6.1.
+- Pi Durable is experimental: pinned to `agents` 0.35.0 and Pi Durable 1.8.0.
 - Tested on Wrangler's local runtime only. The database is a local stand-in that imitates Postgres roles; memories are ranked in code, not by pgvector.
 - The deletion proof cannot reach AI Gateway logs or the providers' own logs.
 

@@ -10,7 +10,7 @@ The runbook for the sign-in server and both connectors. Written with Claude Code
 | Staging | `brightline-auth-staging.<subdomain>.workers.dev`, database `brightline-auth-staging` | `brightline-ap-ts-staging.<subdomain>.workers.dev/mcp` | `brightline-ap-py-staging.<subdomain>.workers.dev/mcp` (not run by the authors) | `deploy.yml`, on every merge to `main` |
 | Production | `brightline-auth.<subdomain>.workers.dev`, database `brightline-auth` | `brightline-ap-ts.<subdomain>.workers.dev/mcp` | `brightline-ap-py.<subdomain>.workers.dev/mcp` (not run) | `deploy.yml`, run by hand by a person with target `production`, after staging passed |
 
-Each environment's sign-in server makes tokens only for that environment's connectors (`MCP_RESOURCE`, `MCP_RESOURCE_PY`), and each connector trusts only its own environment's sign-in server (`AP_ISSUER`, and the `AUTH` service binding through which it fetches the public keys). A staging token at production gets 401. The settings live in `servers/auth/wrangler.jsonc` (`env.staging`, `env.production`) and `servers/ap-ts/wrangler.jsonc` (top level is production, `env.staging`). Replace `your-subdomain` and each `REPLACE-WITH-…-DATABASE-ID` once (field guide F8, steps 3 and 7). `npm run check:deploy` lists anything still a placeholder, and every deploy script refuses an environment that holds one.
+Each environment's sign-in server makes tokens only for that environment's connectors (`MCP_RESOURCE`, `MCP_RESOURCE_PY`), and each connector trusts only its own environment's sign-in server (`AP_ISSUER`, and the `AUTH` service binding through which it fetches the public keys). A staging token at production gets 401. The settings live in `servers/auth/cloudflare.config.ts` (modes `staging` and `production`) and `servers/ap-ts/cloudflare.config.ts` (no mode is production, and `staging`). Replace `your-subdomain` and each `REPLACE-WITH-…-DATABASE-ID` once (field guide F8, steps 3 and 7). `npm run check:deploy` lists anything still a placeholder, and every deploy script refuses an environment that holds one.
 
 **Order, always:** the sign-in server's migrations, then the sign-in server, then the connector. The connector's settings name the sign-in server, and a migration must work with both the old code and the new (see "Rollback").
 
@@ -26,7 +26,7 @@ Nobody types or reads them. A coding agent runs the scripts below, and the secre
 | `CLOUDFLARE_API_TOKEN` | GitHub | a person, in the Cloudflare dashboard, into `.secrets/cloudflare-token` | `gh secret set CLOUDFLARE_API_TOKEN < .secrets/cloudflare-token` |
 | `CLOUDFLARE_ACCOUNT_ID` | GitHub | a person copies it from the Cloudflare dashboard (Workers & Pages, Account Details, Account ID) | a person, in their own terminal: `gh secret set CLOUDFLARE_ACCOUNT_ID`, pasting it when asked, never into a chat |
 
-Never send `.secrets/<env>.env` to the sign-in server or `.secrets/auth.<env>.env` to the connector: `wrangler secret bulk` sends every line of a file. `AP_TEST_SIGNING_KEY` and `AP_TRUST_TEST_ISSUER` are never deployed: `npm run check:deploy` fails if either appears in any `wrangler.jsonc`.
+Never send `.secrets/<env>.env` to the sign-in server or `.secrets/auth.<env>.env` to the connector: `scripts/send-secrets.ts` sends every line of a file. `AP_TEST_SIGNING_KEY` and `AP_TRUST_TEST_ISSUER` are never deployed: `npm run check:deploy` fails if either appears in any mode of a `cloudflare.config.ts`.
 
 To check a deployed environment from your computer: `npm run conformance:staging` (or `:production`). It reads `.secrets/<env>.urls.env`, which holds `CONFORMANCE_URLS=ts=https://…/mcp`, `AP_ISSUER=https://brightline-auth-<env>.<subdomain>.workers.dev/api/auth` (production: `brightline-auth.…`) and `AUTH_URL=https://…` (the sign-in server, for the tenant scripts), and `.secrets/ci.<env>.env` from `client:ci`.
 
@@ -38,9 +38,9 @@ To check a deployed environment from your computer: `npm run conformance:staging
 
 ## The sign-in server and its migrations
 
-- **Make a migration:** change `servers/auth/src/auth.ts`, then `npm run generate:next` in `servers/auth`, which writes only the change, and `npx wrangler d1 migrations create brightline-auth <name>` with that SQL pasted in. Test it locally (`npm run migrate:local`, then `npm run test:auth`).
-- **Apply it:** staging and production only through `deploy.yml` (`npm run migrate:auth:staging`, `npm run migrate:auth:production`), never with a `wrangler d1` command of your own. The ask rules show each one first.
-- **Look at the data:** only a read-only `SELECT` a person asks for, with `npx wrangler d1 execute brightline-auth-staging --remote --env staging --command "SELECT …"`. SQL against the production database is denied to agents in `.claude/settings.json` and `opencode.jsonc`. Every change to people, roles, companies and keys goes through the admin routes, by the scripts below.
+- **Make a migration:** change `servers/auth/src/auth.ts`, then `npm run generate:next` in `servers/auth`, which writes only the change, and `npx cf d1 migrations create <name>` with that SQL pasted in. Test it locally (`npm run migrate:local`, then `npm run test:auth`).
+- **Apply it:** staging and production only through `deploy.yml` (`npm run migrate:auth:staging`, `npm run migrate:auth:production`), never with a `cf d1` or `wrangler d1` command of your own. The ask rules show each one first.
+- **Look at the data:** on your computer, `npm run db:local -- "SELECT …"` in `servers/auth`. Online, only a read-only `SELECT` a person asks for and runs in their own terminal, with `npx cf d1 raw <staging-database-id> --sql "SELECT …"`. SQL against any remote database is denied to agents in `.claude/settings.json` and `opencode.jsonc` (`npx cf d1 raw`, `npx cf d1 query`, and `wrangler d1 execute` against production). Every change to people, roles, companies and keys goes through the admin routes, by the scripts below.
 
 ## Rotate the signing key
 
@@ -69,13 +69,13 @@ What it costs: every token sealed with the old key is refused (401), so every AI
 Page handles are sealed with `AP_HANDLE_KEY` and live 15 minutes. To replace it without breaking open handles:
 
 1. `npm run keys -- --rotate-handle staging`: in `.secrets/staging.env` the current key becomes `AP_HANDLE_KEY_PREVIOUS` and a new `AP_HANDLE_KEY` is made, printing neither. Then `npm run secrets:staging`. The connector seals new handles with the new key and still opens handles sealed with the old one.
-2. After 15 minutes: `npm run keys -- --drop-previous staging`, then `npm run secrets:staging`, and `npx wrangler secret delete AP_HANDLE_KEY_PREVIOUS --env staging` in `servers/ap-ts` (bulk sending never deletes a secret).
+2. After 15 minutes: `npm run keys -- --drop-previous staging`, then `npm run secrets:staging`, and `npx cf workers secrets delete AP_HANDLE_KEY_PREVIOUS --mode staging` in `servers/ap-ts` (sending a file never deletes a secret).
 3. Production the same way. A handle sealed with neither key gets "page handle expired", which is safe.
 
 ## Add a company
 
 1. `npm run tenant:add -- --env staging --company org_x --name "X" --owner "Name <email>" --member "Name <email>=member"`. The fixed id is the same in every environment. A new person's password goes into `.secrets/test-users.staging.env`, never printed.
-2. If the company has AP data, add it to `AP_DATA_TENANTS` in both `wrangler.jsonc` files (company id to its folder), through a pull request. Without it, every tool answers "No AP data is connected for X yet."
+2. If the company has AP data, add it to `AP_DATA_TENANTS` in both modes of `servers/ap-ts/cloudflare.config.ts` (company id to its folder), through a pull request. Without it, every tool answers "No AP data is connected for X yet."
 3. Production: the same, with `--env production --yes-production`.
 
 ## Change a role, remove a person, remove a company
@@ -86,15 +86,15 @@ Page handles are sealed with `AP_HANDLE_KEY` and live 15 minutes. To replace it 
 
 ## Rollback
 
-- **Workers:** `npx wrangler versions list` shows recent versions, oldest first. `npx wrangler rollback <version-id>` in `servers/ap-ts` (`--env=""` for production) or `servers/auth` (`--env production`). Choose the newest `Secret Change` or a newer version, never an older one: when an agent runs Wrangler it answers yes to every question, including the warning that secrets have changed. Each version keeps the secrets it had, so never roll back past a key change.
-- **The database is never rolled back** with a Worker. So every migration adds first (columns, tables) and removes only in a later migration, after no deployed version reads the old shape. If a migration itself is wrong, Wrangler's backup of the migration step is the way back, with a person deciding.
+- **Workers:** `npx cf workers versions list --worker <worker-name>` shows recent versions. Roll back with `npx cf workers deployments create --worker <worker-name> --strategy percentage --versions '[{"version_id":"<version-id>","percentage":100}]'`, naming `brightline-ap-ts`, `brightline-ap-ts-staging`, `brightline-auth` or `brightline-auth-staging`. Choose the newest secret change or a newer version, never an older one. `cf` refuses a rollback past a secret change unless `--bypass-deployment-checks` is added, and an agent must never add it. Each version keeps the secrets it had, so never roll back past a key change.
+- **The database is never rolled back** with a Worker. So every migration adds first (columns, tables) and removes only in a later migration, after no deployed version reads the old shape. If a migration itself is wrong, D1's Time Travel, which restores a database to an earlier minute, is the way back, with a person deciding.
 
 ## When something is wrong
 
-- **Watch live requests:** `npx wrangler tail --format pretty --env staging` in `servers/ap-ts` or `servers/auth`. The connector writes one audit line per tool call (company, person, app, tool, outcome, ms), never a token.
+- **Watch live requests:** `npx cf observability tail --worker brightline-ap-ts-staging`, or `brightline-auth-staging`. The connector writes one audit line per tool call (company, person, app, tool, outcome, ms), never a token.
 - **Error 1102 during sign-in** ("Worker exceeded resource limits"): the password hash used more processor time than the free plan allows (the authors measured about 80 ms locally against the 10 ms limit). Record it in `ports/ch18.md`.
-- **The Rate Limiting binding refused at deploy:** remove `ratelimits` from `servers/ap-ts/wrangler.jsonc` in a pull request. The connector then counts in memory, per copy, not across copies (Lab 18, Task 9b). Record it.
-- **Stop it:** `npx wrangler delete --env staging`, or `--env=""` for the production connector and `--env production` for the production sign-in server. Always name the environment. Every AI app then fails to connect, which is safe.
+- **The Rate Limiting binding refused at deploy:** remove the `RATE_COMPANY` and `RATE_PERSON` bindings from `servers/ap-ts/cloudflare.config.ts` in a pull request. The connector then counts in memory, per copy, not across copies (Lab 18, Task 9b). Record it.
+- **Stop it:** `npx cf workers delete --worker <worker-name>`, such as `brightline-ap-ts-staging`. Always name the Worker. Every AI app then fails to connect, which is safe.
 
 ## The free plan, and when to leave it
 
@@ -102,4 +102,4 @@ Page handles are sealed with `AP_HANDLE_KEY` and live 15 minutes. To replace it 
 
 ## Python Worker status
 
-Not run by the authors. Record in `ports/ch18.md` whether `uv run pywrangler dev` and `uv run pywrangler deploy --env staging` work on your computer. It also needs a way to fetch the public keys through the `AUTH` service binding, which is not written yet.
+It runs on your computer. `npm run dev:py-worker` copies `py/brightline_ap` and the data files into `servers/ap-py` (both git-ignored) and starts `pywrangler dev` at `http://127.0.0.1:8718/mcp`. The Worker's `pyproject.toml` lists only the packages it imports, so `py/`'s pinned versions never reach Pyodide. The authors ran it this way on 10 December 2026, and the conformance suite passed against it with the test key. Not run by the authors: a deploy (`npm run py-worker:prepare`, then `uv run pywrangler deploy --env staging` in `servers/ap-py`), and fetching the public keys through the `AUTH` service binding, which is not written yet. Record what you see in `ports/ch18.md`.

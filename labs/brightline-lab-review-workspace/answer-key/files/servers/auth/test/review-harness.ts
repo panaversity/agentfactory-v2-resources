@@ -7,23 +7,24 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
-import { ADMIN_KEY, BASE, RESOURCE, RESOURCE_PY, ROOT, type Server } from "./harness.ts";
+import { ADMIN_KEY, BASE, LOCAL_DB_ID, RESOURCE, RESOURCE_PY, ROOT, type Server } from "./harness.ts";
 
 export const RESOURCE_REVIEW = "http://127.0.0.1:8757/mcp";
 export const RESOURCE_REVIEW_PY = "http://127.0.0.1:8758/mcp";
 
 export async function startReviewServer(): Promise<Server> {
   const work = mkdtempSync(join(tmpdir(), "brightline-auth-review-test-"));
-  const wrangler = (...args: string[]) =>
-    execFileSync("npx", ["wrangler", ...args], { cwd: ROOT, stdio: "pipe", env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" } });
-  wrangler("deploy", "--dry-run", "--outdir", join(work, "build"));
-  wrangler("d1", "migrations", "apply", "brightline-auth", "--local", "--persist-to", join(work, "state"));
+  const cf = (...args: string[]) =>
+    execFileSync("npx", ["cf", ...args], { cwd: ROOT, stdio: "pipe", env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false", CF_TELEMETRY_DISABLED: "1" } });
+  cf("d1", "migrations", "apply", LOCAL_DB_ID, "--local", "--dir", "migrations", "--persist-to", join(work, "state"));
+  // The bundle `cf build` made when `npm test` started, as in harness.ts.
+  const build = join(ROOT, ".cloudflare", "output", "v1", "workers", "default", "bundle");
   const options = convertV4MiniflareOptions({
-    modules: [{ type: "ESModule", path: join(work, "build", "worker.js") }],
-    modulesRoot: join(work, "build"),
+    modules: [{ type: "ESModule", path: join(build, "worker.js") }],
+    modulesRoot: build,
     compatibilityDate: "2026-10-01",
     compatibilityFlags: ["nodejs_compat"],
-    d1Databases: { DB: "local-only" },
+    d1Databases: { DB: LOCAL_DB_ID },
     bindings: {
       AUTH_BASE_URL: BASE,
       MCP_RESOURCE: RESOURCE,

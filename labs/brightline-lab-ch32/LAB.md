@@ -4,7 +4,7 @@ Chapter 32 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **What you do.** You build the same small AP worker twice, with Claude Code. The first is on Pi Durable in a Durable Object, the second on the OpenAI Agents SDK in a Durable Object. You crash both in the same place and see which one carries on. You move the Pi Durable worker to an economy model and compare. Then you write a one-page memo that chooses Brightline's foundation, with numbers.
 
-**What you need.** Claude Code, Node.js 24 or later, a free Cloudflare account with Wrangler, and a free Neon account. You do not use Neon until a later lab, but set it up now. No API key: every test runs on recorded model answers.
+**What you need.** Claude Code, Node.js 24 or later, a free Cloudflare account with `cf`, and a free Neon account. You do not use Neon until a later lab, but set it up now. No API key: every test runs on recorded model answers.
 
 **Download.** [brightline-lab-ch32.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch32.zip). It ships a spec template, a test ledger, recorded model answers, `model.ts`, and the `CLAUDE.md` from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). It also ships test helpers and scripts to send an invoice, answer an approval, crash the worker and read the ledger. Each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch32-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch32-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch32-answer-key.zip). Unzip it inside your lab folder, and open it only after you try.
 
@@ -24,7 +24,7 @@ Sign in to Cloudflare in your browser and set a billing notification at $1. Then
 
 > Task 0. Read CLAUDE.md and the lab README. Install the pinned packages. Run `npm test` and show me which tests fail and why. Change nothing else.
 
-**What good looks like:** the install shows `agents@0.34.x` and `@earendil-works/pi-durable@1.6.x`. Every test fails, because no worker exists yet.
+**What good looks like:** the install shows `agents@0.35.x` and `@earendil-works/pi-durable@1.8.x`. Every test fails, because no worker exists yet.
 
 **Check before you approve.** Open `package.json`. Are the versions pinned to the minor version, not `latest`?
 

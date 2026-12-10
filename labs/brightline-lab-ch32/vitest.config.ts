@@ -3,7 +3,7 @@ import { cloudflareTest } from "@cloudflare/vitest-plugin";
 
 export default defineConfig({
   plugins: [cloudflareTest({
-    wrangler: { configPath: "./wrangler.jsonc" },
+    config: true, // cloudflare.config.ts, as cf reads it
     miniflare: { bindings: { MODEL: process.env.MODEL ?? "haiku" } },
   })],
   // answer-key/ holds a solution with its own tests: they are not part of your run.

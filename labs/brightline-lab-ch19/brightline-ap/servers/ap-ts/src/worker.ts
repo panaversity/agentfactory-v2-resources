@@ -1,6 +1,6 @@
 // Cloudflare Worker entry. The data and policy files ship with the Worker as static assets
 // (built by `npm run assets`). AP_HANDLE_KEY is a Worker secret. AP_ISSUER and AP_RESOURCE are
-// settings in wrangler.jsonc, and online the public keys come through the AUTH service binding.
+// settings in cloudflare.config.ts, and online the public keys come through the AUTH service binding.
 import { createConnector } from "./http.ts";
 import { memoryLimits, type RateLimiter } from "./rate-limit.ts";
 
@@ -9,7 +9,7 @@ interface Env {
   AP_HANDLE_KEY: string;
   AP_HANDLE_KEY_PREVIOUS?: string; // only while the handle key is replaced (F8)
   AP_DATA_TENANTS?: string; // which company's data is in which folder; unset: no company has data
-  RATE_COMPANY?: RateLimiter; // Cloudflare Rate Limiting bindings (wrangler.jsonc "ratelimits")
+  RATE_COMPANY?: RateLimiter; // Cloudflare Rate Limiting bindings (cloudflare.config.ts, bindings.rateLimit)
   RATE_PERSON?: RateLimiter;
   AP_ISSUER: string; // the sign-in server's issuer, such as http://127.0.0.1:8719/api/auth
   AP_RESOURCE: string; // this connector's own address, ending in /mcp
@@ -55,7 +55,7 @@ export default {
       keys: {
         jwksUrl: `${env.AP_ISSUER}/jwks`,
         // Online, through the service binding. On your computer (a 127.0.0.1 issuer) straight from the
-        // issuer, even though `wrangler dev` also creates the binding from wrangler.jsonc.
+        // issuer, even though `cf dev` also creates the binding from cloudflare.config.ts.
         fetch: env.AUTH && !isLoopback(env.AP_ISSUER) ? (input, init) => env.AUTH!.fetch(input, init) : undefined,
         testSigningKey: env.AP_TRUST_TEST_ISSUER === "1" ? env.AP_TEST_SIGNING_KEY : undefined,
       },

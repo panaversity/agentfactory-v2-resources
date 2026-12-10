@@ -6,7 +6,7 @@
     "test": "vitest run",
     "golden": "vitest run tests/golden.test.ts",
     "batch": "vitest run tests/batch.test.ts --disableConsoleIntercept",
-    "dev": "wrangler dev --local",
+    "dev": "cf dev",
     "send": "node scripts/send.mjs",
     "crash": "node scripts/crash.mjs",
     "ledger": "node scripts/ledger.mjs",
@@ -23,17 +23,18 @@
     "prove": "node --experimental-strip-types --no-warnings scripts/prove-deleted.ts"
   },
   "dependencies": {
-    "@earendil-works/pi-durable": "1.6.1",
+    "@earendil-works/pi-durable": "1.8.0",
     "@neondatabase/serverless": "^1.2.2",
     "@openai/agents": "^0.22.0",
-    "agents": "0.34.1",
+    "agents": "0.35.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "^1.10.1",
+    "@cloudflare/vitest-plugin": "^1.11.1",
     "@cloudflare/workers-types": "^5.20261129.1",
+    "cf": "1.0.0",
     "typescript": "^5.9.0",
     "vitest": "^4.1.12",
-    "wrangler": "4.169.1"
+    "wrangler": "4.172.1"
   }
 }

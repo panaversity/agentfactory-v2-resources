@@ -84,7 +84,8 @@
     "pg": "8.23.1",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
-    "vitest": "5.1.0"
+    "vitest": "5.1.0",
+    "wrangler": "4.172.1"
   },
   "workspaces": [
     "servers/hello",

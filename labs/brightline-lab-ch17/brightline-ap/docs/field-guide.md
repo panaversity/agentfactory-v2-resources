@@ -113,25 +113,27 @@ From Cloudflare's limits[^cloudflare-limits] and pricing pages,[^cloudflare-pric
 - Cloudflare is the company above. Its Workers service runs small programs for you at web addresses.
 - The **dashboard** is Cloudflare's website for your account, at `dash.cloudflare.com`. You use it for the few steps only a person can do: making the account, choosing your subdomain, and making a deploy token. Everything else, a coding agent does from the command line.
 - A Worker is one such program. You upload it, Cloudflare gives it an address, and whenever a request arrives, it runs your code on the machine nearest the caller, in a light sandbox called an **isolate** that starts very quickly and may be thrown away at any time.[^cloudflare-how-workers-works] So a Worker must never rely on anything kept in memory, which is exactly the stateless rule of [17.4](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/).
-- **Wrangler** is Cloudflare's command-line tool. In this repository it is a development package of `servers/ap-ts`, installed by `npm ci`, so you run it as `npx wrangler ...` from `servers/ap-ts`, or through the npm scripts. `wrangler dev` runs the Worker on your computer in a local copy of Cloudflare's runtime, with no account. `wrangler deploy` uploads it to Cloudflare, which needs an account ([F6](#f6-deploying-to-cloudflare-workers)).
-- **`wrangler.jsonc`** is the Worker's configuration file, in JSON with comments. The fields Brightline uses:
+- **`cf`**, the Cloudflare CLI, is Cloudflare's command-line tool. Version 1.0 became generally available on December 8, 2026, as Cloudflare's recommended default.[^cloudflare-cf-ga] In this repository it is a development package of `servers/ap-ts`, installed by `npm ci`, as Cloudflare's guide allows for a project.[^cloudflare-cf-sign-in] Cloudflare also offers a global install, which the labs do not use, so every reader runs the version the lockfile pins. Your coding agent runs it as `npx cf ...` from `servers/ap-ts`, or through the npm scripts, and you approve each command. You learn the commands by asking the agent about them, not by typing them ([F6](#prompts-that-teach-you-cf)). `cf dev` runs the Worker on your computer in a local copy of Cloudflare's runtime, with no account. `cf deploy` uploads it to Cloudflare, which needs an account ([F6](#f6-deploying-to-cloudflare-workers)).[^cloudflare-cf-projects] It prints JSON that an agent can read.
+- **Wrangler** is Cloudflare's older command-line tool. `cf` still uses it underneath to build and run a TypeScript Worker, so it is installed too, and three jobs in this book still call it by name: the Python server, deployed with `pywrangler` (below), a Hyperdrive configuration with caching turned off (Chapter 19),[^cloudflare-hyperdrive-caching] and exporting a D1 database. Cloudflare's advice to agents is to use `cf` unless a project still has a Wrangler configuration file.[^cloudflare-cf-agents]
+- **`cloudflare.config.ts`** is the Worker's configuration file, written in TypeScript, so the editor checks each setting as you type. It replaces Wrangler's `wrangler.jsonc`.[^cloudflare-cf-migrate] The settings Brightline uses:
 
-| Field | What it means |
+| Setting | What it means |
 | --- | --- |
 | `name` | The Worker's name, which becomes part of its address |
-| `main` | The file whose `fetch` function answers requests (`src/worker.ts`) |
-| `compatibility_date` | Which version of the runtime's behavior the Worker expects. Cloudflare keeps old behavior for old dates, so an update never breaks a Worker silently |
-| `workers_dev` | `true` gives the Worker an address on `workers.dev` (below) |
-| `preview_urls` | Whether a version not yet live gets its own public address, called a Version URL ([F6](#f6-deploying-to-cloudflare-workers)) |
-| `assets` | A folder of files uploaded with the Worker (`directory`), the name the code uses for them (`binding`), and `run_worker_first`, which sends every request to the code, so no file is ever served directly |
+| `entrypoint` | The file whose `fetch` function answers requests (`src/worker.ts`) |
+| `compatibilityDate` | Which version of the runtime's behavior the Worker expects. Cloudflare keeps old behavior for old dates, so an update never breaks a Worker silently |
+| `workersDev` | `true` gives the Worker an address on `workers.dev` (below) |
+| `previewUrls` | Whether a version not yet live gets its own public address, called a Version URL ([F6](#f6-deploying-to-cloudflare-workers)) |
+| `assets` | `runWorkerFirst` sends every request to the code, so no file is ever served directly. The folder of files itself (`assetsDirectory`) is a build setting, so it sits in a small second file, `wrangler.config.ts` |
 | `observability` | Whether Cloudflare keeps the Worker's log lines ([F6](#f6-deploying-to-cloudflare-workers)) |
-| `env` | Other environments, such as `staging`, each a separate Worker ([F6](#f6-deploying-to-cloudflare-workers)) |
+| `env` | The bindings (below), such as `ASSETS: bindings.assets()` |
+| `mode` | The file is a function of the mode, such as `staging`, chosen with `--mode`. Each mode is a separate Worker ([F6](#f6-deploying-to-cloudflare-workers)) |
 
 - A **binding** is how a Worker reaches anything outside its code. The `fetch` function receives an `env` object, and each binding is a property of it: `env.ASSETS` for the uploaded files, and `env.AP_MCP_TOKEN` for a secret. Brightline reads a file with `env.ASSETS.fetch("https://assets.local/data/vendors.csv")`. The host name in that address is ignored, so any name works. Only the path matters.
-- **`.dev.vars`** holds the secrets `wrangler dev` gives the Worker on your computer, one `NAME=value` per line, in the same folder as `wrangler.jsonc`. Once deployed, the same names come from secrets you set at Cloudflare ([F6](#f6-deploying-to-cloudflare-workers)).
+- **`.dev.vars`** holds the secrets `cf dev` gives the Worker on your computer, one `NAME=value` per line, in the same folder as `cloudflare.config.ts`. Once deployed, the same names come from secrets you set at Cloudflare ([F6](#f6-deploying-to-cloudflare-workers)).
 - **`workers.dev`.** Every account gets one subdomain of its own, such as `ana-brightline.workers.dev`, and each Worker is reached at `<worker name>.<your subdomain>.workers.dev`. You choose the subdomain at your first deploy ([F6](#f6-deploying-to-cloudflare-workers)).[^cloudflare-workers-dev]
-- **`.wrangler/`** is Wrangler's working folder in each server folder. It holds build output and a small local database that the local runtime keeps for platform features. Git ignores it.
-- **Python Workers** run Python through **Pyodide**, Python compiled to **WebAssembly**, a compact program format that browsers and Workers can run. **`pywrangler`** is Wrangler's companion for Python, run with `uv run pywrangler`.
+- **`.cloudflare/`** is `cf`'s working folder in each server folder. It holds build output, the generated types and a small local database that the local runtime keeps for platform features. Git ignores it. It also ignores `.wrangler/`, which the Python server still uses.
+- **Python Workers** run Python through **Pyodide**, Python compiled to **WebAssembly**, a compact program format that browsers and Workers can run. **`pywrangler`** is Wrangler's companion for Python, run with `uv run pywrangler`. `cf` does not deploy Python Workers yet, so `servers/ap-py` keeps its `wrangler.jsonc`.
 
 #### What a Worker looks like
 
@@ -162,7 +164,7 @@ export default {
 };
 ```
 
-`createConnector` is the same code the Node version uses, in `src/http.ts`. Only this small entry file is specific to Workers, which is why the connector could move to another platform without being rewritten. **Ran** locally: `npm run dev` prints `Ready on http://127.0.0.1:8717`, lists the bindings (`env.ASSETS`, and the two keys shown as `(hidden)`), then one line per request, such as `POST /mcp 401 Unauthorized` for a request with no key. A warning that the `Request.cf` object could not be fetched is harmless on your computer.
+`createConnector` is the same code the Node version uses, in `src/http.ts`. Only this small entry file is specific to Workers, which is why the connector could move to another platform without being rewritten. **Ran** locally with `cf` 1.0 on December 10, 2026: `npm run dev` prints `Ready on http://127.0.0.1:8717`, lists the bindings (`env.ASSETS`, and the two keys shown as `(hidden)`), then one line per request, such as `POST /mcp 401 Unauthorized` for a request with no key. A warning that the `Request.cf` object could not be fetched is harmless on your computer.
 
 #### Running the servers
 
@@ -172,9 +174,9 @@ export default {
 | TypeScript, Node | `cd servers/ap-ts && node --env-file=.dev.vars src/node.ts 8717` | `http://127.0.0.1:8717/mcp` |
 | TypeScript, Workers runtime | `cd servers/ap-ts && npm run dev` | `http://127.0.0.1:8717/mcp` |
 | Python | `cd py && uv run --env-file ../servers/ap-py/.dev.vars python -m brightline_ap.mcp_server 8718` | `http://127.0.0.1:8718/mcp` |
-| Python, Workers runtime | `cd servers/ap-py && uv run pywrangler dev` | `http://localhost:8787/mcp` by default |
+| Python, Workers runtime | `npm run dev:py-worker` | `http://127.0.0.1:8718/mcp` |
 
-All bind to `127.0.0.1` only. `npm run dev` copies the eight data and policy files into `assets/` first, then runs `wrangler dev`. To stop a server, ask the agent to stop it. A second copy, used to prove the server remembers nothing between requests, runs on a port ten higher (8727 or 8728). A second Workers copy also needs its own `--inspector-port` and its own `--persist-to` folder, or the two copies fight over one local database: `npx wrangler dev --ip 127.0.0.1 --port 8727 --inspector-port 9339 --persist-to .wrangler/state-2`. The inspector port is for a debugger, and has nothing to do with the MCP Inspector ([F2](#f2-the-mcp-inspector)). **Ran**, except the Python Workers row, which the authors could not build ([F6](#f6-deploying-to-cloudflare-workers)).
+All bind to `127.0.0.1` only. `npm run dev` copies the eight data and policy files into `assets/` first, then runs `cf dev`. To stop a server, ask the agent to stop it. A second copy, used to prove the server remembers nothing between requests, runs on a port ten higher (8727 or 8728). A second Workers copy also needs its own `--inspector-port` and its own `--persist-to` folder, or the two copies fight over one local database: `npx cf dev -- --ip 127.0.0.1 --port 8727 --inspector-port 9339 --persist-to .cloudflare/state-2`. Everything after `--` goes to the local server that `cf dev` starts. The inspector port is for a debugger, and has nothing to do with the MCP Inspector ([F2](#f2-the-mcp-inspector)). **Ran**, except the Python Workers row, which the authors could not build ([F6](#f6-deploying-to-cloudflare-workers)).
 
 ### F2. The MCP Inspector
 
@@ -261,14 +263,14 @@ In `opencode.jsonc` at the repository root:
 - `disabled: true` stops a server. There is no `enabled` field.
 - `timeout`: `startup`, `catalog` and `execution`. `codemode` is on by default.
 - Tools are named `<server>_<tool>` in permission rules. `opencode mcp add` adds a server, `opencode mcp list` shows each one's state, and `/mcps` does the same in the app.
-- Shell commands take rules too. Each rule has an `action`, a `resource` and an `effect` (`allow`, `ask` or `deny`), and the last rule that matches wins. In the page's own pattern, `{ "action": "shell", "resource": "npx wrangler deploy *", "effect": "ask" }` asks first, and `{ "action": "shell", "resource": "npx wrangler secret put *", "effect": "deny" }` refuses. Version 2 says `permissions` and `shell`, where older versions said `permission` and `bash`.[^opencode-permissions] **Ran** with OpenCode 2.4.2 on November 26, 2026: version 2 still read the older form, turning each entry into a rule. Started with `--auto`, OpenCode approved every command that no rule denied, so an `ask` rule did not stop `git push`, and only a `deny` rule held.
+- Shell commands take rules too. Each rule has an `action`, a `resource` and an `effect` (`allow`, `ask` or `deny`), and the last rule that matches wins. In the page's own pattern, `{ "action": "shell", "resource": "npx cf deploy*", "effect": "ask" }` asks first, and `{ "action": "shell", "resource": "npx cf workers secrets update*", "effect": "deny" }` refuses. Version 2 says `permissions` and `shell`, where older versions said `permission` and `bash`.[^opencode-permissions] **Ran** with OpenCode 2.4.2 on November 26, 2026: version 2 still read the older form, turning each entry into a rule. Started with `--auto`, OpenCode approved every command that no rule denied, so an `ask` rule did not stop `git push`, and only a `deny` rule held.
 - **The key is read by OpenCode's background service.** Version 2 connects to servers from a service that keeps running between sessions. If the service started before you set the key, every server fails with `HTTP 401`, even in a window that holds the key. Run `opencode service restart` in the terminal where you set the key, then start `opencode`. A server that was not running when OpenCode first opened the folder shows `ECONNREFUSED` until you restart the service the same way.
 
 **Ran** with OpenCode 2.4.2 on November 26, 2026: an `opencode.jsonc` of this shape, with both servers, answered acceptance checks A5 and A6 the same way, after `opencode service restart` from a terminal holding the key.
 
 ### F6. Deploying to Cloudflare Workers
 
-The book's platform for stateless MCP servers. New to Cloudflare? Read [F1](#f1-cloudflare-from-zero-and-running-the-servers-on-your-computer) first: it says what Cloudflare is, why it matters for AI, what the free plan gives you, and the words used here. Checked November 1, 2026. Commands run from the server's folder, `servers/ap-ts` or `servers/ap-py`. **Ran** marks what the authors ran. Everything else is from Cloudflare's documentation. A coding agent runs every command and you approve each one, except the steps marked **by you**.
+The book's platform for stateless MCP servers. New to Cloudflare? Read [F1](#f1-cloudflare-from-zero-and-running-the-servers-on-your-computer) first: it says what Cloudflare is, why it matters for AI, what the free plan gives you, and the words used here. Checked November 1, 2026, and moved to `cf` 1.0 on December 10, 2026. Commands run from the server's folder, `servers/ap-ts` or `servers/ap-py`. **Ran** marks what the authors ran. Everything else is from Cloudflare's documentation. The authors ran the online steps with Wrangler before the move. With `cf` they ran every step on their own computer, but not yet online: those steps are marked **Not yet run online with `cf`**. A coding agent runs every command and you approve each one, except the steps marked **by you**.
 
 This section has three parts. **How a coding agent deploys** sets up the agent the way Chapter 12 taught. **Your first deploy, in order** walks you through putting the TypeScript server online once, with what you should see at each step. Everything after it is reference, to come back to when a step needs more detail.
 
@@ -279,10 +281,10 @@ You do not type deploy commands. A coding agent does, in the desktop app, with t
 | Chapter 12 habit | What it means for a deploy |
 | --- | --- |
 | One task, one session (12.2, 12.5) | Start a fresh session for each lab task in Sitting 4. Begin it with "Read `NOTES.md` and `ports/ch17.md`" (leave out `NOTES.md` until it exists), so it knows where the last session stopped. End it by asking the agent to add one line to `ports/ch17.md`: what is online now, and its version ID |
-| Plan first (12.3) | Open each task in *Plan* mode with a Four-Part Brief: the outcome, the context, the format of the report and the constraints. Read the plan for the order (staging before production), the environment flag on every command (`--env staging`, or `--env=""` for production), and that no key file is opened. Correct it, then switch modes |
+| Plan first (12.3) | Open each task in *Plan* mode with a Four-Part Brief: the outcome, the context, the format of the report and the constraints. Read the plan for the order (staging before production), the mode on every command (`--mode staging` for staging, and no mode for production), and that no key file is opened. Correct it, then switch modes |
 | Permissions by blast radius (12.3) | Switch to *Manual*, so the agent asks before every command. Not *Auto*, and never *Bypass permissions*. A wrong deploy or rollback reaches every caller at once |
 | Read every command before you approve it (12.3) | Look for three things: which environment it targets, which file it reads, and that no key value appears in it. If you are unsure what a command does, ask before you approve |
-| Two guards for every "never" (12.4) | Task 18a adds a "Deploying" section to `AGENTS.md`, which all three agents read. It also adds *ask* rules to `.claude/settings.json` and `opencode.jsonc` for the commands that deploy, send keys, roll back, delete, merge, push or start a workflow, and a *deny* rule for `wrangler secret put`. An ask rule prompts you even if a session was left in Auto. The lab adds no rules file for Codex, so in Codex only the `AGENTS.md` words and your own approval guard each command. Like every rule, it covers the commands the agent usually writes. It is not a lock, so you still read each command |
+| Two guards for every "never" (12.4) | Task 18a adds a "Deploying" section to `AGENTS.md`, which all three agents read. It also adds *ask* rules to `.claude/settings.json` and `opencode.jsonc` for the commands that deploy, send keys, roll back, delete, merge, push or start a workflow, and a *deny* rule for `cf workers secrets update`, which would put a key in the agent's view. Name both tools: a rule that names `npx cf deploy` does not stop `npx wrangler deploy`, and an agent may reach for either, so the lab's rules cover `cf deploy`, `cf workers versions`, `cf workers deployments`, `cf workers secrets` and the same Wrangler commands. An ask rule prompts you even if a session was left in Auto. The lab adds no rules file for Codex, so in Codex only the `AGENTS.md` words and your own approval guard each command, unless you add one ([below](#in-claude-code-codex-and-opencode)). Like every rule, it covers the commands the agent usually writes. It is not a lock, so you still read each command |
 | Done means evidence (12.1) | A deploy is done when the conformance suite reports `0 failed` against the deployed address and the key check gives `400`, then `401`. Not when the agent says it is done. A second agent runs the checks, so the one that deployed does not grade its own work |
 | Fewer people watching, tighter permissions (12.7) | Once Task 18c is done, CI is the seat that deploys, with nobody watching. So its token is limited to Workers and what they use, it never sets a secret, and production waits for a person to run the workflow |
 
@@ -290,38 +292,92 @@ You do not type deploy commands. A coding agent does, in the desktop app, with t
 
 A coding agent cannot click in a browser, and must never see a key. So these steps are yours, each marked **by you**:
 
-- **Core path (Tasks 18a and 18b):** closing any terminal where you set a key, making the Cloudflare account, choosing your `workers.dev` subdomain, and approving Wrangler's sign-in in your browser.
+- **Core path (Tasks 18a and 18b):** closing any terminal where you set a key, making the Cloudflare account, choosing your `workers.dev` subdomain, and approving `cf`'s sign-in in your browser.
 - **Extensions (18c and 18d):** making the CI deploy token and typing it into `.secrets/github.env`, setting the key in a terminal for each AI app, and looking at the dashboard's logs and request graph.
 
 A coding agent does everything else, and you approve each command.
 
-#### In Codex and OpenCode
+#### In Claude Code, Codex and OpenCode
 
-The same habits apply. In Codex, use `/plan` for the plan and keep *Ask for approval*. A deploy needs the network, which Codex's workspace sandbox does not give, so Codex asks before it runs one. In OpenCode, use the *plan* agent first, then *build*, with the ask rules Task 18a adds to `opencode.jsonc`. Both read the same `AGENTS.md`.
+The habits are the same in all three agents. What differs is how each one asks you, and where its rules live. Each rule below either asks before a deploy, or refuses to set a secret by hand, which would put a key in the agent's view.
+
+| | Claude Code | Codex | OpenCode |
+| --- | --- | --- | --- |
+| How it asks | *Plan* mode for the plan, then *Manual*, which asks before every command that is not read-only ([F3](#f3-claude-code)) | `/plan` for the plan, then keep *Ask for approval*. A deploy needs the network, which Codex's workspace sandbox does not give, so Codex asks before it runs one | The *plan* agent first, then *build*. A command that no rule matches asks |
+| Where its rules live | `.claude/settings.json`, shared with the repository, and `.claude/settings.local.json`, which is yours alone | `.codex/rules/default.rules` in the repository, read only when you trust the project, or `~/.codex/rules/default.rules` for all your projects. Restart Codex after a change | `opencode.jsonc` at the repository root ([F5](#f5-opencode-version-2)) |
+| Ask before a deploy | `"ask": ["Bash(npx cf deploy*)"]` | `prefix_rule(pattern = ["npx", "cf", "deploy"], decision = "prompt")` | `{ "action": "shell", "resource": "npx cf deploy*", "effect": "ask" }` |
+| Never set a secret by hand | `"deny": ["Bash(npx cf workers secrets update*)"]` | `prefix_rule(pattern = ["npx", "cf", "workers", "secrets", "update"], decision = "forbidden")` | `{ "action": "shell", "resource": "npx cf workers secrets update*", "effect": "deny" }` |
+| When two rules match | Deny first, then ask, then allow[^anthropic-permissions] | The strictest wins: forbidden, then prompt, then allow[^openai-codex-rules] | The last rule that matches wins[^opencode-permissions] |
+
+All three read the same `AGENTS.md`. Task 18a writes the Claude Code and OpenCode rules. Lab 17 ships no rules file for Codex. To add one, ask Codex to write `.codex/rules/default.rules`, with a `prompt` rule for each command in the lab's ask list and a `forbidden` rule for each deny rule. Then ask it to test one rule with `codex execpolicy check --pretty --rules .codex/rules/default.rules -- npx cf deploy`. An npm script hides the command inside it, so add a rule for the script names too, such as `prefix_rule(pattern = ["npm", "run", ["deploy", "deploy:staging"]], decision = "prompt")`. **Ran** with Codex CLI 0.175.0 on December 10, 2026: `codex execpolicy check` gave `prompt` for `npx cf deploy --mode staging` and `npm run deploy:staging`, `forbidden` for `npx cf workers secrets update` and `npx wrangler secret put`, and `allow` for `npx cf dev`. That checks the rules file. The authors did not yet run a Codex session against the lab with it.
+
+#### Prompts that teach you `cf`
+
+You do not need to type a `cf` command to learn it. Ask the agent about each one, before it runs and after. These prompts work in all three agents. Send the first one at the start of every session in which the agent will run `cf`.
+
+Before each command:
+
+```text
+Before you run any cf command in this session, tell me in two or three sentences what it does, whether it acts on my computer or on Cloudflare, and which mode it targets (staging, or no mode, which is production). Then wait for my approval.
+```
+
+After a command:
+
+```text
+Explain the output of the command you just ran, line by line, in plain words. Which lines show that it worked, and what would I see if it had failed?
+```
+
+Before a first deploy:
+
+```text
+In servers/ap-ts, run npx cf build --mode staging, then npx cf deploy --prebuilt --dry-run --mode staging. Do not deploy. Tell me what would be uploaded, which bindings the Worker has and how big it is.
+```
+
+Checking the account:
+
+```text
+Run npx cf auth whoami and tell me which Cloudflare account and email address cf will use. Change nothing.
+```
+
+Comparing with Wrangler, which older guides use:
+
+```text
+For the cf command you just ran, show me the Wrangler command that did the same job, and explain what changed between the two. Run neither.
+```
+
+At the end of a task:
+
+```text
+Before we move on, ask me three short questions about the cf commands we used in this task. Then tell me which of my answers were wrong, and why.
+```
+
+**What you still type yourself.** Very little. You approve `cf`'s sign-in in your browser, write keys into their files in a text editor ([F0](#f0-keys-on-your-computer)), and make the account and the CI token in the dashboard. Type a command yourself only when an agent must not see what goes into it, such as a key pasted at a hidden prompt. Chapter 22 has one.
 
 #### Your first deploy, in order
 
 Step 3 is lab Task 18a, which also tests two copies on your computer before anything goes online, and steps 4 to 8 are Task 18b. If you start your agent from its icon in the desktop app, you need to do nothing here. If you started one by typing `claude`, `codex` or `opencode` in a terminal where you set `AP_MCP_TOKEN`, close that terminal and start the agent from a new one ([F0](#f0-keys-on-your-computer)). When a step says to note something in `ports/ch17.md`, tell the agent what you saw and ask it to add one line there. Most commands run in `servers/ap-ts`. The checks in steps 6 to 8 run from the repository's top folder, because the conformance suite lives there.
 
-1. **Make an account, by you.** Sign up for a free Cloudflare account at `dash.cloudflare.com/sign-up/workers-and-pages`. If Cloudflare asks you to verify your email, open the email it sent and do that first. *You should see:* the Cloudflare dashboard, with *Workers & Pages* in the menu on the left. It may sit under a heading such as *Compute*. Open it (or type its name into the dashboard's search box) and look for *Your subdomain*. A new account has none, so select the button next to it to set one: something short with no personal or company details, such as `ana-ap-lab`, because anyone can see it. The button may say *Set up* or *Change*. Type the name and confirm. *You should see* your name followed by `.workers.dev` next to *Your subdomain*. Do this before step 4, because a coding agent cannot answer Wrangler's question about it.
-2. **Sign Wrangler in.** Ask the agent to run `npx wrangler login` in `servers/ap-ts`. Your browser opens at Cloudflare. If it does not, open the link the agent shows. Check the address is Cloudflare's own and sign in, within about two minutes, or the agent's command may time out. If it does, ask the agent to run `npx wrangler login` again. Cloudflare then lists many things Wrangler may do. That is normal. Select *Allow*. From now on, commands the agent runs can change your Cloudflare account, which is why you read each one before you approve it. Then ask the agent to run `npx wrangler whoami`.[^cloudflare-wrangler-login] *You should see:* "You are logged in with an OAuth Token, associated with the email" and your email address, and your account's name and ID. If it shows someone else's email, stop and sign in again.
-3. **Prepare the project (Task 18a).** The agent first adds the deploying rules to `AGENTS.md`, `.claude/settings.json` and `opencode.jsonc` ("How a coding agent deploys" above). Then it adds staging to the configuration, adds the deploy scripts, and makes the deploy keys with `npm run keys -- --deploy`. It keeps the `.dev.vars` files you made in Task 1, saying `kept ... (it exists)`, which is fine, and writes the new files under `.secrets/` and both `.dev.vars.staging` files, which hold the same staging key. Then it runs `npm run check:deploy` in `servers/ap-ts`, which builds both environments without uploading anything. *You should see* `copied 8 files to assets/`, then, once for each environment (**ran**):
+1. **Make an account, by you.** Sign up for a free Cloudflare account at `dash.cloudflare.com/sign-up/workers-and-pages`. If Cloudflare asks you to verify your email, open the email it sent and do that first. *You should see:* the Cloudflare dashboard, with *Workers & Pages* in the menu on the left. It may sit under a heading such as *Compute*. Open it (or type its name into the dashboard's search box) and look for *Your subdomain*. A new account has none, so select the button next to it to set one: something short with no personal or company details, such as `ana-ap-lab`, because anyone can see it. The button may say *Set up* or *Change*. Type the name and confirm. *You should see* your name followed by `.workers.dev` next to *Your subdomain*. Do this before step 4, because a coding agent cannot answer a question about it during a deploy.
+2. **Sign `cf` in.** Ask the agent to run `npx cf auth login` in `servers/ap-ts`. It prints a link and a one-time code, and opens the link in your browser. If the browser does not open, open the link the agent shows. Check the address is Cloudflare's own, check the code matches, and sign in before the agent's command times out. If it does, ask the agent to run `npx cf auth login` again. Cloudflare then lists many things `cf` may do. That is normal. Approve the request. From now on, commands the agent runs can change your Cloudflare account, which is why you read each one before you approve it. Then ask the agent to run `npx cf auth whoami`.[^cloudflare-cf-sign-in] *You should see:* your email address and your account's name and ID. If it shows someone else's email, stop and sign in again. `cf` keeps its own sign-in: an earlier `wrangler login` does not count. **Not yet run online with `cf`.**
+3. **Prepare the project (Task 18a).** The agent first adds the deploying rules to `AGENTS.md`, `.claude/settings.json` and `opencode.jsonc` ("How a coding agent deploys" above). Then it adds staging to the configuration, adds the deploy scripts, and makes the deploy keys with `npm run keys -- --deploy`. It keeps the `.dev.vars` files you made in Task 1, saying `kept ... (it exists)`, which is fine, and writes the new files under `.secrets/` and both `.dev.vars.staging` files, which hold the same staging key. Then it runs `npm run check:deploy` in `servers/ap-ts`, which builds both modes without uploading anything. *You should see* `copied 8 files to assets/`, then, once for each mode (**ran** with `cf` 1.0):
 
    ```text
-   ⛅️ wrangler 4.156.0
-   ✨ Read 11 files from the assets directory .../servers/ap-ts/assets
-   Total Upload: 767.00 KiB / gzip: 152.20 KiB
-   Your Worker has access to the following bindings:
-   Binding            Resource
-   env.ASSETS         Assets
-   --dry-run: exiting now.
+   *  Build complete
+   •  Dry run: no traffic changes. A real deploy would replace any active traffic split with a 100% rollout to the new version.
+   ├  Deploy
+   |  ✨ Read 11 files from the assets directory .../servers/ap-ts/.cloudflare/output/v1/workers/default/assets
+   |  Total Upload: 775.30 KiB / gzip: 152.84 KiB
+   |  Your Worker has access to the following bindings:
+   |  Binding            Resource
+   |  env.ASSETS         Assets
+   |  --dry-run: exiting now.
    ```
 
-   `env.ASSETS` is the uploaded data files ([F1](#f1-cloudflare-from-zero-and-running-the-servers-on-your-computer)). Wrangler's count includes the folders: the eight files are the ones that matter. The keys are not listed, because they are sent separately in step 5.
-4. **Put staging online.** Ask the agent to run `npm run deploy:staging`. *You should see:* the same lines as step 3, without the last one, then lines saying the Worker was uploaded and deployed, its address, `https://brightline-ap-ts-staging.<your-subdomain>.workers.dev`, and a version ID. The exact wording can differ from one Wrangler release to the next. If the deploy stops and asks you to register a `workers.dev` subdomain, do the end of step 1, then deploy again. Until step 5, every request to the new address gets **503, "Server not configured"**. That is on purpose: the server refuses to run without its keys.
-5. **Send staging its keys.** Ask the agent to run `npm run secrets:staging`. It sends the two keys from `.secrets/staging.env`, made in step 3, and never shows them. *You should see:* two lines such as `Successfully created secret for key: AP_MCP_TOKEN`, one for each key, then `2 secrets successfully created`. No key value appears. If one does, see the troubleshooting row "An agent shows a key in the chat". Then ask the agent to run `npx wrangler versions list --env staging`. The newest version, at the bottom, has the Source `Secret Change`. Its ID is the version ID of the keys. Each change to a Worker, including its secrets, makes a new version of it, and this one goes live at once, so the 503 ends.
+   `env.ASSETS` is the uploaded data files ([F1](#f1-cloudflare-from-zero-and-running-the-servers-on-your-computer)). The count includes the folders: the eight files are the ones that matter. The keys are not listed, because they are sent separately in step 5.
+4. **Put staging online.** Ask the agent to run `npm run deploy:staging`. *You should see:* the same lines as step 3, without the dry-run lines, then lines saying the Worker was uploaded and deployed, its address, `https://brightline-ap-ts-staging.<your-subdomain>.workers.dev`, and a version ID. The exact wording can differ from one `cf` release to the next. **Not yet run online with `cf`.** If the deploy stops and asks you to register a `workers.dev` subdomain, do the end of step 1, then deploy again. Until step 5, every request to the new address gets **503, "Server not configured"**. That is on purpose: the server refuses to run without its keys.
+5. **Send staging its keys.** Ask the agent to run `npm run secrets:staging`. It sends the two keys from `.secrets/staging.env`, made in step 3, one at a time, and never shows them: the script hands each value to `cf workers secrets update` on its input, not on the command line. *You should see:* `set AP_MCP_TOKEN (staging)` and `set AP_HANDLE_KEY (staging)`, then `2 secrets sent. Values are never printed.` No key value appears. If one does, see the troubleshooting row "An agent shows a key in the chat". Then ask the agent to run `npx cf workers versions list --worker brightline-ap-ts-staging`. The two newest versions are the keys' changes, one for each key. The newest one's ID is the version ID of the keys. **Not yet run online with `cf`.** Each change to a Worker, including its secrets, makes a new version of it, and this one goes live at once, so the 503 ends.
 6. **Check staging.** Ask the agent to save the address with one shell command, from the top folder: `printf 'CONFORMANCE_URLS=ts=%s/mcp\n' <address> > .secrets/staging.urls.env`, with `<address>` replaced by the staging address from step 4, exactly as printed. Ask it to show you the command it ran, with the address in it. It should not open the file afterwards. The command adds `/mcp` itself, so the saved address must end in `.workers.dev/mcp`. On Windows, ask the agent to write the same line with `Set-Content -Encoding ascii`, or to run the command in Git Bash. This file holds only an address, not a key, so the agent may write it. Approve the command only if it writes to a file ending in `.urls.env`. Then ask it to run `npm run conformance:staging` from the top folder. The conformance suite runs the acceptance checks from [17.6](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/) against the address, plus the refusals from [17.8](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/). *You should see* a last line that ends in `0 failed`, such as `conformance: 24 checks passed, 0 failed`. The number depends on the suite your agent wrote. It should be smaller than your local run's, because a deployed run checks one server at one address. If it matches your local run's number, the suite tested the servers on your computer, not the deployed one, because the address file was not read. Save it again. If the suite stops with "cannot reach", see the troubleshooting table.
-7. **Only then, production.** Ask the agent to run `npm run deploy` in `servers/ap-ts` (the `--env=""` inside it means production). *You should see* the same lines as step 4, with the production address: the staging one without `-staging`, such as `https://brightline-ap-ts.<your-subdomain>.workers.dev`. Then ask it to run `npm run secrets:production`, which prints the same lines as step 5, and `npx wrangler versions list --env=""` for the keys' version ID, the newest `Secret Change`. Ask the agent to save the production address, as printed, into `.secrets/production.urls.env` with the step 6 command, which adds `/mcp` itself. Then run `npm run conformance:production` from the top folder. *You should see:* `0 failed`.
+7. **Only then, production.** Ask the agent to run `npm run deploy` in `servers/ap-ts` (no `--mode` means production). *You should see* the same lines as step 4, with the production address: the staging one without `-staging`, such as `https://brightline-ap-ts.<your-subdomain>.workers.dev`. Then ask it to run `npm run secrets:production`, which prints the same lines as step 5, and `npx cf workers versions list --worker brightline-ap-ts` for the keys' version ID, the newest one. Ask the agent to save the production address, as printed, into `.secrets/production.urls.env` with the step 6 command, which adds `/mcp` itself. Then run `npm run conformance:production` from the top folder. *You should see:* `0 failed`.
 8. **Prove the keys are separate.** Ask the agent to run this from the top folder, twice. It sends one request with the staging key and prints only the status code, never the key:
 
    ```bash
@@ -341,10 +397,10 @@ If you do Task 18c, changes reach staging through CI from then on, not from your
 [^cloudflare-get-started]
 
 1. **By you.** Go to `dash.cloudflare.com/sign-up/workers-and-pages` and sign up with an email address and a password. Follow the steps the page shows. The pricing page did not say whether the free plan asks for a payment card, so note in `ports/ch17.md` whether it did.
-2. Ask your coding agent to run `npx wrangler login` in `servers/ap-ts`. Wrangler opens your browser at Cloudflare's sign-in page. Check the address is Cloudflare's, sign in, and allow Wrangler access to your account. Wrangler then keeps its own login on your computer, so you do this once. This is not the sign-in token of [17.8](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/).
-3. Ask the agent to run `npx wrangler whoami`, which shows which email address Wrangler is signed in with.
-4. **Your account ID**, needed for CI: `npx wrangler whoami` shows it, or in the dashboard (`dash.cloudflare.com`), open *Workers & Pages*, find *Account Details*, and copy *Account ID*.[^cloudflare-account-ids]
-5. **Your `workers.dev` subdomain.** Choose it in the dashboard before your first deploy, as "Your first deploy, in order" step 1 shows. Wrangler would ask during the deploy, but a coding agent cannot answer. You can see or change it in *Workers & Pages*, next to *Your subdomain*.
+2. Ask your coding agent to run `npx cf auth login` in `servers/ap-ts`. `cf` opens your browser at Cloudflare's sign-in page. Check the address is Cloudflare's, sign in, and approve `cf`'s access to your account. `cf` then keeps its own login on your computer, so you do this once. This is not the sign-in token of [17.8](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/). On a computer with no browser, add `--no-browser` and open the link on another device.[^cloudflare-cf-sign-in]
+3. Ask the agent to run `npx cf auth whoami`, which shows which email address `cf` is signed in with.
+4. **Your account ID**, needed for CI: `npx cf auth whoami` shows it, or in the dashboard (`dash.cloudflare.com`), open *Workers & Pages*, find *Account Details*, and copy *Account ID*.[^cloudflare-account-ids]
+5. **Your `workers.dev` subdomain.** Choose it in the dashboard before your first deploy, as "Your first deploy, in order" step 1 shows. A deploy may ask for it, but a coding agent cannot answer. You can see or change it in *Workers & Pages*, next to *Your subdomain*.
 
 #### The dashboard pages you will use
 
@@ -352,40 +408,40 @@ Everything is under *Workers & Pages*.[^cloudflare-metrics] Its *Overview* lists
 
 #### One configuration, two environments
 
-`wrangler.jsonc` holds production at the top level and staging under `env`:
+`cloudflare.config.ts` is a function of the mode. With no mode it returns production, and with `--mode staging` it returns staging:
 
-```jsonc
-{
-  "name": "brightline-ap-ts",
-  "main": "src/worker.ts",
-  "compatibility_date": "2026-10-01",
-  "workers_dev": true,
-  "preview_urls": false,
-  "assets": { "directory": "./assets", "binding": "ASSETS", "run_worker_first": true },
-  "observability": { "enabled": true, "head_sampling_rate": 1 },  // keep the log of every request (1 = 100 percent)
-  "env": {
-    "staging": {
-      "workers_dev": true,
-      "preview_urls": true,
-      "assets": { "directory": "./assets", "binding": "ASSETS", "run_worker_first": true },
-      "observability": { "enabled": true, "head_sampling_rate": 1 }
-    }
-  }
-}
+```ts
+import { bindings, defineConfig } from "cf/config";
+
+export default defineConfig(({ mode }) => {
+  const staging = mode === "staging";
+  return {
+    worker: {
+      name: staging ? "brightline-ap-ts-staging" : "brightline-ap-ts",
+      entrypoint: "src/worker.ts",
+      compatibilityDate: "2026-10-01",
+      workersDev: true,
+      previewUrls: staging, // Version URLs for staging only
+      observability: { enabled: true, headSamplingRate: 1 }, // keep the log of every request (1 = 100 percent)
+      assets: { runWorkerFirst: true },
+      env: { ASSETS: bindings.assets() },
+    },
+  };
+});
 ```
 
-- Each environment is a separate Worker, named `<name>-<environment>`: `brightline-ap-ts-staging`, at `https://brightline-ap-ts-staging.<your-subdomain>.workers.dev/mcp`.
-- Bindings, variables and secrets are **not inherited**. Repeat the `assets` binding in each environment, and set each secret per environment.[^cloudflare-environments]
-- With environments defined, a deploy with no `--env` warns you. Target production on purpose with `--env=""`. **Ran** (dry run).
+- Each mode is a separate Worker with its own name: `brightline-ap-ts-staging`, at `https://brightline-ap-ts-staging.<your-subdomain>.workers.dev/mcp`.
+- Each mode returns a complete Worker, so nothing is inherited by accident. The differences sit side by side in one file, and each secret is still set per mode.[^cloudflare-environments]
+- The mode is chosen on every command: `--mode staging` for staging, and no mode for production. **Ran** (dry run).
 - `npm run check:deploy` builds both environments with `--dry-run`, with no account. CI runs it on every pull request. **Ran.**
 
 #### Run it on your computer
 
-`npm run dev` (production settings) or `npm run dev:staging`, on `127.0.0.1:8717`. Local secrets come from `.dev.vars`, or from `.dev.vars.staging` with `--env staging`, which then replaces `.dev.vars` entirely. Git ignores both. A second copy needs another port, another debugger port (`--inspector-port`) and its own folder for the local runtime's small database (`--persist-to`), as [F1](#f1-cloudflare-from-zero-and-running-the-servers-on-your-computer) explains: `npx wrangler dev --env staging --ip 127.0.0.1 --port 8727 --inspector-port 9339 --persist-to .wrangler/state-2`. **Ran:** two staging copies, `npm run conformance:staging`, 24 of 24. A run against deployed addresses checks the TypeScript server only, so it has fewer checks than the full local run, which covers both versions.
+`npm run dev` (production settings) or `npm run dev:staging`, on `127.0.0.1:8717`. Local secrets come from `.dev.vars`, or from `.dev.vars.staging` with `--mode staging`, which then replaces `.dev.vars` entirely. Git ignores both. A second copy needs another port, another debugger port (`--inspector-port`) and its own folder for the local runtime's small database (`--persist-to`), as [F1](#f1-cloudflare-from-zero-and-running-the-servers-on-your-computer) explains: `npx cf dev --mode staging -- --ip 127.0.0.1 --port 8727 --inspector-port 9339 --persist-to .cloudflare/state-2`. Everything after `--` goes to the local runtime. **Ran** with Wrangler on November 26, 2026: two staging copies, `npm run conformance:staging`, 24 of 24. With `cf` on December 10, 2026, a staging copy read `.dev.vars.staging` and two copies ran side by side with their own folders. The suite was not run again. A run against deployed addresses checks the TypeScript server only, so it has fewer checks than the full local run, which covers both versions.
 
 #### Secrets
 
-From `servers/ap-ts`, `npm run secrets:staging` and `npm run secrets:production` send each environment's key file with `wrangler secret bulk`, so no key is typed or shown. Setting secrets makes a new version of the Worker live at once.[^cloudflare-secrets] Python Workers use the same command: `npx wrangler secret bulk ../../.secrets/staging.env --env staging` from `servers/ap-py`. Deploy first, then send the keys: until both keys arrive, the TypeScript server answers every request with 503, "Server not configured", and runs no tool, which is safe. In the code a secret is just `env.AP_MCP_TOKEN`. The lab does not use `wrangler secret put`, which asks for each value in a terminal.
+From `servers/ap-ts`, `npm run secrets:staging` and `npm run secrets:production` send each mode's key file. A small script, `scripts/send-secrets.ts`, reads the file and passes each key to `cf workers secrets update` through its input, so no key is typed or shown. Setting secrets makes a new version of the Worker live at once.[^cloudflare-secrets] Python Workers still use Wrangler: `npx wrangler secret bulk ../../.secrets/staging.env --env staging` from `servers/ap-py`. Deploy first, then send the keys: until both keys arrive, the TypeScript server answers every request with 503, "Server not configured", and runs no tool, which is safe. In the code a secret is just `env.AP_MCP_TOKEN`. The lab never runs `cf workers secrets update` by hand, because it then asks for the value in a terminal.
 
 #### What a deployed check covers
 
@@ -396,30 +452,30 @@ The steps are in "Your first deploy, in order" above. Write each address with `/
 **GitHub Actions** runs workflow files from `.github/workflows/` on GitHub's computers.[^cloudflare-github-actions] Brightline's `deploy.yml` deploys staging on every push to `main`, which is what a merged pull request does, and runs the conformance suite against it. Production is deployed only when a person runs the workflow by hand. This works on every GitHub plan, private repositories included.
 
 1. **Make the deploy token, by you.** In the Cloudflare dashboard, go to the *Account API tokens* page (under *Manage Account*, *API Tokens*) and select *Create Token*. Under *Permission policies*, open the *Custom* dropdown and select *Edit Cloudflare Workers*.[^cloudflare-github-actions] Give the token a name you will recognize. This token can change any Worker in your account, so treat it like a password. Where the page asks which account and zone resources the token may reach, choose your one account. A zone is a domain that Cloudflare manages: a new account has none, so keep what the page offers, and if your account has domains, choose none, because the lab uses none. Select *Continue to summary*, then *Create Token*.[^cloudflare-api-token] Checked November 26, 2026. Copy it now: Cloudflare shows it only once. If a screen differs, follow the dashboard's own words and note the difference in `ports/ch17.md`.
-2. **Put it in the one file you edit, by you.** Open `.secrets/github.env` in a plain text editor, not through an agent ([F0](#f0-keys-on-your-computer) shows how to find hidden files). Right-click it and choose *Open With*, then TextEdit, or Notepad on Windows. You will see the lines `# CLOUDFLARE_API_TOKEN=` and `# CLOUDFLARE_ACCOUNT_ID=`. Leave any other comment line alone. Delete the `#` and the space after it, and paste the value right after the `=`, so each looks like `CLOUDFLARE_API_TOKEN=abc123`, with no spaces and no quotes. The account ID is in `npx wrangler whoami`'s output, or in the dashboard, as "Get an account and sign in" step 4 above shows. You will also see two long keys in this file, both environments' `AP_MCP_TOKEN` values. Leave them exactly as they are, copy them nowhere, change no other line, then save and close.
+2. **Put it in the one file you edit, by you.** Open `.secrets/github.env` in a plain text editor, not through an agent ([F0](#f0-keys-on-your-computer) shows how to find hidden files). Right-click it and choose *Open With*, then TextEdit, or Notepad on Windows. You will see the lines `# CLOUDFLARE_API_TOKEN=` and `# CLOUDFLARE_ACCOUNT_ID=`. Leave any other comment line alone. Delete the `#` and the space after it, and paste the value right after the `=`, so each looks like `CLOUDFLARE_API_TOKEN=abc123`, with no spaces and no quotes. The account ID is in `npx cf auth whoami`'s output, or in the dashboard, as "Get an account and sign in" step 4 above shows. You will also see two long keys in this file, both environments' `AP_MCP_TOKEN` values. Leave them exactly as they are, copy them nowhere, change no other line, then save and close.
 3. **The agent stores them in GitHub.** It runs `gh secret set -f .secrets/github.env`, which sends four repository secrets without showing them, and `gh variable set STAGING_URLS --body "ts=https://brightline-ap-ts-staging.<subdomain>.workers.dev/mcp"`, and `gh variable set PRODUCTION_URLS --body "ts=https://brightline-ap-ts.<subdomain>.workers.dev/mcp"`, with no `-staging`. `gh secret list` shows the names, never the values. They appear in your repository under *Settings*, *Secrets and variables*, *Actions*.
-4. **Staging deploys on merge.** After a merge, the agent runs `gh run watch` and shows you the `deploy` run: staging deployed with `npm run deploy:staging`, then the suite against staging. Wrangler reads `CLOUDFLARE_API_TOKEN` from the environment,[^cloudflare-system-env] so no sign-in step is needed.
+4. **Staging deploys on merge.** After a merge, the agent runs `gh run watch` and shows you the `deploy` run: staging deployed with `npm run deploy:staging`, then the suite against staging. `cf` reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the environment,[^cloudflare-system-env] so no sign-in step is needed.
 5. **Production, when you say so.** When staging is green and you decide, the agent runs `gh workflow run deploy -f target=production` and watches it. It deploys production and runs the suite against it. On GitHub this is *Actions*, *deploy*, *Run workflow*.
 
-The workflow never sets a Worker secret. **GitHub environments** with required reviewers are a stronger gate, where production waits for a named person to approve. They need a public repository, or GitHub's Enterprise plan for a private one, so Brightline does not depend on them.[^github-deployments] Cloudflare's official action, `cloudflare/wrangler-action@v4`, is an alternative to the npm scripts, with `apiToken`, `accountId`, `workingDirectory` and `command` inputs.[^cloudflare-wrangler-action] **Not run:** the authors had no Cloudflare account in their workspace. The workflow file parses.
+The workflow never sets a Worker secret. **GitHub environments** with required reviewers are a stronger gate, where production waits for a named person to approve. They need a public repository, or GitHub's Enterprise plan for a private one, so Brightline does not depend on them.[^github-deployments] **Not run:** the authors had no Cloudflare account in their workspace. The workflow file parses.
 
 #### Versions, Version URLs and rollback
 
-- Every deploy makes a version. `npx wrangler versions list` shows the 10 most recent. `npx wrangler deployments list` shows what was deployed when.
-- `npx wrangler versions upload` uploads a version without making it live. On a Worker with Version URLs on, it prints an address such as `<version-prefix>-brightline-ap-ts-staging.<subdomain>.workers.dev`. Add `--preview-alias try-1` for a readable one. Version URLs are public, so the key still guards them, and their requests do not appear in Workers Logs or `wrangler tail`. A Version URL is not a Preview: for a branch or a pull request, Cloudflare now offers Previews (`wrangler preview`), which have their own secrets and address. This lab uses neither for pull requests. Its staging environment does that job.[^cloudflare-previews]
-- `npx wrangler versions list` runs from oldest to newest: the newest is at the bottom. Each version shows its *Created* date and its *Source*: `Upload` for a deploy, `Secret Change` for new keys, or `Rollback`.
-- `npx wrangler rollback <version-id>` makes that version live, on every address. Always pass the version ID. Add `--message "why"`. When an agent runs Wrangler, Wrangler cannot ask you anything, so it answers yes to every question for you, including a warning that secrets have changed. Only the 100 most recent versions can be chosen. Each version keeps the secrets it had. So rolling back to a version older than the newest `Secret Change` brings the old keys back, and with an agent the warning will not stop it. Before you approve a rollback, check that the version is the newest `Secret Change` or newer. Connected resources, such as a database, are not rolled back.[^cloudflare-rollbacks]
+- Every deploy makes a version. `npx cf workers versions list --worker brightline-ap-ts-staging` lists the versions of the staging Worker. `npx cf workers deployments list --worker brightline-ap-ts-staging` shows what was deployed when, newest first. Name the Worker on every such command, so the target is never a guess.
+- `npx cf workers versions create` uploads a version without making it live. On a Worker with Version URLs on, it gets an address such as `<version-prefix>-brightline-ap-ts-staging.<subdomain>.workers.dev`. Add `--preview-alias try-1` for a readable one. Version URLs are public, so the key still guards them, and their requests do not appear in Workers Logs or a live tail. A Version URL is not a Preview: for a branch or a pull request, Cloudflare now offers Previews (`cf previews deploy`), which have their own secrets and address. This lab uses neither for pull requests. Its staging environment does that job.[^cloudflare-previews]
+- Each version shows when it was made and why: a deploy, new keys (a secret change) or a rollback.
+- A rollback is a new deployment that sends all traffic to one older version: `npx cf workers deployments create --worker brightline-ap-ts --strategy percentage --versions '[{"version_id":"<version-id>","percentage":100}]'`, or `--worker brightline-ap-ts-staging` for staging. Always pass the version ID. Only the 100 most recent versions can be chosen. Each version keeps the secrets it had. So rolling back to a version older than the newest secret change would bring the old keys back. `cf` refuses that rollback unless you add `--bypass-deployment-checks`. Never let an agent add that flag: if `cf` refuses, check which keys that version has first. Connected resources, such as a database, are not rolled back.[^cloudflare-rollbacks]
 
 #### Logs
 
-- *Live:* `npx wrangler tail --format pretty`, or `--env staging`. Filter with `--status error`, `--method POST` or `--search "<text>"`. At most 10 people can watch one Worker at a time, and busy Workers are sampled.[^cloudflare-real-time-logs]
+- *Live:* `npx cf observability tail --worker brightline-ap-ts-staging`, or `--worker brightline-ap-ts` for production. `--filters` narrows it, for example to errors. At most 10 people can watch one Worker at a time, and busy Workers are sampled.[^cloudflare-real-time-logs]
 - *Kept:* Workers Logs, in the Cloudflare dashboard (*Workers & Pages*, then the Worker), with `"observability": { "enabled": true }`. New Workers have it on by default.[^cloudflare-workers-logs] After Task 18d, Brightline's TypeScript Worker writes one line per request (method, tool, status, milliseconds) and never the key, the request body or a result. **Ran** locally.
 
 #### Static assets
 
 `run_worker_first` sends every request to the Worker, so no file is served directly.[^cloudflare-static-assets] The Worker reads a file with `env.ASSETS.fetch("https://assets.local/data/vendors.csv")`. **Ran:** `/data/vendor-banking.csv` returns 404.
 
-One exception on your computer is Wrangler's, not your Worker's. When `wrangler dev` runs inside an AI agent, it prints the address of its **Local Explorer**, at `/cdn-cgi/local/explorer` on the local development server, which describes the Worker and its settings.[^cloudflare-local-explorer] **Ran** on November 26, 2026: it answered 200 with no key and listed no data file. It exists only while you develop on your computer.
+One exception on your computer belongs to the local runtime, not your Worker. When `cf dev` runs inside an AI agent, it prints the address of its **Local Explorer**, at `/cdn-cgi/local/explorer` on the local development server, which describes the Worker and its settings.[^cloudflare-local-explorer] **Ran** on November 26, 2026 with Wrangler: it answered 200 with no key and listed no data file. **Ran** again with `cf` on December 10, 2026: it answered 200. It exists only while you develop on your computer.
 
 #### For developers: two functions named `createMcpHandler`
 
@@ -430,7 +486,7 @@ The official TypeScript SDK exports one from `@modelcontextprotocol/server`, whi
 Skip this unless your company owns a domain name. A `workers.dev` address belongs to Cloudflare's name. If the connector might ever move to another service, give it an address under your company's own name from the start, such as `ap.brightline.example`, so no AI app's settings need to change later ([17.8](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/)). This needs a domain name your company owns, set up in Cloudflare as an active zone (Cloudflare's word for a domain it manages). The lab does not need one.
 
 - In the dashboard: *Workers & Pages*, select the Worker, then *Settings*, *Domains & Routes*, *Add*, *Custom Domain*. Enter the name and select *Add Custom Domain*.
-- Or in `wrangler.jsonc`, then deploy again: `"routes": [{ "pattern": "ap.brightline.example", "custom_domain": true }]`.
+- Or in `cloudflare.config.ts`, then deploy again: `domains: ["ap.brightline.example"]` inside `worker`.
 - Cloudflare creates the DNS record and the certificate for `https` itself. It refuses a name that already has a CNAME record, or a domain you do not own in Cloudflare.
 
 #### Python Workers (extension only)
@@ -439,8 +495,9 @@ Generally available,[^cloudflare-python] built on Pyodide, Python compiled to We
 
 - Dependencies are listed in `pyproject.toml` and bundled on deploy. Pure Python packages, packages Pyodide includes, and packages that ship WebAssembly (PyEmscripten) wheels run. A package with native code and no such wheel does not.[^cloudflare-python-packages]
 - The module and its top-level imports run once at deploy time, and the result is saved as a snapshot, so heavy imports cost less per request. So read secrets and anything else that belongs to a request inside the request handler, not at import. Brightline's entry builds its app inside `fetch`.[^cloudflare-python-how]
-- `uv run pywrangler dev` and `uv run pywrangler deploy`. `pywrangler` needs uv 0.13.4 or later and builds against Python 3.14 for Pyodide. Secrets use `npx wrangler secret bulk ../../.secrets/staging.env --env staging`, as in Task 18b. The `env.staging` block is in `servers/ap-py/wrangler.jsonc`.
-- **Not run:** the authors' workspace could not reach Pyodide's package index. Whether `mcp`, `cryptography` and the local `py/` package build for Workers, and whether `pywrangler deploy --env staging` passes the flag on, is for your Task 18b to record. The CI workflow deploys only the TypeScript server for that reason.
+- `uv run pywrangler dev` and `uv run pywrangler deploy`. `pywrangler` needs uv 0.13.4 or later and builds against Python 3.14 for Pyodide. Secrets use `npx wrangler secret bulk ../../.secrets/staging.env --env staging`, as in Task 18b. The Python server keeps `servers/ap-py/wrangler.jsonc`, with its `env.staging` block, because `cf` does not build Python Workers: there you use `pywrangler` and `--env`, not `cf` and `--mode`.
+- **Keep the Worker's package list short.** A Worker bundles its `src/` folder and the packages its own `pyproject.toml` lists. Brightline's Worker lists only what its entry imports: `mcp`, `pydantic`, `cryptography` and `opentelemetry-api` (Chapter 18 adds `pyjwt`). `npm run py-worker:prepare` copies the connector's code from `py/brightline_ap` into `servers/ap-py/src/`, git-ignored, so `py/` stays the one place the code lives. Why not install `py/` as a package? Then its pinned versions come too, and those are for your computer: on 10 December 2026, `py/` pinned `cryptography` 50.0.2 while Pyodide 314.0.7 offered 47.0.0, so that build stopped.
+- **Ran** on 10 December 2026 with `npm run dev:py-worker`: the Worker built, answered all four tools from its assets, and passed the conformance suite beside the TypeScript server, 72 of 72. **Not run:** a deploy, and whether `pywrangler deploy --env staging` passes the flag on. That is for your Task 18b to record. The CI workflow deploys only the TypeScript server for that reason.
 
 #### When a server outgrows Workers
 
@@ -587,6 +644,7 @@ These are the agreed names [17.10](https://agentfactory.panaversity.org/building
 [^anthropic-monitoring]: Monitoring, Anthropic.
 [^openai-codex-mcp]: Codex: MCP, OpenAI.
 [^openai-codex-config]: Advanced configuration, Codex, OpenAI.
+[^openai-codex-rules]: Rules, Codex, OpenAI.
 [^opencode-mcp]: MCP servers, OpenCode.
 [^opencode-permissions]: Permissions, OpenCode.
 [^mcp-spec]: Specification 2026-07-28, Model Context Protocol.
@@ -594,7 +652,7 @@ These are the agreed names [17.10](https://agentfactory.panaversity.org/building
 [^cloudflare-limits]: Workers limits, Cloudflare.
 [^cloudflare-pricing]: Workers pricing, Cloudflare.
 [^cloudflare-observability-pricing]: Observability pricing, Cloudflare.
-[^cloudflare-environments]: Environments, Cloudflare.
+[^cloudflare-environments]: cloudflare.config.ts: select a mode, Cloudflare.
 [^cloudflare-rollbacks]: Rollbacks, Cloudflare.
 [^cloudflare-previews]: Version URLs, Cloudflare.
 [^cloudflare-workers-logs]: Workers Logs, Cloudflare.
@@ -610,12 +668,16 @@ These are the agreed names [17.10](https://agentfactory.panaversity.org/building
 [^cloudflare-get-started]: Get started, Cloudflare.
 [^cloudflare-how-workers-works]: How Workers works, Cloudflare.
 [^cloudflare-workers-dev]: workers.dev, Cloudflare.
-[^cloudflare-wrangler-login]: Commands: login, Cloudflare.
+[^cloudflare-cf-sign-in]: Get started with cf: sign in, Cloudflare.
 [^cloudflare-api-token]: Create an API token, Cloudflare.
 [^cloudflare-account-ids]: Find account IDs, Cloudflare.
 [^cloudflare-metrics]: Metrics and analytics, Cloudflare.
-[^cloudflare-system-env]: System environment variables, Cloudflare.
-[^cloudflare-wrangler-action]: wrangler-action, Cloudflare.
+[^cloudflare-system-env]: Run cf in CI, Cloudflare.
+[^cloudflare-cf-projects]: Build and deploy projects with cf, Cloudflare.
+[^cloudflare-hyperdrive-caching]: Disable caching, Hyperdrive, Cloudflare.
+[^cloudflare-cf-ga]: Cloudflare CLI (cf) 1.0 is now generally available, Cloudflare changelog, 8 December 2026.
+[^cloudflare-cf-agents]: Use cf with coding agents, Cloudflare.
+[^cloudflare-cf-migrate]: Migrate a Wrangler project, Cloudflare.
 [^cloudflare-containers]: Containers, Cloudflare.
 [^cloudflare-mcp-handler]: MCP handler API, Cloudflare.
 [^cloudflare-python]: Python Workers are generally available, Cloudflare.

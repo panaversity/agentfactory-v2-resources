@@ -1,0 +1,8 @@
+assets/
+.venv-workers/
+python_modules/
+# Copied from py/ by npm run py-worker:prepare. py/ is the one place the code lives.
+src/brightline_ap/
+# Written by uv and pywrangler on each run.
+uv.lock
+pylock.toml

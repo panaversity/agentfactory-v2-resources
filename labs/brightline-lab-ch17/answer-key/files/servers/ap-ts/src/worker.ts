@@ -28,7 +28,7 @@ export default {
         },
       },
     });
-    // One log line per request for Workers Logs and `wrangler tail`: what was asked and how it ended.
+    // One log line per request for Workers Logs and `cf observability tail`: what was asked and how it ended.
     // Never the key, the request body or a result, which may hold vendor data.
     const started = Date.now();
     try {

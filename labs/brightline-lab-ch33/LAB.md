@@ -4,7 +4,7 @@ Chapter 33 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **What you do.** You write the spec and its failure cases for Brightline's AP worker. Claude Code turns the cases into tests, and builds the worker on Pi Durable in a Durable Object, one step at a time, and you review each step. You crash it right after a payment, make it wait for an approval, reject one invoice, let one deadline pass, and price 50 invoices. Then you port it to an economy model with only the model setting.
 
-**What you need.** The setup from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/): Claude Code, Node.js 24 or later, Cloudflare with Wrangler and a spending notification, and a Neon database. No API key: every test runs on recorded model answers.
+**What you need.** The setup from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/): Claude Code, Node.js 24 or later, Cloudflare with `cf` and a spending notification, and a Neon database. No API key: every test runs on recorded model answers.
 
 **Download.** [brightline-lab-ch33.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch33.zip). It ships `CLAUDE.md`, a ledger Durable Object and recorded model answers for 50 invoices. It also ships a crash helper, a restart helper, a test clock (`npm run advance`), `model.ts`, and an empty `spec.md` and `REVIEW.md`. Scripts send an invoice (`npm run send`), crash the worker (`npm run crash`) and read the ledger (`npm run ledger`). Until you set your Neon connection string, a small local stand-in answers the same SQL, so every test runs offline. Each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch33-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch33-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch33-answer-key.zip). Unzip it inside your lab folder, and open it only after you try.
 
@@ -20,7 +20,7 @@ The lab has two sittings. Sitting 1 builds the worker. Sitting 2 breaks it, pric
 
 > Task 0. Read CLAUDE.md and the lab README. Install the pinned packages. Run npm test and tell me what fails and why. Change nothing else.
 
-**What good looks like:** `agents` 0.34.x and Pi Durable 1.6.x installed. Every test fails, because no worker exists yet.
+**What good looks like:** `agents` 0.35.x and Pi Durable 1.8.x installed. Every test fails, because no worker exists yet.
 
 **Check before you approve.** Is your billing notification still set? Open the Cloudflare dashboard and look.
 

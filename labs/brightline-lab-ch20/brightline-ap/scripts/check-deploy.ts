@@ -4,7 +4,8 @@
 //   node scripts/check-deploy.ts                  check both environments; list what is still a placeholder
 //   node scripts/check-deploy.ts --ready staging  also refuse if staging still holds a placeholder
 //
-// It reads servers/auth/wrangler.jsonc, servers/ap-ts/wrangler.jsonc and servers/ap-py/wrangler.jsonc and fails if:
+// It reads servers/auth/cloudflare.config.ts and servers/ap-ts/cloudflare.config.ts (in each mode, as cf does)
+// and servers/ap-py/wrangler.jsonc (Python Workers still deploy with pywrangler), and fails if:
 //   - AP_TRUST_TEST_ISSUER or AP_TEST_SIGNING_KEY appears anywhere in them (the test key is never deployed);
 //   - an environment's sign-in server and connector do not name each other: the connector's AP_ISSUER must
 //     be that environment's AUTH_BASE_URL + /api/auth, its AP_RESOURCE the sign-in server's MCP_RESOURCE,
@@ -15,8 +16,9 @@
 //     staging and production share one Hyperdrive configuration (each environment its own database).
 // Settings only: it reads no secret file.
 import { readFileSync } from "node:fs";
+import { loadWorker } from "./cloudflare-config.ts";
 
-/** JSON with comments, as wrangler reads it: strip // and /* *\/ comments outside strings, and trailing commas. */
+/** JSON with comments, as Wrangler and pywrangler read it: strip // and /* *\/ comments outside strings, and trailing commas. */
 export function parseJsonc(text: string): any {
   let out = "", inString = false;
   for (let i = 0; i < text.length; i++) {
@@ -35,8 +37,14 @@ const read = (path: string) => {
   const text = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
   return { path, text, json: parseJsonc(text) };
 };
-const auth = read("servers/auth/wrangler.jsonc");
-const ts = read("servers/ap-ts/wrangler.jsonc");
+const settings = async (path: string) => ({
+  staging: await loadWorker(path, "staging"),
+  production: await loadWorker(path, path === "servers/auth" ? "production" : undefined),
+});
+const authModes = await settings("servers/auth");
+const tsModes = await settings("servers/ap-ts");
+const auth = { path: "servers/auth/cloudflare.config.ts", json: authModes };
+const ts = { path: "servers/ap-ts/cloudflare.config.ts", json: tsModes };
 const py = read("servers/ap-py/wrangler.jsonc");
 
 const problems: string[] = [];
@@ -51,13 +59,13 @@ for (const f of [auth, ts, py]) {
 
 // 2. Each environment: the sign-in server and the connector name each other.
 const envs = {
-  staging: { auth: auth.json.env?.staging, ts: ts.json.env?.staging, authWorker: "brightline-auth-staging", database: "brightline-auth-staging" },
-  production: { auth: auth.json.env?.production, ts: ts.json, authWorker: "brightline-auth", database: "brightline-auth" },
+  staging: { auth: authModes.staging, ts: tsModes.staging, authWorker: "brightline-auth-staging", database: "brightline-auth-staging" },
+  production: { auth: authModes.production, ts: tsModes.production, authWorker: "brightline-auth", database: "brightline-auth" },
 };
 const placeholders: Record<string, string[]> = { staging: [], production: [] };
 const https = (u: unknown) => typeof u === "string" && u.startsWith("https://");
 for (const [name, e] of Object.entries(envs)) {
-  if (!e.auth) { problems.push(`servers/auth/wrangler.jsonc: no env.${name}`); continue; }
+  if (!e.auth) { problems.push(`servers/auth/cloudflare.config.ts: no ${name} mode`); continue; }
   const a = e.auth.vars ?? {}, t = e.ts.vars ?? {};
   check((e.auth.name ?? `brightline-auth-${name}`) === e.authWorker, `${name}: the sign-in Worker must be named ${e.authWorker}`);
   const db = (e.auth.d1_databases ?? []).find((d: any) => d.binding === "DB");
@@ -73,7 +81,7 @@ for (const [name, e] of Object.entries(envs)) {
   check(Boolean(hd?.id), `${name}: the connector needs a HYPERDRIVE binding (F3)`);
   check(e.ts.ai?.binding === "AI", `${name}: the connector needs the AI binding (F4)`);
   check(!e.ts.assets, `${name}: the connector must not ship data as assets (Chapter 19)`);
-  check((ts.json.compatibility_flags ?? []).includes("nodejs_compat"), "the connector needs the nodejs_compat flag for pg");
+  check((e.ts.compatibility_flags ?? []).includes("nodejs_compat"), "the connector needs the nodejs_compat flag for pg");
   for (const [k, v] of Object.entries({ ...a, ...t, database_id: db?.database_id ?? "", hyperdrive_id: hd?.id ?? "" })) {
     if (PLACEHOLDER.test(String(v))) placeholders[name].push(k);
   }
@@ -82,7 +90,7 @@ for (const [name, e] of Object.entries(envs)) {
 const ready = process.argv.includes("--ready") ? process.argv[process.argv.indexOf("--ready") + 1] : undefined;
 if (ready && !(ready in placeholders)) problems.push(`--ready takes staging or production, not ${ready}`);
 if (ready && placeholders[ready]?.length) {
-  problems.push(`${ready} still holds placeholders, so it cannot be deployed: ${placeholders[ready].join(", ")}. Fill in your workers.dev subdomain, the database_id from \`npx wrangler d1 create\` (Chapter 18, F8) and the Hyperdrive id from \`npx wrangler hyperdrive create\` (F6).`);
+  problems.push(`${ready} still holds placeholders, so it cannot be deployed: ${placeholders[ready].join(", ")}. Fill in your workers.dev subdomain, the database id from \`npx cf d1 create\` (Chapter 18, F8) and the Hyperdrive id from \`npx wrangler hyperdrive create\` (F6).`);
 }
 for (const [name, list] of Object.entries(placeholders)) {
   if (list.length && name !== ready) console.log(`check:deploy: ${name} placeholders to fill before deploying: ${[...new Set(list)].join(", ")}`);
@@ -92,7 +100,7 @@ if (problems.length) {
   console.error(`check:deploy: ${passed} passed, ${problems.length} failed`);
   process.exit(1);
 }
-const ids = [ts.json.hyperdrive?.[0]?.id, ts.json.env?.staging?.hyperdrive?.[0]?.id];
+const ids = [tsModes.production.hyperdrive[0]?.id, tsModes.staging.hyperdrive[0]?.id];
 if (ids.every((id) => id && !PLACEHOLDER.test(id))) check(ids[0] !== ids[1], "staging and production must each have their own Hyperdrive configuration");
 if (problems.length) {
   console.error(problems.map((p) => `check:deploy: ${p}`).join("\n"));

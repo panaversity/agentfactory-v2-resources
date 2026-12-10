@@ -12,11 +12,11 @@ From *The AI Agent Factory*, Chapter 23, for the coding agents working in this r
 | --- | --- | --- | --- |
 | `.secrets/anthropic.env` | `ANTHROPIC_API_KEY` for the *staging* workspace, made with a 30-day expiry | You, in the Claude Console (F2) | `ant`, `npm run agent:apply`, the session matrix |
 | `.secrets/openai.env` | `OPENAI_API_KEY` for one project, for the port | You, in the OpenAI dashboard (F7) | Task 19 only |
-| `.secrets/portal.env` | The portal's client id and client secret, and the webhook signing secret | `register-portal-client.ts` writes the client id and secret (Task 9). You paste only the webhook signing secret, in your editor (F5) | `wrangler secret put`, run by you in your own terminal, pasting each value from the file |
+| `.secrets/portal.env` | The portal's client id and client secret, and the webhook signing secret | `register-portal-client.ts` writes the client id and secret (Task 9). You paste only the webhook signing secret, in your editor (F5) | `cf workers secrets update`, run by you in your own terminal, pasting each value from the file |
 | `.secrets/test-users.staging.env` | Test passwords for Ana, Luis and the matrix's test people | `npm run tenant:add`, as in Chapter 18 | The session matrix's sign-ins |
 | Chapters 18 and 19's files | The handle key, the sign-in server's keys, the CI client, the database strings, the Neon API key and two Cloudflare tokens | `npm run keys`, `npm run client:ci`, `npm run db:passwords`, and you, for the key and the tokens (Task 0) | As in Chapters 18 and 19 |
 
-**Reading a server's log.** Several tasks say "the connector's log shows". Each of your Cloudflare servers writes a line for every request it handles. To watch them live, run `npx wrangler tail <server name> --env staging` in that server's folder, or ask your coding agent to show you the lines for the last request. A log line shows the person, the company, the tool and the result code, never a token. The common codes: *400* the request was wrong, *401* no valid sign-in, *404* not found or not yours, *409* it already exists.
+**Reading a server's log.** Several tasks say "the connector's log shows". Each of your Cloudflare servers writes a line for every request it handles. To watch them live, run `npx cf observability tail --worker <worker-name>`, such as `brightline-ap-ts-staging`, or ask your coding agent to show you the lines for the last request. A log line shows the person, the company, the tool and the result code, never a token. The common codes: *400* the request was wrong, *401* no valid sign-in, *404* not found or not yours, *409* it already exists.
 
 **The portal's production key** never sits on your computer. It is made in the production workspace and put straight into the portal's production secrets by you, in your own terminal (F6).
 
@@ -204,15 +204,15 @@ Whether the fallback becomes part of the lab waits for a live run. A second cred
 
 **CI with no stored key (Task 13).** In the Claude Console: a service account (`svac_...`) named `brightline-ci`, added to the staging workspace. A **federation issuer** for GitHub Actions. A **federation rule** that accepts tokens for this repository's `main` branch and the `agents.yml` workflow, acting as `brightline-ci`, with the `workspace:developer` scope. In `.github/workflows/agents.yml`, the job asks GitHub for an OpenID Connect token (`permissions: id-token: write`), and the SDK posts it to `/v1/oauth/token` with the RFC 7523 JWT-bearer grant. The rule sets how long the returned token may last, 60 to 86,400 seconds, 3,600 by default. It never lasts more than twice the life left on GitHub's own token, and GitHub's token expires about 5 minutes after it is issued, so the returned token lasts minutes. The SDK refreshes it before it expires, by reading the token file again, so a job that runs longer must fetch a new GitHub token.
 
-**The portal's stored key.** We found no workload identity guide for Cloudflare Workers, so the portal holds a key. Make it with *Linked account* set to a service account (`brightline-portal`), scoped to a single workspace, with a *custom expiry of 90 days*. Then put it into the Worker's secrets yourself:
+**The portal's stored key.** We found no workload identity guide for Cloudflare Workers, so the portal holds a key. Make it with *Linked account* set to a service account (`brightline-portal`), scoped to a single workspace, with a *custom expiry of 90 days*. Then put it into the Worker's secrets yourself. This is one of the few `cf` commands you type, not your coding agent, because the key must never pass through an agent:
 
 ```bash
-npx wrangler secret put ANTHROPIC_API_KEY --env staging   # you paste it at the prompt, never in a chat
+npx cf workers secrets update ANTHROPIC_API_KEY --mode staging   # you choose "secret text" and paste it at the prompt, never in a chat
 ```
 
 **The portal's client secret lives in every vault.** Each credential's `refresh` block carries the portal's client secret, so the platform can refresh. Rotating that secret therefore means updating every active credential, which `npm run portal:rotate-client-secret` does in one pass, reading the new secret from `.secrets/portal.env`. Rotate with an overlap. First the sign-in server accepts both the old and the new secret, and the script updates every credential. Then `vault:check` confirms them, and only then is the old secret retired. Retiring it first would make every refresh during the pass fail. The client secret inside each credential's `refresh` block can be updated in place, with `vaults.credentials.update`.
 
-**Rotating the API key.** Ten days before expiry, make a new key with the same settings, and `wrangler secret put` it, which deploys the Worker at once. Check that the portal starts a session, then delete the old key in the Console. `docs/deploy.md` keeps the step and the next expiry date.
+**Rotating the API key.** Ten days before expiry, make a new key with the same settings, and set it with `cf workers secrets update`, which deploys the Worker at once. Check that the portal starts a session, then delete the old key in the Console. `docs/deploy.md` keeps the step and the next expiry date.
 
 ## F7. OpenAI and Omnara, for the ports
 

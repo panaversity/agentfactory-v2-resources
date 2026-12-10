@@ -23,7 +23,7 @@ export const BGE_M3 = "@cf/baai/bge-m3";
 /** A starting threshold for bge-m3, to be set from the question set on a real run (Lab 19, Task 14). */
 export const BGE_M3_MIN_SIMILARITY = 0.5;
 
-/** Inside a Worker: the AI binding (wrangler.jsonc "ai"). */
+/** Inside a Worker: the AI binding (cloudflare.config.ts, bindings.ai). */
 export function workersAiBinding(ai: { run(model: string, input: { text: string[] }): Promise<unknown> }): Embedder {
   return {
     model: BGE_M3,

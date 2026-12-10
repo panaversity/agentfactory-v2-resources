@@ -4,7 +4,7 @@ You are helping a learner with Lab 35 of The AI Agent Factory. Work only inside 
 
 ## Pinned packages
 
-As in Lab 34: `agents` 0.34.x, `@earendil-works/pi-durable` 1.6.x, `@cloudflare/vitest-plugin` 1.10.x, `vitest` 4.1.x. Read the installed R2 types (`R2Bucket`) before Step 8. If `npm install` fails with "edgesOut", use `--legacy-peer-deps`.
+As in Lab 34: `agents` 0.35.x, `@earendil-works/pi-durable` 1.8.x, `@cloudflare/vitest-plugin` 1.10.x, `vitest` 4.1.x. Read the installed R2 types (`R2Bucket`) before Step 8. If `npm install` fails with "edgesOut", use `--legacy-peer-deps`.
 
 ## Commands
 

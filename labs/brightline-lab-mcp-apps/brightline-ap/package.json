@@ -59,7 +59,8 @@
     "@types/pg": "8.23.1",
     "jose": "6.2.15",
     "pg": "8.23.1",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.172.1"
   },
   "workspaces": [
     "servers/hello",

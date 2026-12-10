@@ -1,0 +1,11 @@
+[project]
+name = "brightline-ap-worker"
+version = "0.2.0"
+requires-python = ">=3.12"
+# Only what the Worker imports. The connector's own code is copied into src/ by `npm run py-worker:prepare`,
+# so py/'s pinned versions (for your computer and the tests) never reach the Worker: pywrangler picks
+# versions Pyodide has. On 10 December 2026, Pyodide 314.0.7 offered cryptography 47.0.0, not py/'s 50.0.2.
+dependencies = ["mcp>=2,<3", "cryptography", "pydantic", "pyjwt[crypto]", "opentelemetry-api"]
+
+[dependency-groups]
+dev = ["workers-py", "workers-runtime-sdk"]

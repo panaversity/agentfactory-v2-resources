@@ -14,13 +14,13 @@ import { withSecurity } from "./security.ts";
 
 export interface Env {
   /** The sign-in server, through a service binding: a Worker cannot fetch another of the same account by
-   *  its workers.dev address (the connector's wrangler.jsonc says the same). */
+   *  its workers.dev address (the connector's cloudflare.config.ts says the same). */
   AUTH?: { fetch: (request: Request) => Promise<Response> };
-  /** Settings, not secrets: see wrangler.jsonc. */
+  /** Settings, not secrets: see cloudflare.config.ts. */
   AP_ISSUER?: string;
   AP_RESOURCE?: string;
   PORTAL_URL?: string;
-  /** Worker secrets, set by you with `npx wrangler secret put <NAME> --env staging` in apps/portal/:
+  /** Worker secrets, set by you with `npx cf workers secrets update <NAME> --mode staging` in apps/portal/:
    *  PORTAL_CLIENT_ID and PORTAL_CLIENT_SECRET (Task 9), ANTHROPIC_API_KEY (Task 10a), WEBHOOK_SIGNING_SECRET (Task 17). */
   PORTAL_CLIENT_ID?: string;
   PORTAL_CLIENT_SECRET?: string;

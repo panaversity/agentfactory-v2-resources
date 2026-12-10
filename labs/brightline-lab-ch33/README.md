@@ -30,7 +30,7 @@ Run `npm install`, then `npm test`. Every test fails at the start, because there
 
 **The crash and the clock are real.** `npm run crash` really aborts the Durable Object right after the ledger call. `npm run advance -- 3d` moves the conversation's own clock, which Pi reads, and then runs its alarm. Nothing is mocked except the model.
 
-**The local stand-in for Postgres.** Step 5 records the worker in Postgres. In tests, and without `DATABASE_URL`, `src/db.ts` sends the same SQL to a small SQLite object instead. On Neon, apply the files in `migrations/` yourself, then set `DATABASE_URL` with `npx wrangler secret put DATABASE_URL`.
+**The local stand-in for Postgres.** Step 5 records the worker in Postgres. In tests, and without `DATABASE_URL`, `src/db.ts` sends the same SQL to a small SQLite object instead. On Neon, apply the files in `migrations/` yourself, then set `DATABASE_URL` with `npx cf workers secrets update DATABASE_URL`.
 
 ## Approvals are simulated
 

@@ -9,6 +9,6 @@ AP_ISSUER=http://127.0.0.1:8719/api/auth
 # servers/ap-ts: http://127.0.0.1:8717/mcp. servers/ap-py: http://127.0.0.1:8718/mcp (its own resource).
 AP_RESOURCE=http://127.0.0.1:8717/mcp
 # On your computer only: also trust tokens signed with AP_TEST_SIGNING_KEY (.secrets/test-signing.local.env,
-# passed with --env-file). Never in wrangler.jsonc, never deployed (F8).
+# passed with --env-file). Never in cloudflare.config.ts, never deployed (F8).
 AP_TRUST_TEST_ISSUER=1
 # There is no shared access key any more: AI apps sign in (Chapter 18).

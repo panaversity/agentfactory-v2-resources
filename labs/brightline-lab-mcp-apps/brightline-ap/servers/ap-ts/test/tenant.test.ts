@@ -264,11 +264,15 @@ test("rule 7: which company has data is a row in tenants, read inside the compan
 });
 
 test("rule 7: the Worker reads data only through the HYPERDRIVE binding, with no data files and no AP_DATA_TENANTS", async () => {
-  const { readFileSync } = await import("node:fs");
-  const config = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
-  assert.doesNotMatch(config, /AP_DATA_TENANTS|"assets"/);
-  assert.equal([...config.matchAll(/"binding": "HYPERDRIVE"/g)].length, 2, "production and staging each bind HYPERDRIVE");
-  assert.match(config, /nodejs_compat/);
+  // cloudflare.config.ts, read for each mode the way the Cloudflare CLI reads it.
+  const { loadWorker } = await import("../../../scripts/cloudflare-config.ts");
+  for (const mode of [undefined, "staging"]) {
+    const worker = await loadWorker("servers/ap-ts", mode);
+    assert.equal(worker.assets, undefined, `${mode ?? "production"} ships no data files`);
+    assert.equal(worker.vars.AP_DATA_TENANTS, undefined);
+    assert.deepEqual(worker.hyperdrive.map((h) => h.binding), ["HYPERDRIVE"], `${mode ?? "production"} binds HYPERDRIVE`);
+    assert.ok(worker.compatibility_flags.includes("nodejs_compat"));
+  }
 });
 
 // --- Chapter 19. Each company's own data and rules -------------------------------------------------

@@ -83,7 +83,7 @@ if (process.argv.includes("--deploy")) {
   write(".secrets/production.env", production);
   write("servers/ap-ts/.dev.vars.staging", staging);
   write("servers/ap-py/.dev.vars.staging", staging);
-  // The sign-in server's secrets per environment, in their own files, so `wrangler secret bulk`
+  // The sign-in server's secrets per environment, in their own files, so `npm run secrets:*`
   // sends the sign-in server only its own two secrets and the connector only its own.
   for (const envName of ["staging", "production"]) {
     const adminKey = key();

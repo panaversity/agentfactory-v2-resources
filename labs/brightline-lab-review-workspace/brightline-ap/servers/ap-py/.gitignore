@@ -1,3 +1,6 @@
 assets/
 .venv-workers/
 python_modules/
+# Written by uv and pywrangler on each run.
+uv.lock
+pylock.toml

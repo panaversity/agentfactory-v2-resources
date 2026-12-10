@@ -12,6 +12,6 @@ Compare the workflow with [`.github/workflows/deploy.yml`](https://github.com/pa
 - a `workflow_dispatch` trigger with a `target` choice
 - a production job that runs only when a person picks `production`, and only from `main`
 - keys only from repository secrets (`AP_MCP_TOKEN_STAGING`, `AP_MCP_TOKEN_PRODUCTION`)
-- no `wrangler secret` anywhere in the workflow
+- no `cf workers secrets` or `wrangler secret` command anywhere in the workflow
 
 GitHub environments with required reviewers would be a stronger gate, but they need a public repository, or GitHub's Enterprise plan for a private one.

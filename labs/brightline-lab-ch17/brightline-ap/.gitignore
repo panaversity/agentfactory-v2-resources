@@ -3,6 +3,7 @@ node_modules/
 .venv-workers/
 python_modules/
 .wrangler/
+.cloudflare/
 .dev.vars
 .env
 __pycache__/

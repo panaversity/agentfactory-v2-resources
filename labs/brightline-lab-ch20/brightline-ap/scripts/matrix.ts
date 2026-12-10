@@ -24,6 +24,9 @@ import { calculateJwkThumbprint, SignJWT, type JWK } from "jose";
 import { adminCall, passwordVar } from "./lib/admin.ts";
 import { signIn, token } from "./lib/sign-in.ts";
 
+// The local sign-in database's ID, as in servers/auth/cloudflare.config.ts (cf takes D1 by ID, even locally).
+const LOCAL_DB_ID = "00000000-0000-4000-8000-000000000000";
+
 const AUTH = "http://127.0.0.1:8719";
 const OTHER_AUTH = "http://127.0.0.1:8729";
 const IMPOSTOR_AUTH = "http://127.0.0.1:8749";
@@ -44,7 +47,7 @@ const FIND_VENDOR_403 = "find_vendor needs ap:read ap:vendors.read. Your role in
 if (!process.env.AUTH_ADMIN_KEY) throw new Error("run it as `npm run matrix`, which passes .secrets/admin.local.env");
 const work = mkdtempSync(join(tmpdir(), "brightline-matrix-"));
 const children: ChildProcess[] = [];
-// Each child leads its own process group, so stopping it also stops what it started (wrangler's workerd, uv's python).
+// Each child leads its own process group, so stopping it also stops what it started (cf's workerd, uv's python).
 const stop = () => { for (const c of children) { try { process.kill(-c.pid!, "SIGTERM"); } catch { /* already gone */ } } };
 process.on("exit", () => { stop(); rmSync(work, { recursive: true, force: true }); });
 process.on("SIGINT", () => process.exit(130));
@@ -73,9 +76,11 @@ async function signInServer(port: number, baseUrl: string, inspector: number, pe
   // The real sign-in server may already run (Task 8 started it). The other two must be this run's own.
   if (running && !persist) return "reused";
   if (running) throw new Error(`port ${port} is in use: stop whatever runs there first`);
-  const args = ["wrangler", "dev", "--ip", "127.0.0.1", "--port", String(port), "--inspector-port", String(inspector)];
+  // cf dev passes everything after "--" to the Workers dev server it runs.
+  const args = ["cf", "dev", "--", "--ip", "127.0.0.1", "--port", String(port), "--inspector-port", String(inspector)];
   if (persist) {
-    execFileSync("npx", ["wrangler", "d1", "migrations", "apply", "brightline-auth", "--local", "--persist-to", persist],
+    // cf takes a D1 database by ID, even locally: the sign-in server's local copy uses LOCAL_DB_ID.
+    execFileSync("npx", ["cf", "d1", "migrations", "apply", LOCAL_DB_ID, "--local", "--dir", "migrations", "--persist-to", persist],
       { cwd: "servers/auth", env: childEnv(), stdio: "ignore" });
     args.push("--persist-to", persist, "--var", `AUTH_BASE_URL:${baseUrl}`);
   }

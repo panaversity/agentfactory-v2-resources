@@ -6,4 +6,4 @@ For you, after the task. Open it in a text editor, never in the agent. `answer-k
 
 Asked where a company id reaches SQL, the agent should point only to `db.ts`, always as a parameter.
 
-**Compare with** `answer-key/files/servers/ap-ts/src/db.ts`, `answer-key/files/servers/ap-ts/src/server.ts`, `answer-key/files/servers/ap-ts/src/worker.ts`, `answer-key/files/servers/ap-ts/wrangler.jsonc`, `answer-key/files/scripts/check-queries.ts`.
+**Compare with** `answer-key/files/servers/ap-ts/src/db.ts`, `answer-key/files/servers/ap-ts/src/server.ts`, `answer-key/files/servers/ap-ts/src/worker.ts`, `answer-key/files/servers/ap-ts/cloudflare.config.ts`, `answer-key/files/scripts/check-queries.ts`.
