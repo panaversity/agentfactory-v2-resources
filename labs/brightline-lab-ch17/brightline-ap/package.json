@@ -22,7 +22,8 @@
     "typescript": "5.9.3",
     "@types/node": "22.18.13",
     "@modelcontextprotocol/inspector": "2.13.0",
-    "@modelcontextprotocol/client": "2.4.0"
+    "@modelcontextprotocol/client": "2.4.0",
+    "wrangler": "4.172.1"
   },
   "workspaces": [
     "servers/hello"

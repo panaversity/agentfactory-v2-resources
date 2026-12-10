@@ -18,4 +18,4 @@ For you, after the task. Open it in a text editor, never in the agent. `answer-k
 
 **The tests, written first.** `servers/review-ts/test/review.test.ts`, `npm run test:review`: `11 tests, 11 passed`. They include a company named in a tool input (refused, the AP connector's words), Brightline's INV-8301 from Cedar Ridge ("Invoice INV-8301 was not found among Cedar Ridge Supply's open invoices."), and the AP connector's token sent here (401).
 
-**Compare with** `answer-key/files/servers/review-ts/src/server.ts`, `src/http.ts`, `src/db.ts`, `src/node.ts`, `src/worker.ts`, `test/review.test.ts`, `package.json` and `wrangler.jsonc`, under `answer-key/files/servers/review-ts/`.
+**Compare with** `answer-key/files/servers/review-ts/src/server.ts`, `src/http.ts`, `src/db.ts`, `src/node.ts`, `src/worker.ts`, `test/review.test.ts`, `package.json` and `cloudflare.config.ts`, under `answer-key/files/servers/review-ts/`.

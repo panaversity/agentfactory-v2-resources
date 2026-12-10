@@ -1,6 +1,6 @@
 // Cloudflare Worker entry for the review workspace connector (Lab 20b, branch review-app only).
 // The database is reached through the HYPERDRIVE binding as review_writer. REVIEW_ISSUER, REVIEW_RESOURCE,
-// REVIEW_AS_OF and REVIEW_UI_DOMAIN are settings in wrangler.jsonc. Online, the public keys come through
+// REVIEW_AS_OF and REVIEW_UI_DOMAIN are settings in cloudflare.config.ts. Online, the public keys come through
 // the AUTH service binding, as for the AP connector.
 import { createConnector } from "./http.ts";
 import { hyperdriveConnect, reviewDatabase } from "./db.ts";

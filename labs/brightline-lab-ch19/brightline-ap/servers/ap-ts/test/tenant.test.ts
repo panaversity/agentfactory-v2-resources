@@ -267,10 +267,11 @@ test("rule 7: AP_DATA_TENANTS decides whose folder is read; Conformance Test Co.
   assert.equal((await call(none, await ana(), "list_open_invoices", {})).text, "No AP data is connected for Brightline yet.");
 });
 
-test("rule 7: the Worker connects data only through AP_DATA_TENANTS in wrangler.jsonc", async () => {
-  const { readFileSync } = await import("node:fs");
-  const config = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
-  const settings = [...config.matchAll(/"AP_DATA_TENANTS":\s*"([^"]*)"/g)].map((m) => m[1]);
-  assert.equal(settings.length, 2, "production and staging each set AP_DATA_TENANTS");
-  for (const s of settings) assert.equal(s, "org_brightline=data,org_conformance=data-conformance");
+test("rule 7: the Worker connects data only through AP_DATA_TENANTS in cloudflare.config.ts", async () => {
+  // cloudflare.config.ts, read for each mode the way the Cloudflare CLI reads it.
+  const { loadWorker } = await import("../../../scripts/cloudflare-config.ts");
+  for (const mode of [undefined, "staging"]) {
+    const worker = await loadWorker("servers/ap-ts", mode);
+    assert.equal(worker.vars.AP_DATA_TENANTS, "org_brightline=data,org_conformance=data-conformance", `${mode ?? "production"} sets AP_DATA_TENANTS`);
+  }
 });

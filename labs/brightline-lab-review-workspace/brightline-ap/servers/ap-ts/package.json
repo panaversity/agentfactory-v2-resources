@@ -5,13 +5,13 @@
   "scripts": {
     "test": "node --env-file-if-exists=../../.secrets/test-signing.local.env --env-file-if-exists=../../.secrets/db.dev.env --test --test-concurrency=1 \"test/**/*.test.ts\"",
     "start": "node --env-file=.dev.vars --env-file-if-exists=../../.secrets/test-signing.local.env --env-file=../../.secrets/db.dev.env src/node.ts 8717",
-    "dev": "wrangler dev --ip 127.0.0.1 --port 8717",
-    "deploy": "node ../../scripts/check-deploy.ts --ready production && wrangler deploy --env=\"\"",
-    "dev:staging": "wrangler dev --env staging --ip 127.0.0.1 --port 8717",
-    "deploy:staging": "node ../../scripts/check-deploy.ts --ready staging && wrangler deploy --env staging",
-    "check:deploy": "wrangler deploy --env=\"\" --dry-run --outdir .wrangler/dry-run && wrangler deploy --dry-run --env staging --outdir .wrangler/dry-run-staging",
-    "secrets:staging": "wrangler secret bulk ../../.secrets/staging.env --env staging",
-    "secrets:production": "wrangler secret bulk ../../.secrets/production.env --env=\"\""
+    "dev": "cf dev -- --ip 127.0.0.1 --port 8717",
+    "deploy": "node ../../scripts/check-deploy.ts --ready production && cf deploy",
+    "dev:staging": "cf dev --mode staging -- --ip 127.0.0.1 --port 8717",
+    "deploy:staging": "node ../../scripts/check-deploy.ts --ready staging && cf deploy --mode staging",
+    "check:deploy": "cf build && cf deploy --prebuilt --dry-run && cf build --mode staging && cf deploy --prebuilt --dry-run --mode staging",
+    "secrets:staging": "node ../../scripts/send-secrets.ts ../../.secrets/staging.env --mode staging",
+    "secrets:production": "node ../../scripts/send-secrets.ts ../../.secrets/production.env"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "2.0.4",
@@ -26,6 +26,7 @@
   "devDependencies": {
     "@modelcontextprotocol/client": "2.4.0",
     "@opentelemetry/sdk-trace-base": "2.12.0",
-    "wrangler": "4.156.1"
+    "cf": "1.0.0",
+    "wrangler": "4.172.1"
   }
 }

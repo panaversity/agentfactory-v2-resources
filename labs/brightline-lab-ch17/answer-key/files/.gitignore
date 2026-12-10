@@ -3,6 +3,8 @@ node_modules/
 .venv-workers/
 python_modules/
 .wrangler/
+# The Cloudflare CLI's build output, generated types and local state.
+.cloudflare/
 .dev.vars*
 !.dev.vars.example
 .env

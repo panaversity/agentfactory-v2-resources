@@ -5,11 +5,12 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "dev:staging": "wrangler dev --env staging --ip 127.0.0.1 --port 8760",
-    "check:deploy": "wrangler deploy --dry-run --env staging --outdir .wrangler/dry-run-staging",
-    "deploy:staging": "wrangler deploy --env staging"
+    "dev:staging": "cf dev --mode staging -- --ip 127.0.0.1 --port 8760",
+    "check:deploy": "cf build --mode staging && cf deploy --prebuilt --dry-run --mode staging",
+    "deploy:staging": "cf deploy --mode staging"
   },
   "devDependencies": {
-    "wrangler": "4.156.1"
+    "cf": "1.0.0",
+    "wrangler": "4.172.1"
   }
 }

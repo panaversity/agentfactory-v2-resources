@@ -6,6 +6,6 @@ For you, after the task. Open it in a text editor, never in the agent. `answer-k
 
 Your prediction: the reader's connection string, so the deployed Worker can never connect as a role that skips row-level security.
 
-**Compare with** `answer-key/files/.github/workflows/deploy.yml`, `answer-key/files/docs/deploy.md`, `answer-key/files/servers/ap-ts/wrangler.jsonc`, `answer-key/files/scripts/check-deploy.ts`.
+**Compare with** `answer-key/files/.github/workflows/deploy.yml`, `answer-key/files/docs/deploy.md`, `answer-key/files/servers/ap-ts/cloudflare.config.ts`, `answer-key/files/scripts/check-deploy.ts`.
 
 **Not yet run online by the authors.** If your run differs, your run is the evidence: write what you saw in `ports/ch19.md`.

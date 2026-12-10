@@ -1,7 +1,8 @@
 // Runs the sign-in server in Cloudflare's local runtime (workerd, through Miniflare, the engine
-// `wrangler dev` uses) for the tests:
-//   1. `wrangler deploy --dry-run` bundles src/worker.ts exactly as a deploy would.
-//   2. `wrangler d1 migrations apply --local --persist-to <temp>` creates the tables in a fresh
+// `cf dev` uses) for the tests:
+//   1. `cf build` (run once by `npm test`, before the test files start) bundles src/worker.ts
+//      exactly as a deploy would, into .cloudflare/output/v1.
+//   2. `cf d1 migrations apply <local id> --local --persist-to <temp>` creates the tables in a fresh
 //      local D1 database, from migrations/.
 //   3. Miniflare runs the bundle on that database, with test-only secrets (never the real
 //      .dev.vars) and a fake internet for outbound fetches, so Client ID Metadata Documents can be
@@ -20,6 +21,8 @@ export const ISSUER = `${BASE}/api/auth`;
 export const RESOURCE = "http://127.0.0.1:8717/mcp";
 /** The Python connector's own address (phase 3): tokens are made per connector. */
 export const RESOURCE_PY = "http://127.0.0.1:8718/mcp";
+/** The local database's ID in cloudflare.config.ts. cf takes IDs, not names, even locally. */
+export const LOCAL_DB_ID = "00000000-0000-4000-8000-000000000000";
 export const ADMIN_KEY = randomBytes(32).toString("base64url");
 
 // --- The fake internet ------------------------------------------------------------------------
@@ -59,16 +62,16 @@ export interface Server {
 
 export async function startServer(): Promise<Server> {
   const work = mkdtempSync(join(tmpdir(), "brightline-auth-test-"));
-  const wrangler = (...args: string[]) =>
-    execFileSync("npx", ["wrangler", ...args], { cwd: ROOT, stdio: "pipe", env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" } });
-  wrangler("deploy", "--dry-run", "--outdir", join(work, "build"));
-  wrangler("d1", "migrations", "apply", "brightline-auth", "--local", "--persist-to", join(work, "state"));
+  const cf = (...args: string[]) =>
+    execFileSync("npx", ["cf", ...args], { cwd: ROOT, stdio: "pipe", env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false", CF_TELEMETRY_DISABLED: "1" } });
+  cf("d1", "migrations", "apply", LOCAL_DB_ID, "--local", "--dir", "migrations", "--persist-to", join(work, "state"));
+  const build = join(ROOT, ".cloudflare", "output", "v1", "workers", "default", "bundle");
   const options = convertV4MiniflareOptions({
-    modules: [{ type: "ESModule", path: join(work, "build", "worker.js") }],
-    modulesRoot: join(work, "build"),
+    modules: [{ type: "ESModule", path: join(build, "worker.js") }],
+    modulesRoot: build,
     compatibilityDate: "2026-10-01",
     compatibilityFlags: ["nodejs_compat"],
-    d1Databases: { DB: "local-only" },
+    d1Databases: { DB: LOCAL_DB_ID },
     bindings: {
       AUTH_BASE_URL: BASE,
       MCP_RESOURCE: RESOURCE,
@@ -81,7 +84,7 @@ export async function startServer(): Promise<Server> {
     cf: false,
     telemetry: { enabled: false },
   });
-  // The same folder `wrangler d1 migrations apply --persist-to` wrote: Miniflare keeps D1 in <path>/d1.
+  // The same folder `cf d1 migrations apply --persist-to` wrote: Miniflare keeps D1 in <path>/d1.
   options.resourcePersistencePath = join(work, "state", "v3");
   const mf = new Miniflare(options);
   await mf.ready;

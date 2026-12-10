@@ -2,12 +2,10 @@
 name = "brightline-ap-worker"
 version = "0.2.0"
 requires-python = ">=3.12"
-# The Chapter 14 models and the connector, from py/. Whether pywrangler bundles a local path
-# dependency is a Verify item: if it does not, vendor py/brightline_ap into src/ in a build step.
-dependencies = ["brightline-ap", "mcp>=2,<3", "cryptography", "pydantic", "opentelemetry-api"]
-
-[tool.uv.sources]
-brightline-ap = { path = "../../py" }
+# Only what the Worker imports. The connector's own code is copied into src/ by `npm run py-worker:prepare`,
+# so py/'s pinned versions (for your computer and the tests) never reach the Worker: pywrangler picks
+# versions Pyodide has. On 10 December 2026, Pyodide 314.0.7 offered cryptography 47.0.0, not py/'s 50.0.2.
+dependencies = ["mcp>=2,<3", "cryptography", "pydantic", "pyjwt[crypto]", "opentelemetry-api"]
 
 [dependency-groups]
 dev = ["workers-py", "workers-runtime-sdk"]

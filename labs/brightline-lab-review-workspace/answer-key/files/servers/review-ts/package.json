@@ -5,9 +5,9 @@
   "scripts": {
     "test": "node --env-file-if-exists=../../.secrets/test-signing.local.env --env-file-if-exists=../../.secrets/db.dev.env --test --test-concurrency=1 \"test/**/*.test.ts\"",
     "start": "node --env-file-if-exists=.dev.vars --env-file-if-exists=../../.secrets/test-signing.local.env --env-file=../../.secrets/db.dev.env src/node.ts 8757",
-    "dev:staging": "wrangler dev --env staging --ip 127.0.0.1 --port 8757",
-    "deploy:staging": "node ../../scripts/check-deploy.ts --ready staging && wrangler deploy --env staging",
-    "check:deploy": "wrangler deploy --dry-run --env staging --outdir .wrangler/dry-run-staging"
+    "dev:staging": "cf dev --mode staging -- --ip 127.0.0.1 --port 8757",
+    "deploy:staging": "node ../../scripts/check-deploy.ts --ready staging && cf deploy --mode staging",
+    "check:deploy": "cf build --mode staging && cf deploy --prebuilt --dry-run --mode staging"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "^2.0.4",
@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.4.0",
-    "wrangler": "4.156.1"
+    "cf": "1.0.0",
+    "wrangler": "4.172.1"
   }
 }

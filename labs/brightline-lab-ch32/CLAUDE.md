@@ -1,5 +1,5 @@
 # Versions (do not change without a task that says so)
-- agents 0.34.x and @earendil-works/pi-durable 1.6.x, @earendil-works/pi-ai 1.6.x.
+- agents 0.35.x and @earendil-works/pi-durable 1.8.x, @earendil-works/pi-ai 1.8.x.
   Pi Durable is experimental: read node_modules/agents/docs/harnesses/pi.md and
   node_modules/@earendil-works/pi-durable/README.md before you use an API.
   Never guess a Pi API from memory.

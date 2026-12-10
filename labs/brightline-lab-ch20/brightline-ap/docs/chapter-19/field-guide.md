@@ -19,7 +19,7 @@ From *The AI Agent Factory*, Chapter 19, for the coding agents working in this r
 | `.secrets/embeddings.env` | `AP_EMBEDDINGS` (`workers-ai` or `test`), `CLOUDFLARE_ACCOUNT_ID`, `AP_EMBEDDINGS_TOKEN` | You make the token in the Cloudflare dashboard, and write the file with your editor (F4) | `npm run tenant:load`, `npm run embed`, the Node copies, the question set |
 | Chapter 18's files | The handle key, the sign-in server's two, the test signing key, test passwords | `npm run keys` | As in Chapter 18 |
 
-**What changed in the repository.** The connector no longer ships any data: `servers/ap-ts/wrangler.jsonc` has no `assets`, and gains a `HYPERDRIVE` binding, an `AI` binding and the `nodejs_compat` flag. `servers/ap-ts/src/data.ts` is gone, replaced by `db.ts` and `embeddings.ts`. The Python connector gains `db.py` and `embeddings.py`. The Python Worker answers 503 until it has a database connection (an extension).
+**What changed in the repository.** The connector no longer ships any data: `servers/ap-ts/cloudflare.config.ts` has no `assets`, and gains a `HYPERDRIVE` binding, an `AI` binding and the `nodejs_compat` flag. `servers/ap-ts/src/data.ts` is gone, replaced by `db.ts` and `embeddings.ts`. The Python connector gains `db.py` and `embeddings.py`. The Python Worker answers 503 until it has a database connection (an extension).
 
 ## F1. Postgres from zero
 
@@ -137,16 +137,16 @@ npx wrangler hyperdrive create brightline-ap-staging --caching-disabled \
   --connection-string="$DATABASE_URL_READER"     # run by Claude Code, reading the file, never printing it
 ```
 
-In plain words: make a Hyperdrive configuration called `brightline-ap-staging`, with its cache disabled, that connects as **the reader role**, to the staging branch's **direct** address. The command prints an `id`, which goes in `servers/ap-ts/wrangler.jsonc`:
+In plain words: make a Hyperdrive configuration called `brightline-ap-staging`, with its cache disabled, that connects as **the reader role**, to the staging branch's **direct** address. The command prints an `id`, which goes in `servers/ap-ts/cloudflare.config.ts`, in that mode:
 
-```jsonc
-"compatibility_flags": ["nodejs_compat"],
-"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<the id>" }]
+```ts
+compatibilityFlags: ["nodejs_compat"],
+env: { HYPERDRIVE: bindings.hyperdrive({ id: "<the id>" }) },
 ```
 
 Inside the Worker, `env.HYPERDRIVE.connectionString` is an address the `pg` driver connects to (`servers/ap-ts/src/db.ts`, `hyperdriveConnect`). Making the configuration with the reader's connection string means the deployed Worker can never connect as a role that skips row-level security.
 
-**On your computer.** `wrangler dev` reads the connection string for the binding from an environment variable, `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` (the binding's name at the end). That variable takes precedence over `localConnectionString` in the config file. The Node copy (`npm start`) does not use Hyperdrive at all: it keeps its own small pool. The authors ran the Worker in `wrangler dev` with that variable set to the `dev` branch's reader string, and four tool calls answered correctly.
+**On your computer.** `cf dev` reads the connection string for the binding from an environment variable, `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` (the binding's name at the end). That variable takes precedence over `localConnectionString` in the config file. The Node copy (`npm start`) does not use Hyperdrive at all: it keeps its own small pool. The authors ran the Worker in `wrangler dev` with that variable set to the `dev` branch's reader string, and four tool calls answered correctly. On December 10, 2026, `cf dev` read the same variable and refused to start without it, as Wrangler does. It then waited for the AI binding, which needs `cf auth login`, so the tool calls were not repeated with `cf`. That run says nothing about the cache: with a local connection string, "Hyperdrive's connection pooling and query caching do not take effect". Only `npx wrangler hyperdrive get`, in Task 16, shows that caching is off.
 
 **The free plan.** Hyperdrive is included in the free Workers plan. That plan gives you 100,000 queries a day (reset at 00:00 UTC) and 10 configurations per account. Each configuration gets about 20 connections to your database. A query may run for at most 60 seconds.
 
@@ -311,7 +311,7 @@ Three new words in it. `bytea` is a column type for raw bytes, used here for a f
 
 **Staging and production.** Each has its own Neon branch (`staging`, `main`) and its own `.secrets/db.<env>.env`. Each also has its own Hyperdrive configuration made with caching off and the reader's direct string (F3). `npm run check:deploy` fails if the Worker has no `HYPERDRIVE` or `AI` binding, ships data assets, lacks `nodejs_compat`, or if staging and production share one Hyperdrive id. `deploy.yml` runs `db:migrate` and `check:roles` for the environment before any Worker deploys, with `DATABASE_URL_OWNER_STAGING` and `DATABASE_URL_READER_STAGING` (or the same names ending `_PRODUCTION`) from GitHub secrets (`npm run db:passwords -- --env <env> --github`, then `gh secret set -f .secrets/github-db.<env>.env`).
 
-**Rollback.** `wrangler rollback` rolls back a Worker, never the database. Because every migration adds (19.6), the previous connector still works against the newer tables. Neon keeps 6 hours of history on the free plan. A restore is a person's decision.
+**Rollback.** A rollback (Chapter 17) rolls back a Worker, never the database. Because every migration adds (19.6), the previous connector still works against the newer tables. Neon keeps 6 hours of history on the free plan. A restore is a person's decision.
 
 ## F7. The multi-tenant data checklist
 
@@ -323,7 +323,7 @@ Three new words in it. `bytea` is a column type for raw bytes, used here for a f
 4. No `SECURITY DEFINER` function is callable by `ap_reader` or `ap_loader`. (`check:roles`)
 5. Each tool call is one transaction, with the company set by `set_config('app.tenant_id', $1, true)` from the request context, never from an input. (Unit tests, data matrix D6 and D10)
 6. Every query names the company as a parameter, and every value is a parameter. The model never sends SQL. (`check:queries`, code review)
-7. Caching is off in every Hyperdrive configuration the connector uses. (`wrangler hyperdrive get`, **not yet run online**)
+7. Caching is off in every Hyperdrive configuration the connector uses. (`npx wrangler hyperdrive get`, **not yet run online**)
 8. "Not found" is the same whether the row exists for another company or nowhere, in both connectors. (Data matrix D8)
 9. No answer, error or log line holds another company's data, or any rows at all in logs. (Data matrix D9, Chapter 18's log tests)
 10. A company's export holds only its rows, and its deletion leaves zero rows in every table. (`tenant:export`, `tenant:delete`)

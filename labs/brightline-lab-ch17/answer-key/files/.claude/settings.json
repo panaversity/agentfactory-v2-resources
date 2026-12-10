@@ -18,6 +18,11 @@
       "Bash(npx wrangler secret *)",
       "Bash(npx wrangler versions deploy *)",
       "Bash(npx wrangler delete *)",
+      "Bash(npx cf deploy *)",
+      "Bash(npx cf workers deployments *)",
+      "Bash(npx cf workers versions *)",
+      "Bash(npx cf workers secrets *)",
+      "Bash(npx cf workers delete *)",
       "Bash(gh workflow run *)",
       "Bash(gh secret set *)",
       "Bash(uv run pywrangler deploy*)",
@@ -30,7 +35,8 @@
       "Read(**/.dev.vars.staging)",
       "Read(**/.dev.vars.production)",
       "Read(./.secrets/**)",
-      "Bash(npx wrangler secret put *)"
+      "Bash(npx wrangler secret put *)",
+      "Bash(npx cf workers secrets update *)"
     ]
   }
 }

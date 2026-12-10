@@ -17,6 +17,6 @@ Your numbers will differ if your spec differs, and a live run differs again. The
 
 **Active object time.** It does not rise while an approval waits. A waiting conversation is a Pi sleep and an alarm: the object is evicted and costs nothing until the answer or the deadline wakes it. Read the Durable Objects duration in the Cloudflare dashboard the next morning.
 
-**Secrets.** Before `wrangler deploy`, `APPROVAL_SECRET` and `DATABASE_URL` are set with `npx wrangler secret put`, and a search of the folder finds neither value.
+**Secrets.** Before `npx cf deploy`, `APPROVAL_SECRET` and `DATABASE_URL` are set with `npx cf workers secrets update`, and a search of the folder finds neither value.
 
 An example report is in `solution/docs/cost-report.md`.

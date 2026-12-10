@@ -1,5 +1,5 @@
 # Copy this file to .dev.vars for npm run dev. Never commit .dev.vars.
-# Any long random string works locally. On Cloudflare, set it with: npx wrangler secret put APPROVAL_SECRET
+# Any long random string works locally. On Cloudflare, set it with: npx cf workers secrets update APPROVAL_SECRET
 APPROVAL_SECRET=change-me-to-a-long-random-string
 # Optional: your Neon connection string. Without it, the worker uses the local stand-in.
 # DATABASE_URL=

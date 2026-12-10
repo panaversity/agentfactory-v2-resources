@@ -4,7 +4,7 @@ You are helping a learner with Lab 34 of The AI Agent Factory. Work only inside 
 
 ## Pinned packages
 
-As in Lab 33: `agents` 0.34.x, `@earendil-works/pi-durable` 1.6.x, `@cloudflare/vitest-plugin` 1.10.x, `vitest` 4.1.x. Read `node_modules/agents/docs/harnesses/pi.md` and `docs/lifecycle.md` before you write Pi or Lifecycle code. Read the installed Workflows types (`@cloudflare/workers-types`, `WorkflowEntrypoint`) before Step 2. If `npm install` fails with "edgesOut", use `--legacy-peer-deps`.
+As in Lab 33: `agents` 0.35.x, `@earendil-works/pi-durable` 1.8.x, `@cloudflare/vitest-plugin` 1.10.x, `vitest` 4.1.x. Read `node_modules/agents/docs/harnesses/pi.md` and `docs/lifecycle.md` before you write Pi or Lifecycle code. Read the installed Workflows types (`@cloudflare/workers-types`, `WorkflowEntrypoint`) before Step 2. If `npm install` fails with "edgesOut", use `--legacy-peer-deps`.
 
 ## Commands
 
@@ -28,7 +28,7 @@ Everything from Lab 33 (`npm test`, `golden`, `batch`, `dev`, `send`, `crash`, `
 
 ## The contract the shipped files expect
 
-**Bindings** in `wrangler.jsonc`: `RECONCILE` (Workflow `reconcile`, class `Reconcile`), `INVOICES` (queue producer and consumer for `brightline-invoices`), `COORDINATOR` (Durable Object class `Coordinator`, new SQLite class in migration `v2`), and an hourly cron `0 * * * *`. Secrets: `APPROVAL_SECRET`, `WEBHOOK_SECRET`.
+**Bindings** in `cloudflare.config.ts`: `RECONCILE` (Workflow `reconcile`, class `Reconcile`, also listed in `exports`), `INVOICES` (queue producer, and a queue trigger that consumes `brightline-invoices`), `COORDINATOR` (Durable Object class `Coordinator`, a new SQLite class in `exports`), and an hourly cron trigger `0 * * * *`. Secrets: `APPROVAL_SECRET`, `WEBHOOK_SECRET`.
 
 **`src/contract.ts`** (shipped) holds the role contract's rules: report reviewers per client, the escalation person, the 7-day review wait, the $0.50 model budget per reconciliation, the worker's monthly model budget, the lock expiry, and the clients with their time zones.
 

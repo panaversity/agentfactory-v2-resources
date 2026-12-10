@@ -18,6 +18,8 @@
     "test:servers": "npm --workspace @brightline/ap-ts test",
     "conformance": "node scripts/conformance.ts",
     "keys": "node scripts/make-keys.ts",
+    "py-worker:prepare": "node scripts/prepare-py-worker.ts",
+    "dev:py-worker": "npm run py-worker:prepare && cd servers/ap-py && uv run pywrangler dev --ip 127.0.0.1 --port 8718",
     "conformance:staging": "node --env-file=.secrets/staging.env --env-file=.secrets/staging.urls.env scripts/conformance.ts",
     "conformance:production": "node --env-file=.secrets/production.env --env-file=.secrets/production.urls.env scripts/conformance.ts"
   },
@@ -25,10 +27,11 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
-    "@types/node": "22.18.13",
+    "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/inspector": "2.13.0",
-    "@modelcontextprotocol/client": "2.4.0"
+    "@types/node": "22.18.13",
+    "typescript": "5.9.3",
+    "wrangler": "4.172.1"
   },
   "workspaces": [
     "servers/hello",

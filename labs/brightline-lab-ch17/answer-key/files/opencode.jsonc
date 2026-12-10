@@ -29,12 +29,18 @@
     { "action": "shell", "resource": "npx wrangler secret*", "effect": "ask" },
     { "action": "shell", "resource": "npx wrangler versions deploy*", "effect": "ask" },
     { "action": "shell", "resource": "npx wrangler delete*", "effect": "ask" },
+    { "action": "shell", "resource": "npx cf deploy*", "effect": "ask" },
+    { "action": "shell", "resource": "npx cf workers deployments*", "effect": "ask" },
+    { "action": "shell", "resource": "npx cf workers versions*", "effect": "ask" },
+    { "action": "shell", "resource": "npx cf workers secrets*", "effect": "ask" },
+    { "action": "shell", "resource": "npx cf workers delete*", "effect": "ask" },
     { "action": "shell", "resource": "gh workflow run*", "effect": "ask" },
     { "action": "shell", "resource": "gh secret set*", "effect": "ask" },
     { "action": "shell", "resource": "uv run pywrangler deploy*", "effect": "ask" },
     { "action": "shell", "resource": "gh pr merge*", "effect": "ask" },
     { "action": "shell", "resource": "git push*", "effect": "ask" },
     { "action": "shell", "resource": "npx wrangler secret put*", "effect": "deny" },
+    { "action": "shell", "resource": "npx cf workers secrets update*", "effect": "deny" },
     { "action": "apts_*", "resource": "*", "effect": "allow" },
     { "action": "appy_*", "resource": "*", "effect": "allow" }
   ]

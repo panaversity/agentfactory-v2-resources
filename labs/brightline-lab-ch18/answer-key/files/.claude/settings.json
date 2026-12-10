@@ -26,6 +26,11 @@
       "Bash(npx wrangler secret *)",
       "Bash(npx wrangler versions deploy *)",
       "Bash(npx wrangler delete *)",
+      "Bash(npx cf deploy *)",
+      "Bash(npx cf workers deployments *)",
+      "Bash(npx cf workers versions *)",
+      "Bash(npx cf workers secrets *)",
+      "Bash(npx cf workers delete *)",
       "Bash(gh workflow run *)",
       "Bash(gh secret set *)",
       "Bash(uv run pywrangler deploy*)",
@@ -33,7 +38,8 @@
       "Bash(git push *)",
       "Bash(npm run migrate*)",
       "Bash(npx wrangler d1 migrations apply *)",
-      "Bash(npx wrangler d1 execute *)"
+      "Bash(npx wrangler d1 execute *)",
+      "Bash(npx cf d1 migrations apply *)"
     ],
     "deny": [
       "Edit(data/**)",
@@ -42,7 +48,10 @@
       "Read(**/.dev.vars.production)",
       "Read(./.secrets/**)",
       "Bash(npx wrangler secret put *)",
-      "Bash(npx wrangler d1 execute brightline-auth *--remote*)"
+      "Bash(npx cf workers secrets update *)",
+      "Bash(npx wrangler d1 execute brightline-auth *--remote*)",
+      "Bash(npx cf d1 raw *)",
+      "Bash(npx cf d1 query *)"
     ]
   }
 }

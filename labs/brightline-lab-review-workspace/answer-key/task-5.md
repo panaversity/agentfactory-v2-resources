@@ -14,6 +14,6 @@ For you, after the task. Open it in a text editor, never in the agent. `answer-k
 
 **If Claude keeps it inline,** the page says "This AI app keeps the workspace here, in the chat." and still works.
 
-**Online,** set `REVIEW_UI_DOMAIN` in `servers/review-ts/wrangler.jsonc` to the first 32 hex characters of the SHA-256 of the staging address, then `.claudemcpcontent.com`, as Lab 20's Task 3 did for the AP connector.
+**Online,** set `REVIEW_UI_DOMAIN` in `servers/review-ts/cloudflare.config.ts` (staging mode) to the first 32 hex characters of the SHA-256 of the staging address, then `.claudemcpcontent.com`, as Lab 20's Task 3 did for the AP connector.
 
 **Compare with** `answer-key/files/ui/review-workspace.src.html`, `answer-key/files/scripts/build-review-ui.ts`, `answer-key/files/servers/review-ts/src/server.ts` (the page's resource and its `_meta.ui`).

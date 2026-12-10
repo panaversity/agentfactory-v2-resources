@@ -1,8 +1,13 @@
 # Python Worker entry for the Brightline AP connector.
-# STATUS: written to Cloudflare's documented Python Worker pattern, NOT RUN by the authors.
-# The drafting workspace could not reach Pyodide's package index, so `pywrangler dev` could not
-# build it. Lab 17, Task 18b step 4 runs it on the reader's computer. See ports/ch17.md for what to record.
-from workers import WorkerEntrypoint, asgi
+# STATUS: runs under `pywrangler dev` (run by the authors on 10 December 2026, see ports/ch17.md): it builds,
+# lists the four tools, answers them from the shipped data and passes the conformance suite against the
+# TypeScript Worker. Not yet run: a deploy. Lab 17, Task 18b step 4 deploys it and records the result.
+#
+# `npm run py-worker:prepare` copies py/brightline_ap into src/ and the data files into assets/ first:
+# a Python Worker bundles only what is in src/ and the packages pyproject.toml lists.
+from urllib.parse import urlparse
+
+from workers import Response, WorkerEntrypoint, asgi
 
 from brightline_ap.mcp_server import create_app
 
@@ -22,6 +27,10 @@ class AssetsData:
 
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
+        # Only /mcp answers, as in the TypeScript Worker. Anything else, such as a data file's path, is 404
+        # before the key check.
+        if urlparse(request.url).path != "/mcp":
+            return Response("Not found", status=404)
         origins = [o.strip() for o in (getattr(self.env, "AP_ALLOWED_ORIGINS", "") or "").split(",") if o.strip()]
         # The Worker's own public host name, such as brightline-ap-py-staging.<subdomain>.workers.dev,
         # from AP_PUBLIC_HOSTS (comma-separated), sent with the keys by `wrangler secret bulk`. Without it the SDK's

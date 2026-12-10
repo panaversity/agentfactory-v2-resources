@@ -4,7 +4,7 @@ You are helping a learner with Lab 33 of The AI Agent Factory. Work only inside 
 
 ## Pinned packages
 
-- `agents` 0.34.x and `@earendil-works/pi-durable` 1.6.x. Never `latest`: Pi 1.7 is not supported by `agents` 0.34.
+- `agents` 0.35.x and `@earendil-works/pi-durable` 1.8.x. Never `latest`: Pi 1.9 is not supported by `agents` 0.35.
 - `@cloudflare/vitest-plugin` 1.10.x with `vitest` 4.1.x. The older `@cloudflare/vitest-pool-workers` is deprecated; do not add it.
 - If `npm install` fails with "Cannot read properties of null (reading 'edgesOut')", run `npm install --legacy-peer-deps`.
 - Read `node_modules/agents/docs/harnesses/pi.md` before you write any Pi code. Every Pi call you use must exist in the installed version.
@@ -25,7 +25,7 @@ You are helping a learner with Lab 33 of The AI Agent Factory. Work only inside 
 ## Rules
 
 - No API key in this lab. Every test and script uses the recorded answers in `fixtures/`. Never add a key to any file.
-- Never write a secret into a file. `APPROVAL_SECRET` and `DATABASE_URL` come from `.dev.vars` locally and `wrangler secret put` on Cloudflare. `.dev.vars` is in `.gitignore`.
+- Never write a secret into a file. `APPROVAL_SECRET` and `DATABASE_URL` come from `.dev.vars` locally and `npx cf workers secrets update` on Cloudflare. `.dev.vars` is in `.gitignore`.
 - Do not change the files the lab ships: `src/ledger.ts`, `src/db.ts`, `src/recorded.ts`, `src/fixtures.ts`, `src/accounting.ts`, `src/test-clock.ts`, `src/model.ts`, `fixtures/`, `golden/`, `tests/helpers.ts`, `tests/golden.test.ts`, `tests/batch.test.ts`, `scripts/`. If one of them seems wrong, stop and tell the learner.
 - Ask the ledger, never the worker, whether an invoice was posted.
 - Nothing about a conversation lives at module scope. The Pi registry and the tools are fields of the object.
@@ -37,7 +37,7 @@ You are helping a learner with Lab 33 of The AI Agent Factory. Work only inside 
 
 The helpers, tests and scripts the lab ships talk to your worker through these names. Build to them.
 
-**`wrangler.jsonc`.** Bindings `AP_WORKER` (class `ApWorker`), `LEDGER` (`Ledger`) and `RECORDS` (`Records`), all SQLite classes. `src/worker.ts` exports `ApWorker`, re-exports `Ledger` from `./ledger` and `Records` from `./db`, and has a default `fetch` handler.
+**`cloudflare.config.ts`.** Bindings `AP_WORKER` (class `ApWorker`), `LEDGER` (`Ledger`) and `RECORDS` (`Records`), all SQLite classes. `src/worker.ts` exports `ApWorker`, re-exports `Ledger` from `./ledger` and `Records` from `./db`, and has a default `fetch` handler.
 
 **The model.** Create it inside the object with `recordedProvider(env.MODEL, fixture, onUsage)` from `src/recorded.ts`. Use fixture `"golden"` when the object's name starts with `golden-`, and `"ap"` otherwise. Save every `onUsage` call in a `usage` table in the object's storage.
 
@@ -108,8 +108,8 @@ The learner runs these with `npm run dev`, `npm run send`, `npm run crash`, `npm
 
 ### Task 6 (Steps 7 and 8)
 
-Step 7: before `wrangler deploy`, list the secrets the worker needs, show that neither is in any file, and ask the learner to confirm the spending notification in the Cloudflare dashboard. Step 8: run `npm run batch:live` with `LAB_URL` set to the deployed worker, or `npm run batch` locally if the learner has not deployed. Write `docs/cost-report.md`: model calls, input and output tokens, active object seconds (from the Cloudflare dashboard, or "not measured locally"), the cost of each line from `src/model.ts`, and the cost per invoice.
+Step 7: before `npx cf deploy`, list the secrets the worker needs, show that neither is in any file, and ask the learner to confirm the spending notification in the Cloudflare dashboard. Step 8: run `npm run batch:live` with `LAB_URL` set to the deployed worker, or `npm run batch` locally if the learner has not deployed. Write `docs/cost-report.md`: model calls, input and output tokens, active object seconds (from the Cloudflare dashboard, or "not measured locally"), the cost of each line from `src/model.ts`, and the cost per invoice.
 
 ### Task 7
 
-Change only the model setting: `MODEL=economy` for the tests, and `"MODEL": "economy"` in `wrangler.jsonc` for `npm run dev`. Run `npm test` and `npm run golden`, then `npm run batch`. Report what passed and the cost per invoice from `src/model.ts`. Change no tool, no test and no fixture.
+Change only the model setting: `MODEL=economy` for the tests, and `MODEL: bindings.text("economy")` in `cloudflare.config.ts` for `npm run dev`. Run `npm test` and `npm run golden`, then `npm run batch`. Report what passed and the cost per invoice from `src/model.ts`. Change no tool, no test and no fixture.

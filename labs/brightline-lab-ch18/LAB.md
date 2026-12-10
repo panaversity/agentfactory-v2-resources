@@ -20,7 +20,7 @@ Chapter 18 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **The lab files.** Download [brightline-lab-ch18.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch18.zip) and unzip it. It contains:
 
-- `brightline-ap/`, a plain folder with no git history (Task 0 starts it). It holds the [Chapter 17](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/lab/) connector in TypeScript and Python, still using the shared key. The TypeScript connector has moved to wrangler 4.156.1, the same version the sign-in server uses. The connector comes with its tests, conformance suite, deploy workflow, `docs/connector-spec.md`, `docs/acceptance-prompts.md`, `docs/deploy.md`, and Brightline's data and policies. Its `README.md` explains the repository from zero.
+- `brightline-ap/`, a plain folder with no git history (Task 0 starts it). It holds the [Chapter 17](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/lab/) connector in TypeScript and Python, still using the shared key. The TypeScript connector has moved to `cf` 1.0.0 and `wrangler` 4.172.1, the same versions the sign-in server uses. The connector comes with its tests, conformance suite, deploy workflow, `docs/connector-spec.md`, `docs/acceptance-prompts.md`, `docs/deploy.md`, and Brightline's data and policies. Its `README.md` explains the repository from zero.
 - `servers/hello-auth/`, inside it: a finished practice sign-in, with a small sign-in server and a one-tool practice connector behind it, for Task 1.
 - `servers/auth/`, inside it, holding only a `.dev.vars.example`, which `npm run keys` uses. Task 2 fills in the rest.
 - `scripts/make-keys.ts`, already updated for this chapter ([F0](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f0-keys-passwords-and-the-connector-you-start-with)).
@@ -144,13 +144,13 @@ The Inspector opens its page in your browser by itself. If it does not, copy the
 
 **Predict:** in the `member` table, how many columns will be foreign keys, and which tables will they point to?
 
-> Fill in `servers/auth/` (the zip holds only its `.dev.vars.example`) with only enough to hold a database, and add `servers/auth` to the root `workspaces`. Give it a `package.json` named `@brightline/auth` with `better-auth` pinned to exactly 1.7.15 and `wrangler` 4.156.1. Give it a `wrangler.jsonc` with `main`, `compatibility_flags: ["nodejs_compat"]`, and one D1 database binding `DB`, database name `brightline-auth`, `migrations_dir` `migrations`, and a placeholder `database_id` for now. Write a minimal `src/auth.ts` with email and password, and the `jwt`, `organization`, `mcp` and `cimd` plugins at their defaults, with `mcp`'s `resource` set to `http://127.0.0.1:8717/mcp`. Better Auth's command-line tool cannot read a D1 binding. So also write `src/auth.cli.ts`, used only by that tool, which builds the same auth instance on an empty in-memory `node:sqlite` database. Run `npx auth@1.7.15 generate --config src/auth.cli.ts --yes --output <file>` to write the SQL that creates the tables. Then run `wrangler d1 migrations create brightline-auth better_auth` and paste the SQL into the new file, `0001_better_auth.sql`. Apply it to the local database only, with `--local`. Then list every table and its columns, read-only, as a short table. In the column list, mark which columns are primary keys and which are foreign keys. Show me the migration file's first 40 lines and the list.
+> Fill in `servers/auth/` (the zip holds only its `.dev.vars.example`) with only enough to hold a database, and add `servers/auth` to the root `workspaces`. Give it a `package.json` named `@brightline/auth` with `better-auth` pinned to exactly 1.7.15, and `cf` 1.0.0 and `wrangler` 4.172.1 as development packages. Give it a `cloudflare.config.ts` with `entrypoint`, `compatibilityFlags: ["nodejs_compat"]`, and one D1 database binding `DB`, named `brightline-auth`, with the local database's ID `00000000-0000-4000-8000-000000000000` for now, because `cf` finds a database by its ID, even on my computer. Add the scripts `migrate:local`, which applies `migrations/` to that ID with `--local`, and `db:local`, which runs SQL on it with `cf d1 raw` and `--local`. Write a minimal `src/auth.ts` with email and password, and the `jwt`, `organization`, `mcp` and `cimd` plugins at their defaults, with `mcp`'s `resource` set to `http://127.0.0.1:8717/mcp`. Better Auth's command-line tool cannot read a D1 binding. So also write `src/auth.cli.ts`, used only by that tool, which builds the same auth instance on an empty in-memory `node:sqlite` database. Run `npx auth@1.7.15 generate --config src/auth.cli.ts --yes --output <file>` to write the SQL that creates the tables. Then run `cf d1 migrations create better_auth` and paste the SQL into the new file, `0001_better_auth.sql`. Apply it to the local database only, with `npm run migrate:local`. Then list every table and its columns, read-only, as a short table. In the column list, mark which columns are primary keys and which are foreign keys. Show me the migration file's first 40 lines and the list.
 
-**What good looks like:** the list includes `user`, `account`, `session`, `organization` and `member`. It also has a few tables for apps, consent records, refresh tokens and signing keys. `member` has `userId`, `organizationId` and `role`. There will be more columns than [18.8](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/tables-rows-and-relationships/) shows, such as dates. That is normal. The migration file is a list of CREATE TABLE commands. Each names a table and its columns, says which column is the primary key, and marks the columns that point at another table. Every command said `--local`.
+**What good looks like:** the list includes `user`, `account`, `session`, `organization` and `member`. It also has a few tables for apps, consent records, refresh tokens and signing keys. `member` has `userId`, `organizationId` and `role`. There will be more columns than [18.8](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/tables-rows-and-relationships/) shows, such as dates. That is normal. The migration file is a list of CREATE TABLE commands. Each names a table and its columns, says which column is the primary key, and marks the columns that point at another table. Every database command said `--local` or used `migrate:local` or `db:local`.
 
 Then ask, one at a time, and read each query before you approve it:
 
-> Write a file `scratch/reading-rows.sql` that inserts test rows into the local database only. Add the companies Brightline (id `org_brightline`) and Cedar Ridge Supply (id `org_cedar`). Add the people Ana (id `u_ana`) in Brightline as owner, Luis (id `u_luis`) in Cedar Ridge as owner, and Priya (id `u_priya`) in both as member. Run it with `wrangler d1 execute brightline-auth --local --file scratch/reading-rows.sql`. Then, read-only, one at a time: show Cedar Ridge's name by its id. Show which companies Priya belongs to, with names and roles. Show how many members each company has. For each, show me the query, its rows, and explain the query line by line in simple words.
+> Write a file `scratch/reading-rows.sql` that inserts test rows into the local database only. Add the companies Brightline (id `org_brightline`) and Cedar Ridge Supply (id `org_cedar`). Add the people Ana (id `u_ana`) in Brightline as owner, Luis (id `u_luis`) in Cedar Ridge as owner, and Priya (id `u_priya`) in both as member. Run it with `npm run db:local`, passing the file's contents as the SQL. Then, read-only, one at a time: show Cedar Ridge's name by its id. Show which companies Priya belongs to, with names and roles. Show how many members each company has. For each, show me the query, its rows, and explain the query line by line in simple words.
 
 Adding rows is a fourth shape of query, `INSERT`. You only need to see that each line adds one row with the values you asked for.
 
@@ -158,7 +158,7 @@ Adding rows is a fourth shape of query, `INSERT`. You only need to see that each
 
 Then:
 
-> Delete `scratch/`, reset the local database (this deletes the copy in the `.wrangler/` folder on my computer), and apply `0001` again. Commit `servers/auth/`.
+> Delete `scratch/`, reset the local database (this deletes the copy in the `.cloudflare/` folder on my computer), and apply `0001` again. Commit `servers/auth/`.
 
 **What good looks like:** you can point to the primary key and the two foreign keys in `member`. You can also say in simple words what each query did. Your prediction is right or corrected in `NOTES.md`.
 
@@ -202,7 +202,7 @@ Then:
 
 **Predict:** why should every test fail right now?
 
-> Create a branch `auth`. From `docs/auth-spec.md`, write tests in `servers/auth/test/` that run against the Worker in Cloudflare's local runtime (Wrangler running the Worker on your computer). Test these:
+> Create a branch `auth`. From `docs/auth-spec.md`, write tests in `servers/auth/test/` that run against the Worker in Cloudflare's local runtime (the Worker that `cf build` makes, running on your computer). Test these:
 >
 > - The sign-in server's document, including `client_id_metadata_document_supported`, `none` in `token_endpoint_auth_methods_supported`, and `authorization_response_iss_parameter_supported`.
 > - The public keys.
@@ -268,7 +268,7 @@ You need not understand the test names. Check only what "What good looks like" s
 
 When you have checked the first part of "What good looks like" below, send:
 
-> Start a second copy of the sign-in server on a scratch copy of the local database, in its own temporary folder (`--persist-to`). Create one test person there with a short script, only for timing (the real people arrive in Task 8). Sign them in ten times and report the processor time of the sign-in request from Wrangler's output. Then stop that copy, delete the scratch folder, and show me that it is gone.
+> Start a second copy of the sign-in server on a scratch copy of the local database, in its own temporary folder (`--persist-to`). Create one test person there with a short script, only for timing (the real people arrive in Task 8). Sign them in ten times and report the processor time of the sign-in request from `cf dev`'s output. Then stop that copy, delete the scratch folder, and show me that it is gone.
 
 **What good looks like.**
 
@@ -276,7 +276,7 @@ When you have checked the first part of "What good looks like" below, send:
 2. Ask the agent to run `git diff auth-tests -- 'servers/auth/test/*.test.ts'`, which must print nothing: the tests were not changed. The test helper file beside them may change while the server is built, but the test files may not.
 3. The test summary shows `0 failed`.
 4. The address where the sign-in server's document answered is noted in `ports/ch18.md`. The authors' build found it at `/.well-known/oauth-authorization-server/api/auth` ([F3](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f3-better-auth-from-zero), "Its routes").
-5. After the second send, the processor time is in `ports/ch18.md`, next to the free plan's 10 ms. Expect "not shown": Wrangler on your computer prints only each request's total time, such as `POST /sign-in 302 Found (172ms)`. Write "not shown", and beside it the authors' own measure: about 80 ms of processor time per sign-in, roughly 8 times the 10 ms ([F8](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f8-deploying-the-sign-in-server)). Sitting 5 sees it online.
+5. After the second send, the processor time is in `ports/ch18.md`, next to the free plan's 10 ms. Expect "not shown": the local runtime prints only each request's total time, such as `POST /sign-in 302 Found (172ms)`. Write "not shown", and beside it the authors' own measure: about 80 ms of processor time per sign-in, roughly 8 times the 10 ms ([F8](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f8-deploying-the-sign-in-server)). Sitting 5 sees it online.
 
 If the agent stops because an option does not pass through `mcp()`, that is the stop you asked for. Ask it to propose the smallest change that keeps every test unchanged. Then judge only by evidence: accept it if `git diff auth-tests -- 'servers/auth/test/*.test.ts'` prints nothing and the test summary shows `0 failed`. Otherwise send it back with those two outputs.
 
@@ -312,7 +312,7 @@ Read [18.6](https://agentfactory.panaversity.org/building-ai-workers/securing-co
 >
 > Remove `AP_MCP_TOKEN` from the code, `worker.ts`, `node.ts`, the root `.dev.vars.example` and the tests. Update every existing connector test to use test tokens without changing what it checks. Show me the test count before and after: it must be the same, plus the new tests.
 >
-> The 503 rule now covers `AP_ISSUER`, `AP_RESOURCE` and where the public keys come from. A non-loopback `AP_ISSUER` with no `AUTH` binding is not ready, and so is `AP_TRUST_TEST_ISSUER=1` with a non-loopback issuer. Use the `AUTH` binding only for a non-loopback `AP_ISSUER`, because `wrangler dev` creates the binding on my computer too, where no sign-in Worker answers it. Show me the diff of `src/http.ts` and the test summary.
+> The 503 rule now covers `AP_ISSUER`, `AP_RESOURCE` and where the public keys come from. A non-loopback `AP_ISSUER` with no `AUTH` binding is not ready, and so is `AP_TRUST_TEST_ISSUER=1` with a non-loopback issuer. Use the `AUTH` binding only for a non-loopback `AP_ISSUER`, because `cf dev` creates the binding on my computer too, where no sign-in Worker answers it. Show me the diff of `src/http.ts` and the test summary.
 
 **What good looks like.** Ask the agent two questions and check its answers: "Which check runs first in `src/http.ts`?" (expect: the `Origin` check). "List every value defined outside a function in `src/http.ts` and `src/verify-token.ts`." (expect the public key set and fixed settings only, and nothing about a company or a person). The words `AP_MCP_TOKEN` are gone. The test summary shows the same number of old tests as in Task 0's table, plus the new ones, `0 failed`. The authors' build had 11 old and 15 new: `# tests 26 # pass 26 # fail 0`. Two old tests change what they send but not what they check. One sends another person's token instead of another shared key. The other sends the token instead of the string `test-token` in the telemetry check. That is expected. Ask the agent to run `grep -r AP_MCP_TOKEN servers/ap-ts`, which must print nothing.
 
@@ -393,9 +393,9 @@ Then ask: "In the same way, write `scripts/client-add.ts` (`npm run client:add`)
 > Read 18.12 and F9. For each of rules 4 to 7, write a failing test in `servers/ap-ts/test/tenant.test.ts`, commit it, then make it pass.
 >
 > - Rule 4: the page handle, now version 2, holds company and person, and is refused if either differs, with auth-spec's wording. Chapter 17's handle test expects other words for another person's handle. Changing it is the one exception in this chapter to `AGENTS.md`'s rule "never change an existing test". So stop and ask me first, then change only that assertion's expected wording. Also accept a second handle key, `AP_HANDLE_KEY_PREVIOUS`, for opening only, so the handle key can be replaced safely (F8).
-> - Rule 5: a rate limit counted per company, with a smaller one per person inside it. Put it behind a `RateLimiter` interface (one agreed shape for any limiter, so another one can be swapped in). Use Cloudflare's Rate Limiting binding (`ratelimits` in `wrangler.jsonc`, F8) in the Worker and a simple in-memory limiter only in tests. Give in-process test copies no limiter unless a test asks for one. Let `node.ts` take `AP_RATE_LIMIT_COMPANY` and `AP_RATE_LIMIT_PERSON` (600 and 120 a minute unless set), so rule 2's 200 calls are not refused. Refusals use auth-spec's wording, with 429 and `Retry-After: 60`.
+> - Rule 5: a rate limit counted per company, with a smaller one per person inside it. Put it behind a `RateLimiter` interface (one agreed shape for any limiter, so another one can be swapped in). Use Cloudflare's Rate Limiting binding (`bindings.rateLimit` in `cloudflare.config.ts`, F8) in the Worker and a simple in-memory limiter only in tests. Give in-process test copies no limiter unless a test asks for one. Let `node.ts` take `AP_RATE_LIMIT_COMPANY` and `AP_RATE_LIMIT_PERSON` (600 and 120 a minute unless set), so rule 2's 200 calls are not refused. Refusals use auth-spec's wording, with 429 and `Retry-After: 60`.
 > - Rule 6: one log line per tool call, refusals included, with company, person, app, tool, outcome and time taken. Never log the token, an input or a result.
-> - Rule 7: a company with no data gets the exact message from `docs/auth-spec.md` from every tool. Set `AP_DATA_TENANTS` in `wrangler.jsonc` too, in both environments. In a Worker where `AP_DATA_TENANTS` is not set, no company has data. There, every tool gives the no-data message, never a 503 and never another company's data.
+> - Rule 7: a company with no data gets the exact message from `docs/auth-spec.md` from every tool. Set `AP_DATA_TENANTS` in `cloudflare.config.ts` too, in both modes. In a Worker where `AP_DATA_TENANTS` is not set, no company has data. There, every tool gives the no-data message, never a 503 and never another company's data.
 >
 > When done, give me the same table for rules 4 to 7, and show me one log line from a test run.
 
@@ -571,7 +571,7 @@ First ask Claude Code: "Remove the up-front scopes from `apts` in `.mcp.json`, s
 Read [18.15](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/the-sign-in-server-you-run/) and [F8](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f8-deploying-the-sign-in-server). Then three things by you:
 
 1. Make a Cloudflare account and choose your `workers.dev` subdomain if you have none.
-2. Ask a fresh Claude Code session to run `npx wrangler login`, and approve it in your browser.
+2. Ask a fresh Claude Code session to run `npx cf auth login`, and approve it in your browser.
 3. Create the deploy token. In the Cloudflare dashboard, open your profile's *API Tokens* page and choose *Create Token*. Start from the *Edit Cloudflare Workers* template, add permission to edit *D1*, and create it.
 
 Ask the agent to create an empty file `.secrets/cloudflare-token` (git ignores it). Open that file in a plain text editor, paste the token, and save. Never paste it into a chat.
@@ -589,7 +589,7 @@ Ask the agent to create an empty file `.secrets/cloudflare-token` (git ignores i
 > - Never run SQL against a remote database except a read-only `SELECT` I ask for.
 > - Never read or print a password, token, client secret or key.
 >
-> In `.claude/settings.json` and `opencode.jsonc`, add ask rules for `npx wrangler d1 migrations apply`, `npx wrangler d1 execute` and `npm run migrate*` (an npm script hides the Wrangler command inside it). Also add a deny rule for `npx wrangler d1 execute brightline-auth *--remote*`, which matches production and not staging.
+> In `.claude/settings.json` and `opencode.jsonc`, add ask rules for `npx cf d1 migrations apply`, `npx wrangler d1 migrations apply`, `npx wrangler d1 execute` and `npm run migrate*` (an npm script hides the command inside it). Also add deny rules for `npx cf d1 raw` and `npx cf d1 query`, which reach a remote database by default (the local one is read with `npm run db:local`), and for `npx wrangler d1 execute brightline-auth *--remote*`, which matches production and not staging.
 >
 > *Context.* `AGENTS.md`, `.claude/settings.json`, `opencode.jsonc`.
 >
@@ -597,7 +597,7 @@ Ask the agent to create an empty file `.secrets/cloudflare-token` (git ignores i
 >
 > *Constraints.* Keep every existing rule. Plan only, and wait.
 
-**What good looks like:** four new lines in `AGENTS.md`, three new ask rules and one new deny rule in each settings file, and every old rule still there.
+**What good looks like:** four new lines in `AGENTS.md`, four new ask rules and three new deny rules in each settings file, and every old rule still there.
 
 Read the plan, switch to Manual mode, and say "Apply it."
 
@@ -605,7 +605,7 @@ Then, in a fresh session:
 
 **In plain words.** The agent adds the npm scripts for putting the sign-in server online. Then it follows [F8](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/field-guide-securing-connectors/#f8-deploying-the-sign-in-server)'s steps 3 to 10 for staging only: the databases, the migrations, the secrets, both deploys and the four companies. These steps also make a staging client for Claude Code and a CI client for the automated checks. It finishes with `check:deploy` and the conformance suite against staging, and stops at the first error.
 
-> First add npm scripts for the sign-in server, matching the connector's from Chapter 17: `secrets:auth:staging`, `secrets:auth:production`, `deploy:auth:staging` and `deploy:auth`, and `migrate:auth:staging` and `migrate:auth:production`. Add a root `check:deploy` that checks both `wrangler.jsonc` files against F8's rules, then dry-runs (rehearses without uploading) both Workers in both environments.
+> First add npm scripts for the sign-in server, matching the connector's from Chapter 17: `secrets:auth:staging`, `secrets:auth:production`, `deploy:auth:staging` and `deploy:auth`, and `migrate:auth:staging` and `migrate:auth:production`, which read each database's ID from `servers/auth/cloudflare.config.ts`, because `cf` takes IDs, not names. Add a root `check:deploy` that checks both `cloudflare.config.ts` files, in every mode, against F8's rules, then dry-runs (rehearses without uploading) both Workers in both environments.
 >
 > Then follow field guide F8, "Your first deploy, in order", steps 3 to 10, for staging only. For the sign-in matrix against staging, sign the staging test people in with the same script as Task 10, using `.secrets/test-users.staging.env`. Use the third local sign-in server from Task 10, on 8749, for the "another sign-in server" row. Run `npm run keys -- --deploy` first. Create both databases (F8 step 3), apply migrations remotely, send the secrets, and deploy `brightline-auth-staging`. Set the sign-in server's staging `AUTH_BASE_URL`, `MCP_RESOURCE` and `MCP_RESOURCE_PY`, and the connector's staging `AP_ISSUER`, `AP_RESOURCE` and `AUTH` service binding, all to the staging addresses. Deploy the connector to staging, and add the four companies in staging with `tenant:add --env staging`.
 >
@@ -613,7 +613,7 @@ Then, in a fresh session:
 >
 > Next, write `npm run client:ci` to create a CI client, owned by Conformance Test Co., with the client credentials grant and admin-assigned scopes. Write `{"tenant": "org_conformance"}` into the client's metadata, because for a token with no person the claims function sees only that metadata (F8). Its token requests must always send `resource`. It writes the client's ID and secret into `.secrets/github.env` as `CONFORMANCE_CLIENT_ID_STAGING` and `CONFORMANCE_CLIENT_SECRET_STAGING`, or the same two ending `_PRODUCTION`, keeping other environments' lines. It also writes them into `.secrets/ci.<env>.env`, which `npm run conformance:<env>` reads. Make one CI client per environment, and create the staging one now with `npm run client:ci -- --env staging`.
 >
-> Put the staging addresses, which are not secrets, in `.secrets/staging.urls.env`. They are `CONFORMANCE_URLS=ts=<the connector's staging address>`, `AP_ISSUER` (the staging sign-in server's address plus `/api/auth`) and `AUTH_URL` (its address, for the tenant scripts). Skip the matrix's "staging token at production" row for now: production does not exist yet, and Task 19 runs it. If this Cloudflare account still has Chapter 17's Workers, delete their old `AP_MCP_TOKEN` secret with `wrangler secret delete`, showing me the command first.
+> Put the staging addresses, which are not secrets, in `.secrets/staging.urls.env`. They are `CONFORMANCE_URLS=ts=<the connector's staging address>`, `AP_ISSUER` (the staging sign-in server's address plus `/api/auth`) and `AUTH_URL` (its address, for the tenant scripts). Skip the matrix's "staging token at production" row for now: production does not exist yet, and Task 19 runs it. If this Cloudflare account still has Chapter 17's Workers, delete their old `AP_MCP_TOKEN` secret with `npx cf workers secrets delete AP_MCP_TOKEN`, naming each Worker with `--worker`, showing me the command first.
 >
 > Then run `npm run check:deploy` and `npm run conformance:staging`. Stop at the first error and show me.
 
@@ -633,7 +633,7 @@ Then, in a fresh session:
 
 **By you:** the deploy workflow also needs your Cloudflare account ID, as the secret `CLOUDFLARE_ACCOUNT_ID`. In the Cloudflare dashboard, open *Workers & Pages* and find *Account ID* under *Account Details*, with a copy button next to it. In your own terminal, in the repository's folder, run `gh secret set CLOUDFLARE_ACCOUNT_ID` and paste it when asked. Never paste it into the chat.
 
-> First, set up production by hand, from my computer, showing me each command first. Send its secrets with `npm run secrets:auth:production` and `npm run secrets:production`. Set production's `AUTH_BASE_URL`, `MCP_RESOURCE`, `MCP_RESOURCE_PY`, `AP_ISSUER`, `AP_RESOURCE` and `AUTH` service binding in both `wrangler.jsonc` files to the production addresses. Put those addresses in `.secrets/production.urls.env`, as Task 18 did for staging.
+> First, set up production by hand, from my computer, showing me each command first. Send its secrets with `npm run secrets:auth:production` and `npm run secrets:production`. Set production's `AUTH_BASE_URL`, `MCP_RESOURCE`, `MCP_RESOURCE_PY`, `AP_ISSUER`, `AP_RESOURCE` and `AUTH` service binding in both `cloudflare.config.ts` files to the production addresses. Put those addresses in `.secrets/production.urls.env`, as Task 18 did for staging.
 >
 > Then change `.github/workflows/deploy.yml` so each environment applies the sign-in server's migrations, deploys the sign-in server and deploys the connector. Each environment then runs the conformance suite with a token from the CI client. Migrations come before the code that needs them (F8). The workflow reads four variables, `STAGING_ISSUER`, `STAGING_URLS`, `PRODUCTION_ISSUER` and `PRODUCTION_URLS`, and four secrets, `CONFORMANCE_CLIENT_ID_STAGING`, `CONFORMANCE_CLIENT_SECRET_STAGING` and the same two ending `_PRODUCTION`. Send the GitHub secrets with `gh secret set -f .secrets/github.env`, the variables with `gh variable set`, and the Cloudflare deploy token as `CLOUDFLARE_API_TOKEN` with `gh secret set CLOUDFLARE_API_TOKEN < .secrets/cloudflare-token`. Give the workflow an input, `skip_conformance`, that skips the conformance run, for the very first production deploy only.
 >

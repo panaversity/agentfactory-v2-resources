@@ -108,6 +108,7 @@ jobs:
           CONFORMANCE_CLIENT_ID: ${{ secrets.CONFORMANCE_CLIENT_ID_PRODUCTION }}
           CONFORMANCE_CLIENT_SECRET: ${{ secrets.CONFORMANCE_CLIENT_SECRET_PRODUCTION }}
         run: npm run conformance
-      # If this step fails, roll back by hand: `npx wrangler rollback` in servers/ap-ts, then in
-      # servers/auth (docs/deploy.md). A rollback never rolls back the database: the business database's
+      # If this step fails, roll back by hand in servers/ap-ts, then in servers/auth: find the
+      # previous version with `npx cf workers versions list` and send it all traffic with
+      # `npx cf workers deployments create` (docs/deploy.md). A rollback never rolls back the database: the business database's
 # migrations only add, so the older connector still works against the newer tables (19.6).

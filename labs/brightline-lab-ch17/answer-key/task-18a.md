@@ -4,14 +4,14 @@ The answers for Task 18a of Lab 17, in Chapter 17 of *The AI Agent Factory*, Sec
 
 **How this key is used.** Open this file in a text editor, never in the coding agent. An agent that can read the answers is not tested by them.
 
-Step 1: compare with [`AGENTS.md`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/AGENTS.md) (the Deploying section, five rules), [`.claude/settings.json`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/.claude/settings.json) (an `ask` list for the deploy, secrets, rollback, delete and workflow commands, each written like `Bash(npm run deploy*)`, and `Bash(npx wrangler secret put *)` under `deny`. A rule written `Bash(npm run deploy:*)` is wrong: in the authors' run it let a script named like `deploy:staging` run without asking) and [`opencode.jsonc`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/opencode.jsonc) (the same commands as shell rules that ask), if you did Task 15. A reader who did Task 14 instead has no `opencode.jsonc`, and that is right.
+Step 1: compare with [`AGENTS.md`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/AGENTS.md) (the Deploying section, five rules), [`.claude/settings.json`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/.claude/settings.json) (an `ask` list for the deploy, secrets, rollback, delete and workflow commands, each written like `Bash(npm run deploy*)`, and `Bash(npx cf workers secrets update *)` and `Bash(npx wrangler secret put *)` under `deny`. A rule written `Bash(npm run deploy:*)` is wrong: in the authors' run it let a script named like `deploy:staging` run without asking) and [`opencode.jsonc`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/opencode.jsonc) (the same commands as shell rules that ask), if you did Task 15. A reader who did Task 14 instead has no `opencode.jsonc`, and that is right.
 
-Then compare with [`servers/ap-ts/wrangler.jsonc`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/servers/ap-ts/wrangler.jsonc), [`servers/ap-py/wrangler.jsonc`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/servers/ap-py/wrangler.jsonc) and the scripts in [`servers/ap-ts/package.json`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/servers/ap-ts/package.json). These must be there:
+Then compare with [`servers/ap-ts/cloudflare.config.ts`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/servers/ap-ts/cloudflare.config.ts), [`servers/ap-py/wrangler.jsonc`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/servers/ap-py/wrangler.jsonc) and the scripts in [`servers/ap-ts/package.json`](https://github.com/panaversity/agentfactory-v2-resources/tree/main/labs/brightline-lab-ch17/answer-key/files/servers/ap-ts/package.json). These must be there:
 
-- `env.staging`, repeating the `assets` binding and `observability`
-- Version URLs off for production
-- `deploy` with `--env=""`
-- `secrets:staging` and `secrets:production` with `wrangler secret bulk`
+- a `staging` mode (production is the default, with no mode), each mode a complete Worker with the `assets` binding and `observability`
+- Version URLs (`previewUrls`) off for production
+- `deploy` with `cf deploy`, and `deploy:staging` with `cf deploy --mode staging`
+- `secrets:staging` and `secrets:production` with `scripts/send-secrets.ts` (the Python server: `npx wrangler secret bulk`)
 - `conformance:staging` and `conformance:production` with `node --env-file`
 - `.dev.vars*` ignored, except the example
 

@@ -64,4 +64,6 @@ jobs:
           AP_MCP_TOKEN: ${{ secrets.AP_MCP_TOKEN_PRODUCTION }}
           CONFORMANCE_URLS: ${{ vars.PRODUCTION_URLS }}
         run: npm run conformance
-      # If this step fails, roll back by hand: `npx wrangler rollback` in servers/ap-ts (docs/deploy.md).
+      # If this step fails, roll back by hand in servers/ap-ts: find the previous version
+      # with `npx cf workers versions list` and send it all traffic with `npx cf workers deployments create`
+      # (docs/deploy.md).
