@@ -20,6 +20,7 @@ Everything from Lab 33 (`npm test`, `golden`, `batch`, `dev`, `send`, `crash`, `
 
 - All of Lab 33's rules still hold: no API key, no secret in a file, ask the ledger, nothing at module scope, nothing waits by looping.
 - A Workflow instance ID uses only letters, digits, `-` and `_`. Never `:`. `startOnce` re-throws any error that is not "already exists".
+- Two `create` calls with one ID, at the same moment, can both return without an error. One Workflow runs, but `create` alone does not say who started it. So before a caller says "started", it claims the start in Postgres: one insert into `process_events` with the event ID `<processId>:claimed`, `on conflict do nothing returning`. Only the caller that gets a row back says "started".
 - Every `step.do` returns plain, small data: IDs and totals, never whole records or class instances.
 - A conversation's own timers go through Lifecycle's jobs (`this.lifecycle.jobs.push` and `onJob`), never `ctx.storage.setAlarm`.
 - Every model call reserves from the coordinator first, including the model step inside the Workflow. The coordinator reads and writes its SQLite with no `await` in between.
@@ -37,7 +38,7 @@ Everything from Lab 33 (`npm test`, `golden`, `batch`, `dev`, `send`, `crash`, `
 | Table | Key | Used for |
 | --- | --- | --- |
 | `processes` | `process_id` | the record of each delegated process: `client`, `month`, `conversation`, `authorized_by`, `status` (`started`, `waiting_review`, `published`, `rejected`, `escalated`, `stopped`), `report_hash` |
-| `process_events` | `event_id` | the consumer's unique events, such as `recon-acme-2026-11:started`; the `review_requested` event's `body` holds the review `link` |
+| `process_events` | `event_id` | the consumer's unique events, such as `recon-acme-2026-11:started`, and the claim `recon-acme-2026-11:claimed`; the `review_requested` event's `body` holds the review `link` |
 | `web_events` | `event_id` | `status` (`seen`, `routed`, `held`) and `attempts` |
 | `publications` | `key` | `recon-acme-2026-11:publish`, one row per published report |
 | `used_review_tokens` | `token_id` | a review link used once |
@@ -75,7 +76,7 @@ The learner writes `spec-reconcile.md`. If asked, check it: every step that chan
 Write the tests first: a bad signature is refused; the same event three times reaches the worker once; a crash in the consumer after recording the ID does not lose the invoice (`createMessageBatch` and `getQueueResult` from `cloudflare:test`). Then the endpoint (check, queue, reply) and the consumer. The schedule runs every hour and starts a reconciliation when it is 06:00 on the 1st in a client's time zone, for the month before; firing twice starts one.
 
 ### Task 3 (Steps 2, 3 and 4)
-Tests 1, 2, 5 and 7 first, with `introspectWorkflowInstance` (`disableRetryDelays`, `mockStepError`, `waitForStepResult`). Then `src/reconcile.ts`, the two tools, `startOnce`, the outbox in the conversation object (one `transactionSync` with the assignment), the `process_events` consumer, and the hourly check, which reports and fixes nothing. A test that kills the object right after the Workflow is created must find one instance and a record that caught up.
+Tests 1, 2, 5 and 7 first, with `introspectWorkflowInstance` (`disableRetryDelays`, `mockStepError`, `waitForStepResult`). Then `src/reconcile.ts`, the two tools, `startOnce` and the claim, the outbox in the conversation object (one `transactionSync` with the assignment), the `process_events` consumer, and the hourly check, which reports and fixes nothing. A test that kills the object right after the Workflow is created must find one instance and a record that caught up.
 
 ### Task 4 (Steps 5 and 6)
 Tests 3, 4 and 6 first (`forceEventTimeout` for test 4), then the review. Then the concurrency tests from 34.7, then `src/coordinator.ts`, the reservation before every model call (use the `before` hook of `recordedProvider`), the supplier lock in `post_invoice`, and the revoke checks.
