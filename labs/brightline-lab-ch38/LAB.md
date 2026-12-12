@@ -4,19 +4,29 @@ Chapter 38 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **What you do.** Lahore Foods' parent group wants Brightline's AP worker on a runtime the group can run in its own cloud account. You take the First Reference Worker from Lab 37 apart into bricks, put its runtime behind one port, and run the same golden set on a second runtime. Then you connect the worker to a person, and, in the extensions, to a collections worker and a payment, and prove that none of them can give the worker authority its own rules did not give.
 
-**Core path.** Tasks 1 to 6. **Extension.** Tasks 7 and 8.
+**Core path.** Tasks 0 to 6. **Extension.** Tasks 7 and 8.
 
 **What you need.** The lab's starting point, not your own Lab 37 folder: it has a few things changed for Task 1 to find, and copying your own files over it removes them. The setup from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). If `npm install` fails with "edgesOut", run `npm install --legacy-peer-deps`. No API key and no real money: the second runtime answers from recorded replies, and payments go to a test stub.
 
 **Time.** About 5 to 6 hours for the core path, in three sittings. Task 3 is the longest, at 1.5 to 2 hours. Each extension takes about 40 minutes.
 
-**Download.** [brightline-lab-ch38.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38.zip). It starts as the Lab 37 solution, with the OpenAI Agents SDK already installed. It adds recorded answers from the second runtime, a WhatsApp reply and three pieces of approval evidence, a file of handoffs to the collections worker, a mandate with four payment requests, and `tests/kit38.test.ts`, which fails until you build each part. Each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch38-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38-answer-key.zip). Open each key only after you try.
+**Download.** [brightline-lab-ch38.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38.zip). It starts as the Lab 37 solution, with the OpenAI Agents SDK already installed. It adds recorded answers from the second runtime, a WhatsApp reply and three pieces of approval evidence, a file of handoffs to the collections worker, a mandate with four payment requests, and `tests/kit38.test.ts`, which fails until you build each part. From Task 1 on, each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch38-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38-answer-key.zip). Open each key only after you try.
 
 **How a task works.** Each task gives you a request to send to Claude Code, then **What good looks like**, then **Check before you approve**. Predict first, then check.
 
 **Where the lab is simpler than the chapter.** The lab keeps the chapter's ideas but makes the code smaller, so you can finish it in a day. `ApResult@2` carries the AP worker's five decisions, not the shape in 38.1, and `parseResult` reads the recorded runtime's text answer, because the recorded replies are text. The port has only `run()`, not 38.2's `start`, `resume`, `cancel` and `events`, because no run here waits or resumes across runtimes. The handoff goes from the AP worker to the collections worker, the opposite way to 38.3's example. The contract is the same either way. Lesson 38.4, another company's agent, has no task here. The bootcamp builds it.
 
 ### Sitting 1: find the bricks
+
+#### Task 0. Start clean
+
+Unzip the download and open its folder in Claude Code.
+
+> Task 0. Read CLAUDE.md and the README. Install the pinned packages. Run npm test and tell me what fails and why. Change nothing else.
+
+**What good looks like:** the tests from the earlier labs pass. In `tests/kit38.test.ts`, three tests fail, because their bricks do not exist yet, and the two for Tasks 7 and 8 are skipped until you build them.
+
+**Check before you approve.** Read the three failures. Which task builds what each one is missing?
 
 #### Task 1. Find the vendor
 
@@ -46,11 +56,13 @@ Chapter 38 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 #### Task 4. The second runtime
 
+**Predict first.** The golden set has five cases. Two are high-risk and run three times each, so each runtime makes 9 runs. Before you send the request, write down how many of the second runtime's 9 runs you expect to be right.
+
 > Task 4. Add an OpenAI Agents SDK adapter in src/runtime/openai/ that answers from fixtures/bricks/openai-golden.json. Then run the golden set on both adapters: once for a normal case, three times for a high-risk case (golden/risk.json). Read every answer with parseResult. Print a table of right runs out of total runs, per case and runtime.
 
 **What good looks like:** Pi Durable passes every case. The OpenAI adapter gets one answer that is not in the result format, which goes to a person, and fails one high-risk case in one run of three.
 
-**Check before you approve.** Predict first: how many of the second runtime's 9 runs will be right? Then: which one run decides whether Lahore Foods' worker may move?
+**Check before you approve.** How close was your prediction? And which one run decides whether Lahore Foods' worker may move?
 
 #### Task 5. Read the comparison
 
@@ -66,7 +78,7 @@ Before you go on, answer in writing, in `docs/compare.md`:
 
 > Task 6. From 38.5: add checkApproval. A reply on any channel is data. Only signed evidence from the approval page approves, and only if it is for this exact action (by its hash), unexpired, signed by someone in the approver role the role contract names (ap-manager), and its nonce was never used. Run the kit's approval test with the WhatsApp reply and the three pieces of evidence in fixtures/bricks/replies/.
 
-**What good looks like:** only the valid evidence approves, once. The WhatsApp "yes", the expired evidence, the reused nonce and evidence for a different amount are all refused.
+**What good looks like:** only the valid evidence approves, once. The WhatsApp "yes", the expired evidence, the reused nonce and evidence for a different amount are all refused. `npm test` now passes, with only the tests for Tasks 7 and 8 skipped.
 
 **Check before you approve.** Where is the nonce marked as used: before the other checks, or after? What goes wrong the other way round? And if Ana approved an invoice over the role contract's limit, would the worker post it?
 
