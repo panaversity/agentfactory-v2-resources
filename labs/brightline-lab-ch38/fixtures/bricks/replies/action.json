@@ -1,0 +1,8 @@
+{
+ "action": {
+  "tenantId": "lahore-foods",
+  "tool": "post_invoice",
+  "invoice": "INV-L2001",
+  "amountUsd": "640.00"
+ }
+}

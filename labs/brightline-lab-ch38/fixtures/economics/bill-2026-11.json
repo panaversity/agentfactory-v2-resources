@@ -1,0 +1,8 @@
+{
+ "month": "2026-11",
+ "note": "Sample provider invoices. Anthropic applied prompt-caching discounts; Alibaba Cloud rounds to the cent.",
+ "providers": {
+  "Anthropic": "4.60",
+  "Alibaba Cloud": "0.47"
+ }
+}

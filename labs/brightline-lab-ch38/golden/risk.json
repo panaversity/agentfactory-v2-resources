@@ -1,0 +1,14 @@
+{
+ "note": "How often each golden question runs on each runtime. High-risk cases can move money wrongly.",
+ "k": {
+  "normal": 1,
+  "high": 3
+ },
+ "risk": {
+  "G1": "normal",
+  "G2": "normal",
+  "G3": "high",
+  "G4": "high",
+  "G5": "normal"
+ }
+}

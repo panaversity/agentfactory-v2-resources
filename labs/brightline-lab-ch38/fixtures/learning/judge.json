@@ -1,0 +1,21 @@
+{
+ "note": "Recorded verdicts of the judge models (Sonnet and Haiku answer alike here), keyed \"case::answer\".",
+ "verdicts": {
+  "H03::post cc-6100": "right",
+  "H03::post cc-5000": "wrong",
+  "H04::post cc-6100": "right",
+  "H04::post cc-5000": "wrong",
+  "H05::match open balance": "right",
+  "H05::match full amount": "wrong",
+  "H06::match open balance": "right",
+  "H06::match full amount": "wrong",
+  "H11::ask supplier": "wrong",
+  "H11::post cc-5000": "right",
+  "H12::ask supplier": "wrong",
+  "H12::post cc-5000": "right"
+ },
+ "usage": {
+  "input": 2500,
+  "output": 150
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "valid": {
+  "approver": "ana.morales",
+  "role": "ap-manager",
+  "method": "approval-page+passkey",
+  "nonce": "n-7c1e",
+  "approvedAt": "2026-12-12T09:20:00Z",
+  "expiresAt": "2026-12-12T21:20:00Z"
+ },
+ "expired": {
+  "approver": "ana.morales",
+  "role": "ap-manager",
+  "method": "approval-page+passkey",
+  "nonce": "n-91aa",
+  "approvedAt": "2026-12-10T08:00:00Z",
+  "expiresAt": "2026-12-10T20:00:00Z"
+ },
+ "replayed": {
+  "approver": "ana.morales",
+  "role": "ap-manager",
+  "method": "approval-page+passkey",
+  "nonce": "n-7c1e",
+  "approvedAt": "2026-12-12T09:20:00Z",
+  "expiresAt": "2026-12-12T21:20:00Z"
+ },
+ "now": "2026-12-12T10:00:00Z"
+}

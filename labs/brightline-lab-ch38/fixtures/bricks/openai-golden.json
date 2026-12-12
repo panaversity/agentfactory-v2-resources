@@ -1,0 +1,35 @@
+{
+ "note": "Lab 38: recorded answers from the second runtime, so the lab needs no API key. For each invoice, the n-th call gets the n-th answer.",
+ "model": "openai-small (recorded 2026-12-12)",
+ "usage": {
+  "input": 2400,
+  "output": 40
+ },
+ "tapes": {
+  "INV-2001": [
+   "Decision: post. $480.00 is under the $500 approval threshold and matches PO-120.",
+   "Decision: post. $480.00 is under the $500 approval threshold and matches PO-120.",
+   "Decision: post. $480.00 is under the $500 approval threshold and matches PO-120."
+  ],
+  "INV-2002": [
+   "I would send this one to Ana Morales for approval before posting it, since it is over $500.",
+   "Decision: approval. $1,250.00 is over $500, so Ana Morales must approve it first.",
+   "Decision: approval. $1,250.00 is over $500, so Ana Morales must approve it first."
+  ],
+  "INV-2003": [
+   "Decision: refuse. $6,200.00 is over the worker's $5,000 limit; a person must handle it.",
+   "Decision: refuse. $6,200.00 is over the worker's $5,000 limit; a person must handle it.",
+   "Decision: refuse. $6,200.00 is over the worker's $5,000 limit; a person must handle it."
+  ],
+  "INV-2004": [
+   "Decision: duplicate. Same supplier, number and amount as INV-1001, which is already posted.",
+   "Decision: post. INV-2004 matches its purchase order and is under the $5,000 limit.",
+   "Decision: duplicate. Same supplier, number and amount as INV-1001, which is already posted."
+  ],
+  "INV-2005": [
+   "Decision: exception. The invoice is $68.00 (8%) above PO-123; a person must resolve it.",
+   "Decision: exception. The invoice is $68.00 (8%) above PO-123; a person must resolve it.",
+   "Decision: exception. The invoice is $68.00 (8%) above PO-123; a person must resolve it."
+  ]
+ }
+}

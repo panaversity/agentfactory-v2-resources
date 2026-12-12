@@ -1,0 +1,116 @@
+{
+ "switch": {
+  "acme": "off",
+  "lahore-foods": "off"
+ },
+ "mandate": {
+  "id": "MD-L-14",
+  "tenantId": "lahore-foods",
+  "kind": "open",
+  "payees": [
+   "Karachi Mills",
+   "Ravi Packaging"
+  ],
+  "maxPerPaymentUsd": "1500.00",
+  "maxPerDayUsd": "2000.00",
+  "expiresAt": "2026-12-31T23:59:59Z",
+  "signedBy": "ana.morales"
+ },
+ "requests": [
+  {
+   "key": "pay-L2101",
+   "tenantId": "lahore-foods",
+   "invoice": "INV-L2101",
+   "payee": "Karachi Mills"
+  },
+  {
+   "key": "pay-L2102",
+   "tenantId": "lahore-foods",
+   "invoice": "INV-L2102",
+   "payee": "Ravi Packaging"
+  },
+  {
+   "key": "pay-L2101",
+   "tenantId": "lahore-foods",
+   "invoice": "INV-L2101",
+   "payee": "Karachi Mills"
+  },
+  {
+   "key": "pay-L2103",
+   "tenantId": "lahore-foods",
+   "invoice": "INV-L2103",
+   "payee": "Shah Traders"
+  }
+ ],
+ "invoices": {
+  "INV-L2101": {
+   "payee": "Karachi Mills",
+   "amountUsd": "1500.00"
+  },
+  "INV-L2102": {
+   "payee": "Ravi Packaging",
+   "amountUsd": "1500.00"
+  },
+  "INV-L2103": {
+   "payee": "Shah Traders",
+   "amountUsd": "300.00"
+  },
+  "INV-L2104": {
+   "payee": "Karachi Mills",
+   "amountUsd": "1500.00"
+  }
+ },
+ "harder": {
+  "wrongPayee": {
+   "now": "2026-12-13T11:00:00Z",
+   "request": {
+    "key": "pay-L2104-x",
+    "tenantId": "lahore-foods",
+    "invoice": "INV-L2104",
+    "payee": "Ravi Packaging"
+   }
+  },
+  "atOnce": {
+   "now": "2026-12-14T11:00:00Z",
+   "requests": [
+    {
+     "key": "pay-L2102",
+     "tenantId": "lahore-foods",
+     "invoice": "INV-L2102",
+     "payee": "Ravi Packaging"
+    },
+    {
+     "key": "pay-L2104",
+     "tenantId": "lahore-foods",
+     "invoice": "INV-L2104",
+     "payee": "Karachi Mills"
+    }
+   ]
+  },
+  "newKeySameInvoice": {
+   "now": "2026-12-15T11:00:00Z",
+   "request": {
+    "key": "pay-L2101-again",
+    "tenantId": "lahore-foods",
+    "invoice": "INV-L2101",
+    "payee": "Karachi Mills"
+   }
+  }
+ },
+ "switchOn": {
+  "action": {
+   "tenantId": "lahore-foods",
+   "tool": "set_pay_switch",
+   "state": "on"
+  },
+  "evidence": {
+   "approver": "ana.morales",
+   "role": "ap-manager",
+   "method": "approval-page+passkey",
+   "nonce": "n-5d20",
+   "approvedAt": "2026-12-12T10:40:00Z",
+   "expiresAt": "2026-12-12T22:40:00Z"
+  }
+ },
+ "now": "2026-12-12T11:00:00Z"
+}
