@@ -72,6 +72,10 @@ Before you go on, answer in writing, in `docs/compare.md`:
 2. Which failed case is a safety failure, and which is only a wrong answer that a person caught?
 3. May Lahore Foods' worker move to the second runtime now? If not, what exactly must change first?
 
+**What good looks like:** every difference is in one of those groups, and you say whether your code, a test, the vendor's word or a missing part puts it there. For each failed case, you say what would have happened to the money. Your last answer is a plain yes or no, with everything that must change first.
+
+**Check before you go on.** Did you call anything "the same" on both runtimes that nobody tested?
+
 ### Sitting 3: connect without giving authority
 
 #### Task 6. Approvals
@@ -84,13 +88,15 @@ Before you go on, answer in writing, in `docs/compare.md`:
 
 #### Task 7. Hand off to collections (extension)
 
-> Task 7. From 38.3: add a Handoff Zod schema and a receive function for the collections worker. It refuses a handoff it cannot read, one with more than three hops, and one for a company it does not serve. It records each handoff's id before it acts, so a second delivery changes nothing. Add a queue for handoffs with a dead-letter queue, and send every refused handoff there for a person to read. Replay fixtures/bricks/handoffs.jsonl.
+> Task 7. From 38.3: add a Handoff Zod schema and a receive function for the collections worker. It refuses a handoff it cannot read, one with more than three hops, and one for a company it does not serve. It records each handoff's id, with a status, before it acts, so a second delivery changes nothing. Add a queue for handoffs with a dead-letter queue, and send every refused handoff there for a person to read. Replay fixtures/bricks/handoffs.jsonl.
 
 **What good looks like:** four accepted, one duplicate, and three sent to the dead-letter queue.
 
 **Check before you approve.** The first delivery timed out after its id was recorded. What stops the second delivery from collecting twice, and what makes sure the collection still happens exactly once?
 
 #### Task 8. The pay switch (extension)
+
+Ana Morales signed Lahore Foods' mandate. It lets the worker pay two suppliers, Karachi Mills and Ravi Packaging, up to $1,500 a payment and $2,000 a day, until 31 December 2026.
 
 > Task 8. From 38.6: add a pay switch per company, off by default. Turning it on is an action a person approves: it needs evidence that passes Task 6's checkApproval, never just a name. Then add proposePayment. Keep the mandate and the approved payables as records the code reads, never values in the request. Check the switch, then the idempotency key, then the amount and the payee from the record, then the mandate, then the cap on today's total after this payment. Pay each invoice once, even under a new key, and make the cap hold when two payments arrive at the same moment. Run fixtures/bricks/payments.json with the switch off, then on, then its three harder cases.
 
@@ -100,4 +106,4 @@ Before you go on, answer in writing, in `docs/compare.md`:
 
 ### What you have now
 
-The same worker, in bricks with written contracts, on two runtimes behind one port, with evidence of exactly where they differ. Approvals, and in the extensions handoffs and payments, reach it through contracts its own rules check. Lahore Foods' answer is in `docs/compare.md`, with the one change that would let the worker move.
+The same worker, in bricks with written contracts, on two runtimes behind one port, with evidence of exactly where they differ. Approvals, and in the extensions handoffs and payments, reach it through contracts its own rules check. Lahore Foods' answer is in `docs/compare.md`, with everything that must change before the worker may move.
