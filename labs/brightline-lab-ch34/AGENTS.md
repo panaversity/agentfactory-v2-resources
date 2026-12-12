@@ -21,6 +21,7 @@ Everything from Lab 33 (`npm test`, `golden`, `batch`, `dev`, `send`, `crash`, `
 - All of Lab 33's rules still hold: no API key, no secret in a file, ask the ledger, nothing at module scope, nothing waits by looping.
 - A Workflow instance ID uses only letters, digits, `-` and `_`. Never `:`. `startOnce` re-throws any error that is not "already exists".
 - Two `create` calls with one ID, at the same moment, can both return without an error. One Workflow runs, but `create` alone does not say who started it. So before a caller says "started", it claims the start in Postgres: one insert into `process_events` with the event ID `<processId>:claimed`, `on conflict do nothing returning`. Only the caller that gets a row back says "started".
+- A test that starts a Workflow waits for it before the test ends, for example with `reviewLink(processId)` from `tests/recon-helpers.ts`. A Workflow still working when the test file ends can fail the run, even when every test passed.
 - Every `step.do` returns plain, small data: IDs and totals, never whole records or class instances.
 - A conversation's own timers go through Lifecycle's jobs (`this.lifecycle.jobs.push` and `onJob`), never `ctx.storage.setAlarm`.
 - Every model call reserves from the coordinator first, including the model step inside the Workflow. The coordinator reads and writes its SQLite with no `await` in between.
