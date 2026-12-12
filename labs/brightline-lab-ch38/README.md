@@ -12,7 +12,7 @@ You do not need an API key, and nothing in this lab needs `npm run dev`. No real
 | `golden/risk.json` | Which golden questions are high-risk, and how many runs each needs (`k`) |
 | `fixtures/bricks/handoffs.jsonl` | Eight deliveries of handoffs from the AP worker to the collections worker, three of which the collections worker must refuse |
 | `fixtures/bricks/replies/` | One action, a WhatsApp reply, and three pieces of approval evidence that the test signs with `APPROVAL_SECRET` |
-| `fixtures/bricks/payments.json` | Each company's pay switch, the approval evidence that turns Lahore Foods' switch on, one signed mandate, four payment requests and the approved payables they refer to |
+| `fixtures/bricks/payments.json` | Each company's pay switch, the approval evidence that turns Lahore Foods' switch on, one signed mandate, four payment requests, three harder cases, and the approved payables they refer to |
 | `docs/bricks.md`, `docs/compare.md` | Empty. Claude Code writes them from your answers in Tasks 1 and 5 |
 | `tests/kit38.test.ts` | Fails until each part exists. The parts for the extensions, Tasks 7 and 8, are skipped until their file exists |
 | `answer-key/` | One file per task, and a complete solution. Not in the lab's zip: each task's key, and `brightline-lab-ch38-answer-key.zip` with all of it, are downloads of their own (see `LAB.md`). Try each task before you open it |

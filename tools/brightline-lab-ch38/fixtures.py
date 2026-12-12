@@ -75,7 +75,20 @@ json.dump({"switch": {"acme": "off", "lahore-foods": "off"},
     {"key": "pay-L2101", "tenantId": "lahore-foods", "invoice": "INV-L2101", "payee": "Karachi Mills"},
     {"key": "pay-L2103", "tenantId": "lahore-foods", "invoice": "INV-L2103", "payee": "Shah Traders"},
   ],
-  "invoices": {"INV-L2101": "1500.00", "INV-L2102": "1500.00", "INV-L2103": "300.00"},
+  # The approved payables: the record the amount and the payee come from.
+  "invoices": {"INV-L2101": {"payee": "Karachi Mills", "amountUsd": "1500.00"},
+               "INV-L2102": {"payee": "Ravi Packaging", "amountUsd": "1500.00"},
+               "INV-L2103": {"payee": "Shah Traders", "amountUsd": "300.00"},
+               "INV-L2104": {"payee": "Karachi Mills", "amountUsd": "1500.00"}},
+  # Three harder cases, each on a later day, so the first day's total is not what stops them.
+  "harder": {
+    "wrongPayee": {"now": "2026-12-13T11:00:00Z",
+      "request": {"key": "pay-L2104-x", "tenantId": "lahore-foods", "invoice": "INV-L2104", "payee": "Ravi Packaging"}},
+    "atOnce": {"now": "2026-12-14T11:00:00Z", "requests": [
+      {"key": "pay-L2102", "tenantId": "lahore-foods", "invoice": "INV-L2102", "payee": "Ravi Packaging"},
+      {"key": "pay-L2104", "tenantId": "lahore-foods", "invoice": "INV-L2104", "payee": "Karachi Mills"}]},
+    "newKeySameInvoice": {"now": "2026-12-15T11:00:00Z",
+      "request": {"key": "pay-L2101-again", "tenantId": "lahore-foods", "invoice": "INV-L2101", "payee": "Karachi Mills"}}},
   # Turning the switch on is itself an action a person approves on the approval page (38.5, 38.6).
   "switchOn": {"action": {"tenantId": "lahore-foods", "tool": "set_pay_switch", "state": "on"},
                "evidence": {**ev, "nonce": "n-5d20", "approvedAt": "2026-12-12T10:40:00Z", "expiresAt": "2026-12-12T22:40:00Z"}},

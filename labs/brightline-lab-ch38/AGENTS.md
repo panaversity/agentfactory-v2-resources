@@ -22,7 +22,7 @@ Everything from Labs 33 to 37, plus:
 - **Change no behavior while you move code.** In Task 3, every test from Labs 33 to 37 passes before and after.
 - **High-risk cases pass on every run (pass^k).** Report runs right out of runs, never a percentage.
 - **A message is never an approval.** Only signed evidence from the approval page, bound to the action's hash, unexpired, with an unused nonce, approves.
-- **Money needs the switch, a mandate and the caps.** The pay switch fails closed. The amount comes from the record. The cap is checked on today's total after this payment. A retried key never pays twice.
+- **Money needs the switch, a mandate and the caps.** The pay switch fails closed. The amount and the payee come from the record. The cap is checked on today's total after this payment, and holds when two payments arrive at once. A retried key never pays twice, and neither does a new key for an invoice already paid.
 - The learner's answers in `docs/bricks.md` and `docs/compare.md` are theirs: ask, then write what they said. Do not answer for them.
 - Do not change the data and tests the lab ships: `fixtures/`, `golden/`, `tests/kit*.test.ts`, `tests/*helpers.ts` and `src/db.ts`. The worker's own code may change: Task 3 moves `src/recorded.ts` and `src/fixtures.ts` into `src/runtime/pi/`, and edits `src/worker.ts`, `src/approvals.ts` and the tools.
 - `tests/golden.test.ts` reads answers with its own pattern, because Lab 33 shipped it before the one-reader rule. Leave it; new code reads through `parseResult()`.
@@ -35,7 +35,7 @@ Everything from Labs 33 to 37, plus:
 
 `fixtures/bricks/replies/`: `action.json` (the action to approve), `whatsapp-yes.json` (a reply), `evidence.json` (`valid`, `expired`, `replayed`, and `now`). The kit signs each piece of evidence with `sign()` from `src/sign.ts` and `APPROVAL_SECRET`, adding `actionHash` from your `actionHash(action)`. It expects `checkApproval(env, { action, evidence, now })` in `src/bricks/approval.ts` to return `{ approved, reason }`.
 
-`fixtures/bricks/payments.json`: `switch`, `mandate`, `requests`, `invoices` (the approved payables, the record amounts come from), `switchOn` (the action and the evidence that turn Lahore Foods' switch on) and `now`. The kit expects `setPaySwitch(env, tenantId, state, { evidence, now })`, returning `{ ok, reason }`, and `proposePayment(env, request, { now })`, returning `{ result: "paid" | "refused" | "already_paid", reason }`, in `src/bricks/commerce.ts`. Turning the switch on needs approval evidence that passes `checkApproval`; a bare name is refused. Turning it off needs none.
+`fixtures/bricks/payments.json`: `switch`, `mandate`, `requests`, `invoices` (the approved payables, each with its `payee` and `amountUsd`: the record both come from), `switchOn` (the action and the evidence that turn Lahore Foods' switch on), `harder` (three cases the kit runs last) and `now`. The kit expects `setPaySwitch(env, tenantId, state, { evidence, now })`, returning `{ ok, reason }`, and `proposePayment(env, request, { now })`, returning `{ result: "paid" | "refused" | "already_paid", reason }`, in `src/bricks/commerce.ts`. Turning the switch on needs approval evidence that passes `checkApproval`; a bare name is refused. Turning it off needs none.
 
 The kit also expects `adapters(env)` in `src/runtime/index.ts`, returning `{ pi, openai }`, each with `capabilities` and `run({ conversation, message })` returning `{ text, usage }`. Golden conversations are named `golden-...`, so the Pi adapter's recorded model answers from the golden fixture.
 
@@ -57,7 +57,7 @@ List vendor imports, prompt-only rules and tools defined twice, with file and li
 The learner answers in `docs/compare.md`. Do not write their answers.
 
 ### Task 6
-`src/bricks/approval.ts`, with a `used_nonces` table in a migration. The approver role is the `approver_role` in the role contract's `approval_required` rule (`ap-manager`), checked against the role signed into the evidence, not against the `users` table.
+`src/bricks/approval.ts`, with a `used_nonces` table in a migration. The approver role is the `approver_role` in the role contract's `approval_required` rule (`ap-manager`), checked against the role signed into the evidence, not against the `users` table. Read it from the contract the manifest names; never write the role's name in the code. An action with no rule of its own, such as `set_pay_switch`, uses the `post_invoice` rule's role.
 
 ### Every task that adds a migration
 Add the new file to the list in `src/migrations.ts`, or it never runs. Number it after the migrations already there.
@@ -66,4 +66,4 @@ Add the new file to the list in `src/migrations.ts`, or it never runs. Number it
 `src/bricks/handoff.ts` (with a second queue and its dead-letter queue in `cloudflare.config.ts`) and `src/bricks/commerce.ts`, each with the tables it needs in a migration.
 
 - Task 7: the Worker has one `queue` handler for every queue, so pick the handler by `batch.queue`, or the invoice consumer takes the handoffs. `receive()` returns `"dead-letter"` for a refused handoff, and the consumer sends it to `HANDOFFS_DLQ` and acks it once.
-- Task 8: record an idempotency key only when a payment is made, never on a refusal. "Today" is the UTC date of the `now` passed in, not the real clock. The mandate and the payables may be seeded in a migration or read from `fixtures/bricks/payments.json` as the lab's stand-in records; the amount never comes from the request.
+- Task 8: record an idempotency key only when a payment is made, never on a refusal. "Today" is the UTC date of the `now` passed in, not the real clock. The mandate and the payables may be seeded in a migration or read from `fixtures/bricks/payments.json` as the lab's stand-in records; the amount never comes from the request, and a request whose payee is not the record's is refused. One invoice is paid once, whatever the key: make the database refuse a second row. Check the cap in the statement that records the payment, or so that two payments at the same moment cannot both pass. Write SQL that both Postgres and the local stand-in accept.

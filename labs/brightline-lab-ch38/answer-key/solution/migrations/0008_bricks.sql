@@ -10,6 +10,8 @@ create table if not exists handoffs (id text primary key, tenant_id text not nul
 create table if not exists used_nonces (nonce text primary key, approver text not null, used_at timestamp default current_timestamp);
 
 -- Lab 38, Task 8: the pay switch per company (off unless a person approved turning it on) and every payment, by its idempotency key.
+-- An invoice is paid once. day_seq numbers a company's payments in a day, so two at the same moment cannot both take the next number.
 create table if not exists pay_switch (tenant_id text primary key, state text not null, set_by text not null, set_at timestamp default current_timestamp);
 create table if not exists payments (key text primary key, tenant_id text not null, invoice text not null, payee text not null,
-  amount text not null, day text not null, status text not null, mandate_id text not null);
+  amount_cents integer not null, day text not null, day_seq integer not null, status text not null, mandate_id text not null,
+  unique (tenant_id, invoice), unique (tenant_id, day, day_seq));

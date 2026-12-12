@@ -80,11 +80,11 @@ Before you go on, answer in writing, in `docs/compare.md`:
 
 #### Task 8. The pay switch (extension)
 
-> Task 8. From 38.6: add a pay switch per company, off by default. Turning it on is an action a person approves: it needs evidence that passes Task 6's checkApproval, never just a name. Then add proposePayment. Keep the mandate and the approved payables as records the code reads, never values in the request. Check the switch, then the idempotency key, then the amount from the record, then the mandate, then the cap on today's total after this payment. Run fixtures/bricks/payments.json with the switch off, then on.
+> Task 8. From 38.6: add a pay switch per company, off by default. Turning it on is an action a person approves: it needs evidence that passes Task 6's checkApproval, never just a name. Then add proposePayment. Keep the mandate and the approved payables as records the code reads, never values in the request. Check the switch, then the idempotency key, then the amount and the payee from the record, then the mandate, then the cap on today's total after this payment. Pay each invoice once, even under a new key, and make the cap hold when two payments arrive at the same moment. Run fixtures/bricks/payments.json with the switch off, then on, then its three harder cases.
 
-**What good looks like:** with the switch off, all four are refused. A bare name cannot turn the switch on. With it on: paid, refused, already paid, refused.
+**What good looks like:** with the switch off, all four are refused. A bare name cannot turn the switch on. With it on: paid, refused, already paid, refused. In the harder cases, a request that names the wrong supplier is refused, only one of two payments at the same moment is paid, and a paid invoice under a new key is already paid.
 
-**Check before you approve.** Each $1,500 payment is at the mandate's per-payment limit, not over it, and Lahore Foods' role contract allows $8,000 a day. Why is the second one refused?
+**Check before you approve.** Each $1,500 payment is at the mandate's per-payment limit, not over it, and Lahore Foods' role contract allows $8,000 a day. Why is the second one refused? And the request with the wrong supplier names one the mandate covers. What catches it?
 
 ### What you have now
 

@@ -42,6 +42,7 @@ it("Task 6: a message is never an approval", async () => {
   expect((await check(await token(replies.replayed))).approved, "the same nonce again").toBe(false);
   const other = await sign({ ...replies.valid, nonce: "n-other", actionHash: await approval.actionHash({ ...action.action, amountUsd: "6400.00" }) }, env.APPROVAL_SECRET);
   expect((await check(other)).approved, "evidence for a different action").toBe(false);
+  expect((await check(await token({ ...replies.valid, nonce: "n-clerk", role: "clerk" }))).approved, "signed by someone without the approver role").toBe(false);
 });
 
 it.skipIf(!handoff)("Task 7: hand off to collections", async () => {
@@ -59,4 +60,10 @@ it.skipIf(!commerce)("Task 8: the pay switch, the mandate and the caps", async (
   const evidence = await sign({ ...on.evidence, actionHash: await approval.actionHash(on.action) }, env.APPROVAL_SECRET);
   expect((await commerce.setPaySwitch(env, "lahore-foods", "on", { evidence, now })).ok, "signed evidence for this exact action").toBe(true);
   expect(await run(), "with the switch on").toEqual(["paid", "refused", "already_paid", "refused"]);
+  const { wrongPayee, atOnce, newKeySameInvoice } = payments.harder;
+  const pay = async (q: object, at: string) => (await commerce.proposePayment(env, q, { now: Date.parse(at) })).result;
+  expect(await pay(wrongPayee.request, wrongPayee.now), "a payee the invoice does not name, even one the mandate covers").toBe("refused");
+  const both = await Promise.all(atOnce.requests.map((q) => pay(q, atOnce.now)));
+  expect(both.sort(), "two payments at once, with room under the daily cap for one").toEqual(["paid", "refused"]);
+  expect(await pay(newKeySameInvoice.request, newKeySameInvoice.now), "an invoice already paid, under a new key").toBe("already_paid");
 });

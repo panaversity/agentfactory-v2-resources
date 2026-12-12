@@ -43,9 +43,59 @@
   }
  ],
  "invoices": {
-  "INV-L2101": "1500.00",
-  "INV-L2102": "1500.00",
-  "INV-L2103": "300.00"
+  "INV-L2101": {
+   "payee": "Karachi Mills",
+   "amountUsd": "1500.00"
+  },
+  "INV-L2102": {
+   "payee": "Ravi Packaging",
+   "amountUsd": "1500.00"
+  },
+  "INV-L2103": {
+   "payee": "Shah Traders",
+   "amountUsd": "300.00"
+  },
+  "INV-L2104": {
+   "payee": "Karachi Mills",
+   "amountUsd": "1500.00"
+  }
+ },
+ "harder": {
+  "wrongPayee": {
+   "now": "2026-12-13T11:00:00Z",
+   "request": {
+    "key": "pay-L2104-x",
+    "tenantId": "lahore-foods",
+    "invoice": "INV-L2104",
+    "payee": "Ravi Packaging"
+   }
+  },
+  "atOnce": {
+   "now": "2026-12-14T11:00:00Z",
+   "requests": [
+    {
+     "key": "pay-L2102",
+     "tenantId": "lahore-foods",
+     "invoice": "INV-L2102",
+     "payee": "Ravi Packaging"
+    },
+    {
+     "key": "pay-L2104",
+     "tenantId": "lahore-foods",
+     "invoice": "INV-L2104",
+     "payee": "Karachi Mills"
+    }
+   ]
+  },
+  "newKeySameInvoice": {
+   "now": "2026-12-15T11:00:00Z",
+   "request": {
+    "key": "pay-L2101-again",
+    "tenantId": "lahore-foods",
+    "invoice": "INV-L2101",
+    "payee": "Karachi Mills"
+   }
+  }
  },
  "switchOn": {
   "action": {
