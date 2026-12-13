@@ -1,0 +1,35 @@
+# The suite on a second AI vendor (Lab 24, Task 7), with Promptfoo. Practice: the developer exam does not examine it.
+#
+#   npx promptfoo eval -c ports/openai/promptfooconfig.yaml        from brightline-ap/, on replay, with no key
+#   BRIGHTLINE_LIVE=1 npx promptfoo eval -c ports/openai/promptfooconfig.yaml   the live step: it asks first
+#
+# What moved here unchanged: data/golden/cases.yaml and data/golden/labels.csv (tests.mjs reads them), and
+# prompts/judge-rubric.md. The checks by code are the suite's own functions (checks.mjs calls src/eval/run.ts),
+# so the two tools cannot give different marks by code.
+#
+# TODO(run): tests/fixtures/openai/ holds no recorded answer yet, so the replay stops and says so.
+# TODO(editor): Promptfoo is not a pinned package of this repository yet. Pin a version before the lab ships.
+description: "Brightline's golden set on the worker's OpenAI version"
+
+prompts:
+  - "{{input}}"
+
+providers:
+  # On replay: the recorded answers in tests/fixtures/openai/. Live: the worker's OpenAI version,
+  # src/sdk/openai-agent.ts, for a question, and one Responses API call for an invoice.
+  - id: file://answer-provider.mjs
+    label: the worker's OpenAI version
+
+defaultTest:
+  options:
+    # The judge. Its model is named here, and it is a different model from the one that answers.
+    # With no model named, Promptfoo picks one from the keys it finds, and it can pick the model under test.
+    provider:
+      id: file://judge-provider.mjs
+      config:
+        # TODO(editor): name an OpenAI model that is not the worker's (src/sdk/config.json, models.openai).
+        model: REPLACE-WITH-AN-OPENAI-JUDGE-MODEL
+
+# One test for each case, made from the golden set: the checks by code for all of them, and for a question
+# the judge as well, with `llm-rubric` and the rubric unchanged.
+tests: file://tests.mjs

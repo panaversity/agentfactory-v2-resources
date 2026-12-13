@@ -1,0 +1,9 @@
+{
+  "recorded": false,
+  "name": "openai-month-end",
+  "sdk": "openai-agents 0.24.0",
+  "model": null,
+  "recorded_on": null,
+  "fixtures": ["manager-as-tools.json", "one-handoff.json", "past-the-limit.json"],
+  "note": "TODO(run): not recorded yet. The answers of three runs of the month-end orchestrator on the OpenAI Agents SDK go here."
+}

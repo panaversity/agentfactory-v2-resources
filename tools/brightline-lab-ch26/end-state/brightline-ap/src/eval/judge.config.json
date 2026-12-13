@@ -1,0 +1,6 @@
+{
+  "_read_me": "The judge's settings (Lab 24, Task 3). The judge is a different model from the one that wrote the answers: the suite fails at start if this model is the worker's (src/sdk/config.json, models.claude) or is not set.",
+  "_todo": "TODO(editor): the judge's model is not decided (the facts file, O24.8). This one is a proposal.",
+  "model": "claude-opus-5-5",
+  "max_tokens": 400
+}

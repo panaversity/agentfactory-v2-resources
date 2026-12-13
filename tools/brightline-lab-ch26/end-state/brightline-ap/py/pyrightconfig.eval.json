@@ -1,0 +1,6 @@
+{
+  "include": ["brightline_ap/eval", "brightline_ap/extract", "tests/test_eval.py", "tests/test_output.py"],
+  "typeCheckingMode": "standard",
+  "venvPath": ".",
+  "venv": ".venv"
+}

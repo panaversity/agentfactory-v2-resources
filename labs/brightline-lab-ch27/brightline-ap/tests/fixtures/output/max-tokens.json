@@ -1,0 +1,7 @@
+{
+  "recorded": false,
+  "scripted": false,
+  "note": "TODO(run): not recorded yet. The place for a response whose stop_reason is max_tokens and whose text still parses as whole JSON with every field.",
+  "invoice": null,
+  "response": null
+}

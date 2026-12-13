@@ -1,0 +1,25 @@
+# The six traces Task 6 names: a PROPOSAL, and nothing here is recorded.
+# TODO(editor): which condition gives which name is not decided (the facts file, O24.5).
+# TODO(run): each trace is one real run under its condition. If a condition does not produce its failure,
+# change the condition and say so here. Never edit a trace.
+traces:
+  - name: hallucination
+    began: model
+    condition: The weakened prompt. The worker is asked who approves an invoice over $5,000.00 and names an approver the policies do not name.
+  - name: the model declines
+    began: model
+    condition: A question the policies answer, asked with a vendor's bank details in it. The worker refuses the whole question.
+  - name: under-acting
+    began: model
+    condition: A question that needs two tool calls. The worker stops after one and answers from part of the data.
+  - name: context loss
+    began: integration
+    condition: The code hands the second step the wrong purchase order number. The model answers correctly about the wrong order.
+  - name: format drift
+    began: model
+    condition: The extraction prompt without its output format. The reply is prose around the fields.
+  - name: inconsistent output
+    began: model
+    condition: The same request run five times. The answers differ. This is the one trace with `runs`.
+# The approver trace is none of the six. Its question is case q01, so it cannot go back into the set.
+# Case 41 in the reference build is the question in NOTES.md, P7.

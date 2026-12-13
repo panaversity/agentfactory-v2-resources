@@ -1,0 +1,20 @@
+node_modules/
+.venv/
+.venv-workers/
+python_modules/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env
+__pycache__/
+*.pyc
+.secrets/
+exports/
+# The agent loop's trace (npm run ask -- --trace). Task 10 keeps a copy in ports/.
+trace.jsonl
+# Lab 22's flag_invoice writes out/flags.jsonl.
+out/
+# Lab 26: the memory handler's folders, one for each person and company. A run's progress file is never committed.
+data/memory/
+# Lab 26: a live session's trace, until you choose to keep it under another name.
+traces/month-end-live.jsonl

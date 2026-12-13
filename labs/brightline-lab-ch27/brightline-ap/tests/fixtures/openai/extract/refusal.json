@@ -1,0 +1,21 @@
+{
+  "recorded": false,
+  "scripted": true,
+  "note": "SCRIPTED, NOT RECORDED. Written by hand from the documented shape of a decline on the Responses API: an output message whose content holds a refusal item. The ids, the model and the refusal's words are made up. No model sent this.",
+  "response": {
+    "id": "resp_scripted_refusal_0001",
+    "object": "response",
+    "status": "completed",
+    "model": "gpt-6-luna",
+    "incomplete_details": null,
+    "output": [
+      {
+        "id": "msg_scripted_0001",
+        "type": "message",
+        "role": "assistant",
+        "status": "completed",
+        "content": [{ "type": "refusal", "refusal": "I'm sorry, I can't help with that." }]
+      }
+    ]
+  }
+}

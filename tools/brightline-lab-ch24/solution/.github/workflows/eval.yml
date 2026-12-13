@@ -1,0 +1,60 @@
+name: eval
+# The suite as a gate on every pull request (Lab 24, Task 5; 24.3 and 24.4).
+#
+# Two jobs, and both are required checks. Neither calls a model, and neither holds a key: 23.13's workload
+# identity rule accepts only the main branch, so a pull request gets no credential here. The live run is made
+# by the builder, with `npm run eval -- --live`, which stores the answers and the judge's verdicts in
+# eval/runs/<commit>/. That folder is committed with the pull request, and the second job replays it.
+#
+#   replay       on every pull request: the suite on the recorded answers, failing below the threshold
+#   stored-run   only when a pull request changes the worker's prompt, the model setting, or the golden set's
+#                cases or labels: the suite on the stored run of the last commit that changed one of them.
+#                It is red while an answer the judge flagged has no mark from Ana for that commit.
+#
+# A change to data/golden/marks.csv alone starts no live run: the stored-run job replays the answers of the
+# commit her mark names. For a pull request that changes none of the watched files, the stored-run job has
+# nothing to do and passes, so it can be a required check on every pull request.
+#
+# Branch setting to turn on: Settings, Branches, the rule for main, "Require status checks to pass before
+# merging", with the checks "eval / replay" and "eval / stored-run".
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm run test:eval
+      - name: The suite on replay, with no key
+        run: npm run eval
+  stored-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Does this pull request change the prompt, the model setting, the cases or the labels?
+        id: watched
+        run: |
+          base="origin/${{ github.base_ref }}"
+          watched="prompts/ap-worker.v*.md prompts/ap-worker.hosted.md agents/ap-worker.md prompts/extract-invoice.v*.md src/sdk/config.json data/golden/cases.yaml data/golden/labels.csv"
+          # shellcheck disable=SC2086
+          commit=$(git log -1 --format=%h --abbrev=7 "$base..HEAD" -- $watched)
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          if [ -z "$commit" ]; then echo "No watched file changed: nothing to run."; fi
+      - if: steps.watched.outputs.commit != ''
+        run: npm ci
+      - name: The suite on the stored run of that commit
+        if: steps.watched.outputs.commit != ''
+        run: |
+          run="eval/runs/${{ steps.watched.outputs.commit }}"
+          if [ ! -f "$run/manifest.json" ]; then
+            echo "::error::No stored run for commit ${{ steps.watched.outputs.commit }}. Run 'npm run eval -- --live' at that commit, and commit $run."
+            exit 1
+          fi
+          npm run eval -- --run "$run"
