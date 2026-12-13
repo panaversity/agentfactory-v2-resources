@@ -15,7 +15,8 @@ export type ReconcileParams = {
 /** The stable process ID: letters, digits and '-' only. A Workflow rejects ':'. */
 export const processIdFor = (client: string, month: string) => `recon-${client}-${month}`;
 
-/** Create the instance, or return the one that exists. Any other error is re-thrown. */
+/** Create the instance, or return the one that exists. Any other error is re-thrown.
+ *  `created` means only that create() did not fail: claimStart decides who started it. */
 export async function startOnce(binding: Workflow<ReconcileParams>, id: string, params: ReconcileParams) {
   try {
     const inst = await binding.create({ id, params });
@@ -25,6 +26,15 @@ export async function startOnce(binding: Workflow<ReconcileParams>, id: string, 
     const inst = await binding.get(id);
     return { created: false, id: inst.id };
   }
+}
+
+/** True for one caller only. Two create() calls with one ID, at the same moment, can both return
+ *  without an error. One Workflow runs, but both callers would say "started". Postgres accepts one claim. */
+export async function claimStart(env: Env, processId: string) {
+  const claimed = await db(env).query(
+    `insert into process_events (event_id, process_id, kind, body) values ($1, $2, 'claimed', $3)
+     on conflict (event_id) do nothing returning event_id`, [`${processId}:claimed`, processId, {}]);
+  return claimed.length === 1;
 }
 
 /** The consumer: each event is accepted once (primary key); the record changes only then. */

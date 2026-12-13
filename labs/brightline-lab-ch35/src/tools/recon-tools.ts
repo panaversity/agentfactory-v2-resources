@@ -1,7 +1,7 @@
 // Lab 34 answer key, Steps 3 and 4, and Task 8: the worker delegates, reports and reminds.
 import { obj, str } from "@earendil-works/pi-schema";
 import { CLIENTS } from "../contract";
-import { processIdFor, processRecord, startOnce } from "../process";
+import { claimStart, processIdFor, processRecord, startOnce } from "../process";
 
 const text = (t: string) => ({ output: [{ type: "text", text: t }] });
 
@@ -30,7 +30,8 @@ export function reconTools(d: ReconDeps): any[] {
       await d.crashAt("after-create");                         // npm run crash -- after-create
       d.assign(processId, client, month);                      // assignment + outbox row, one transaction
       await d.flushOutbox();
-      return text(r.created ? `started ${processId}` : `${processId} is already running; I did not start a second one`);
+      const first = r.created && await claimStart(d.env, processId); // two can create at once; one claims the start
+      return text(first ? `started ${processId}` : `${processId} is already running; I did not start a second one`);
     },
   };
 
