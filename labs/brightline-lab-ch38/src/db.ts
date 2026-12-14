@@ -9,6 +9,8 @@ import { MIGRATIONS } from "./migrations";
 
 export interface Db {
   query<T = any>(sql: string, params?: unknown[]): Promise<T[]>;
+  /** Lab 38: several statements in one transaction. All of them are saved, or none. */
+  transaction(steps: { sql: string; params?: unknown[] }[]): Promise<void>;
 }
 
 /** The database, as the worker (no role), or as a narrower role such as "dreaming" (Lab 36).
@@ -18,14 +20,23 @@ export function db(env: { DATABASE_URL?: string; RECORDS: DurableObjectNamespace
   const url = role ? env[`DATABASE_URL_${role.toUpperCase()}`] : env.DATABASE_URL;
   if (url) {
     const sql = neon(url);
-    return { query: (q, p = []) => sql.query(q, p as any[]) as any };
+    return {
+      query: (q, p = []) => sql.query(q, p as any[]) as any,
+      transaction: async (steps) => { await sql.transaction(steps.map((st) => sql.query(st.sql, (st.params ?? []) as any[]))); },
+    };
   }
   if (role && env.DATABASE_URL) throw new Error(`set DATABASE_URL_${role.toUpperCase()} for the ${role} role`);
   const stub = env.RECORDS.getByName("records");
-  if (!role) return { query: (q, p = []) => stub.query(q, p) as any };
+  if (!role) return {
+    query: (q, p = []) => stub.query(q, p) as any,
+    transaction: async (steps) => { const r = await stub.transaction(steps); if (r.error) throw new Error(r.error); },
+  };
   // A refusal comes back as a value and is thrown here, on the caller's side: an error thrown
   // inside a Durable Object call is also reported by the test runner as an unhandled rejection.
-  return { query: async (q, p = []) => { const r = await stub.queryAs(q, p, role); if (r.denied) throw new Error(r.denied); return r.rows as any; } };
+  return {
+    query: async (q, p = []) => { const r = await stub.queryAs(q, p, role); if (r.denied) throw new Error(r.denied); return r.rows as any; },
+    transaction: async () => { throw new Error(`the ${role} role may not run a transaction`); },
+  };
 }
 
 /** The local stand-in for Postgres, used when DATABASE_URL is not set. */
@@ -53,6 +64,11 @@ export class Records extends DurableObject {
   query(sql: string, params: unknown[] = []): any[] {
     const values = params.map((v) => (v !== null && typeof v === "object" ? JSON.stringify(v) : typeof v === "boolean" ? Number(v) : v));
     return this.ctx.storage.sql.exec(toSqlite(sql), ...values).toArray();
+  }
+  /** Several statements, all or nothing. A failure comes back as a value, for the same reason as queryAs. */
+  transaction(steps: { sql: string; params?: unknown[] }[]): { error?: string } {
+    try { this.ctx.storage.transactionSync(() => { for (const st of steps) this.query(st.sql, st.params ?? []); }); return {}; }
+    catch (e) { return { error: (e as Error).message }; }
   }
   /** A query as a narrower role: refused with the same message Postgres gives, "permission denied for table x". */
   queryAs(sql: string, params: unknown[], role: string): { rows?: any[]; denied?: string } {

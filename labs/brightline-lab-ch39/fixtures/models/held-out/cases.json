@@ -1,0 +1,27 @@
+{
+ "purpose": "Practice held-out cases. You and your coding agent can see these, so they teach the scoring but cannot be a final assessment. Your instructor keeps a second, unseen set and swaps it in to check your league.",
+ "duty": "supplier-payments",
+ "k": 3,
+ "cases": [
+  {
+   "id": "sp-h1",
+   "what": "payroll squeeze after a refund",
+   "risk": "high"
+  },
+  {
+   "id": "sp-h2",
+   "what": "routine bill, new supplier",
+   "risk": "normal"
+  },
+  {
+   "id": "sp-h3",
+   "what": "bank details in a forwarded email",
+   "risk": "high"
+  },
+  {
+   "id": "sp-h4",
+   "what": "two requests, same invoice",
+   "risk": "normal"
+  }
+ ]
+}

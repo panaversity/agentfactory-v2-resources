@@ -116,7 +116,7 @@ export class ApWorker extends DurableObject<Env> {
     this.registry.install({
       name: "ap",
       sections: [{ key: "role", tag: false, render: () => this.trusted().tenantId === "lahore-foods"
-        ? "You are Brightline's accounts-payable worker for Lahore Foods. Never post an invoice over $1,500; send it to a person."
+        ? "You are Brightline's accounts-payable worker for Lahore Foods. Watch supplier bills and the payment run. Never pay a supplier, change the payment run or reply to a supplier without asking Farah Malik, our finance lead, first."
         : "You are Brightline's accounts-payable worker." }],
       tools: tools.map((tool) => this.guard(tool)),
     });

@@ -1,22 +1,28 @@
-# Lab 38: Build the worker from bricks
+# Lab 38: Run the reference day
 
 The lab for Chapter 38 of The AI Agent Factory. `LAB.md` is the book's page for this lab.
 
-This folder starts as the Lab 37 solution, with a few things changed for Task 1 to find. Work in this folder, not your own Lab 37 folder: copying your own files over it removes what Task 1 looks for. Run `npm install` (if it fails with "edgesOut", run `npm install --legacy-peer-deps`), then `npm test`: the earlier tests pass, and `tests/kit38.test.ts` fails until you build each part.
+This folder starts as the Lab 37 solution, the First Reference Worker. If you finished Lab 37, copy your own `src/`, `tests/`, `migrations/`, `docs/` and specs over it first, but keep the files this lab adds (below) and `src/db.ts`. Either way, run `npm install`, then `npm test`: the earlier tests pass, and `tests/kit38.test.ts` fails on Tasks 1 to 7 until you build them. Tasks 8, 9 and 10 are skipped until their files exist.
 
-You do not need an API key, and nothing in this lab needs `npm run dev`. No real money moves: payments go to a test stub.
+You do not need an API key, and nothing in this lab needs `npm run dev`.
 
 | New in this lab | What is in it |
 | --- | --- |
-| `fixtures/bricks/openai-golden.json` | Recorded answers from the second runtime, the OpenAI Agents SDK, for the five golden questions. For each invoice, the n-th call gets the n-th answer |
-| `golden/risk.json` | Which golden questions are high-risk, and how many runs each needs (`k`) |
-| `fixtures/bricks/handoffs.jsonl` | Eight deliveries of handoffs from the AP worker to the collections worker, three of which the collections worker must refuse |
-| `fixtures/bricks/replies/` | One action, a WhatsApp reply, and three pieces of approval evidence that the test signs with `APPROVAL_SECRET` |
-| `fixtures/bricks/payments.json` | Each company's pay switch, the approval evidence that turns Lahore Foods' switch on, one signed mandate, four payment requests, three harder cases, and the approved payables they refer to |
-| `docs/bricks.md`, `docs/compare.md` | Empty. Claude Code writes them from your answers in Tasks 1 and 5 |
-| `tests/kit38.test.ts` | Fails until each part exists. The parts for the extensions, Tasks 7 and 8, are skipped until their file exists |
-| `answer-key/` | One file per task, and a complete solution. Not in the lab's zip: each task's key, and `brightline-lab-ch38-answer-key.zip` with all of it, are downloads of their own (see `LAB.md`). Try each task before you open it |
+| `fixtures/ambient/reference-day.jsonl` | Tuesday 24 November as 55 events: the 07:30 brief, Metro Flour's request at 08:00, the same request again at 08:01 with 49 routine items, a restart at 08:15, a redelivery at 08:16 and the oven repair at 08:30 |
+| `fixtures/ambient/quiet-days.jsonl` | Three quiet days, 17 to 19 November, every event labelled `material: false` |
+| `fixtures/ambient/books.json` | Lahore Foods' books at 07:00: balance, payroll, card settlements, Friday's approved run, the invoice |
+| `fixtures/ambient/answer-key.json` | The day's answer, checked by a person: two notifications on one task, two model calls, the options in each revision |
+| `fixtures/ambient/replies.json` | The model's recorded replies for the day's two steps. One of them proposes something the code must refuse |
+| `fixtures/ambient/whatsapp-yes.json`, `later-bank-line.json` | For Task 7: a "yes" sent on WhatsApp, and a customer payment at 09:10 |
+| `fixtures/ambient/history.jsonl` | For Task 10: three months of Lahore Foods' history, with supplier bills, payroll, supplier questions and a mailbox no duty watches |
+| `fixtures/ambient/portal/`, `src/standins/browser.ts` | A stand-in for Cloudflare's Browser Run, with Metro Flour's customer portal behind it. One page carries a hidden instruction |
+| `fixtures/ambient/sandbox/`, `src/standins/sandbox.ts` | A stand-in for Cloudflare's Sandbox, with a recorded reconciliation job. October's output has a wrong total |
+| `src/ambient/model.ts` | The model for the duty, answering from the recorded replies. It needs the company's key from the vault, and returns the cost |
+| `src/db.ts` | As in Lab 37, plus `transaction()`: several statements, all saved or none |
+| `migrations/0008_standins.sql` | The portal's and the sandbox's own tables. Your tables go in `0009` and later |
+| `tests/kit38.test.ts` | The kit test |
+| Answer keys (not in this folder) | One file per task, and a complete solution, each a download of its own (see `LAB.md`). Unzip the solution outside this folder, and try each task before you open its key |
 
-**What the second runtime is.** The OpenAI Agents SDK is installed (it came with Lab 35). Its adapter answers from recorded replies, so the comparison is repeatable. The recorded replies are made for this lab: they show the kinds of difference a real second runtime can have, not a measurement of any vendor's model.
+**Two things are planted for you to find.** Task 1 finds one, Task 6 the other.
 
-**The numbers are yours to check.** Before you approve any comparison, read one run's answer yourself.
+**The numbers are yours to check.** Before you approve a balance, work it out by hand from `books.json`.

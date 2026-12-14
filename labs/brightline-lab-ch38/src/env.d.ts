@@ -13,5 +13,9 @@ interface Env {
   WEBHOOK_SECRET: string;
   BASE_URL?: string;
   DATABASE_URL?: string;
+  // Lab 38: the vault. One secret per company and service, looked up at the moment of use.
+  KEY_LAHORE_FOODS_MODEL?: string;
+  KEY_LAHORE_FOODS_PORTAL?: string;
+  KEY_ACME_MODEL?: string;
 }
 declare module "*.sql" { const text: string; export default text; }

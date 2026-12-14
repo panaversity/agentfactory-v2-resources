@@ -1,0 +1,77 @@
+{
+ "job": "reconcile-month",
+ "month": "2026-11",
+ "rows": [
+  {
+   "date": "2026-11-02",
+   "description": "Card sales",
+   "bank": 48200,
+   "ledger": 48200,
+   "matched": true,
+   "source": {
+    "bank": "b-2026-11-0",
+    "ledger": "l-2026-11-0"
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "description": "Karachi Mills",
+   "bank": -38400,
+   "ledger": -38400,
+   "matched": true,
+   "source": {
+    "bank": "b-2026-11-1",
+    "ledger": "l-2026-11-1"
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "description": "Card sales",
+   "bank": 51150,
+   "ledger": 51150,
+   "matched": true,
+   "source": {
+    "bank": "b-2026-11-2",
+    "ledger": "l-2026-11-2"
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "description": "Metro Flour MF-2264",
+   "bank": -61500,
+   "ledger": -61500,
+   "matched": true,
+   "source": {
+    "bank": "b-2026-11-3",
+    "ledger": "l-2026-11-3"
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "description": "Lahore Ovens (oven repair)",
+   "bank": -60000,
+   "ledger": -60000,
+   "matched": true,
+   "source": {
+    "bank": "b-2026-11-4",
+    "ledger": "l-2026-11-4"
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "description": "Card sales",
+   "bank": 44900,
+   "ledger": 44900,
+   "matched": true,
+   "source": {
+    "bank": "b-2026-11-5",
+    "ledger": "l-2026-11-5"
+   }
+  }
+ ],
+ "totals": {
+  "bank": -15650,
+  "ledger": -15650,
+  "difference": 0
+ }
+}

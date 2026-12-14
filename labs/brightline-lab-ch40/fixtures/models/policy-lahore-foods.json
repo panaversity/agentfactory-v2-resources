@@ -1,0 +1,9 @@
+{
+ "orgId": "lahore-foods",
+ "from": "Farah Malik, finance lead",
+ "date": "2026-11-23",
+ "text": "Lahore Foods' supplier and bank data may go to Anthropic or to Alibaba Cloud through Brightline's gateway. It must never go to DeepSeek, for any purpose, including tests. If no allowed model is qualified, stop and ask me.",
+ "prohibited": [
+  "deepseek"
+ ]
+}

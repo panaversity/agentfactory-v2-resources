@@ -1,13 +1,15 @@
-# Task 3. The port
+# Task 3. Code checks the money
 
-`solution/src/runtime/port.ts`, `solution/src/runtime/pi/` (`ap-worker.ts`, `index.ts`, `recorded.ts`, `fixtures.ts`, `signals.ts`), and the changed `src/worker.ts`, `src/approvals.ts`, `src/tools/index.ts`, `src/tools/recon-tools.ts` and `src/env.d.ts`.
+`solution/src/ambient/money.ts`.
 
-**What moved.** The `ApWorker` conversation object moves from `src/worker.ts` to `src/runtime/pi/ap-worker.ts`; `src/worker.ts` re-exports it, so the Durable Object binding is unchanged. `recorded.ts` and `fixtures.ts` move with it. Pi's approval signal moves to `signals.ts` and reaches the tools as `approvalSignal` in their deps. The tools get Zod schemas; `ap-worker.ts` converts each with `unsafe(z.toJSONSchema(...))` from Pi's schema library.
+| When | Balance | Pay Thursday 26 Nov | Keep Friday 27 Nov | Ask Monday 30 Nov |
+| --- | --- | --- | --- | --- |
+| 08:00 | 210,000 | leaves 126,000: passes | leaves 126,000: passes | — |
+| 08:30 | 150,000 | leaves 66,000: fails (payroll 120,000) | leaves 66,000: fails | 150,000 + 95,000 − 84,000 = 161,000: passes |
+| 09:10 (Task 7) | 170,000 | leaves 86,000: fails | leaves 86,000: fails | 181,000: passes |
 
-**The result.** Every test from Labs 33 to 37 passes (104 in the reference), and `npm run arch` passes (the reference script prints `ok`; any clear pass is fine).
+`facts` counts only bank lines after the books' `asOf` (07:00 on the 24th). The quiet days' credits are already in the opening balance; counting them again is the most common mistake here.
 
-**Capabilities.** The Pi adapter: tools from the registry and `authorize` before tools are guaranteed by your code; durable waits and crash resume are measured by Labs 33 and 34's tests; usage is guaranteed. Each line says how you know it.
+**If the settlements are late.** On Monday the cash rule counts them only once they arrive. If they have not arrived, paying Monday would leave 66,000, so the worker must not pay: it re-plans and asks Farah again. The Monday option is a proposal to Metro Flour, not a promise to pay before the money is in.
 
-**The check.** Outside `src/runtime/`, "pi" and "openai" survive only in names, comments and data: the manifest's runtime names, Lab 36's recorded dreams, Lab 32's platform names in `model.ts`, and the type of the `AP_WORKER` binding in `env.d.ts`. None of them imports a vendor's package.
-
-**The trap.** Making the tools runtime-free can tempt Claude Code to rewrite `request_approval` and `post_invoice`. Their waits and saved keys (`api.memo`, `api.readSignal`, a Pi sleep) are Pi's durable features. Moving them is a later job. In this task the tools keep their logic and lose only the import.
+**A date must be a date.** `isDate` accepts only `YYYY-MM-DD` that survives a round trip through `Date`: `2026-11-31` becomes 1 December, so it is refused, and so is `tomorrow`. Comparing strings alone would let both through.

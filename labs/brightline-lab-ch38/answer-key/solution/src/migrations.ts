@@ -6,7 +6,9 @@ import m0004 from "../migrations/0004_platform.sql";
 import m0005 from "../migrations/0005_platform_seed.sql";
 import m0006 from "../migrations/0006_learning.sql";
 import m0007 from "../migrations/0007_learning_seed.sql";
-import m0008 from "../migrations/0008_bricks.sql";
+import m0008 from "../migrations/0008_standins.sql"; // Lab 38 ships this one
+import m0009 from "../migrations/0009_ambient.sql";
+import m0010 from "../migrations/0010_ambient_seed.sql";
 
 export const MIGRATIONS: [string, string][] = [
   ["0001_workers", m0001],
@@ -16,5 +18,7 @@ export const MIGRATIONS: [string, string][] = [
   ["0005_platform_seed", m0005],
   ["0006_learning", m0006],
   ["0007_learning_seed", m0007],
-  ["0008_bricks", m0008],
+  ["0008_standins", m0008],
+  ["0009_ambient", m0009],
+  ["0010_ambient_seed", m0010],
 ];

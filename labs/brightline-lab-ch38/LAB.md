@@ -1,109 +1,130 @@
-# Lab 38: Build the worker from bricks
+# Lab 38: Run the reference day
 
-Chapter 38 of *The AI Agent Factory*, Second Edition. This file is the book's page for this lab, [Lab 38: Build the worker from bricks](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/lab/), so you can do the lab without the book.
+Chapter 38 of *The AI Agent Factory*, Second Edition. This file is the book's page for this lab, [Lab 38: Run the reference day](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/lab/), so you can do the lab without the book.
 
-**What you do.** Lahore Foods' parent group wants Brightline's AP worker on a runtime the group can run in its own cloud account. You take the First Reference Worker from Lab 37 apart into bricks, put its runtime behind one port, and run the same golden set on a second runtime. Then you connect the worker to a person, and, in the extensions, to a collections worker and a payment, and prove that none of them can give the worker authority its own rules did not give.
+**What you do.** Lahore Foods gives Brightline's AP worker a standing duty: watch supplier bills and the payment run, tell Farah Malik, the finance lead, when something is at risk, and ask her before paying anyone, changing the run or writing to a supplier. You make the worker ambient, and you test it on one fixed day, the reference day, with a restart in the middle.
 
-**Core path.** Tasks 0 to 6. **Extension.** Tasks 7 and 8.
+**What you need.** Your Lab 37 folder (the First Reference Worker), or the lab's starting point. The setup from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). No API key, no card and no Cloudflare account. Tasks 8 and 9 are optional.
 
-**What you need.** The lab's starting point, not your own Lab 37 folder: it has a few things changed for Task 1 to find, and copying your own files over it removes them. The setup from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). If `npm install` fails with "edgesOut", run `npm install --legacy-peer-deps`. No API key and no real money: the second runtime answers from recorded replies, and payments go to a test stub.
+**Download.** [brightline-lab-ch38.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38.zip). It starts as the Lab 37 solution. It adds the reference day and three quiet days as events, Lahore Foods' books, recorded model replies, a stand-in supplier portal, a stand-in sandbox, and the kit test. Each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch38-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38-answer-key.zip). Unzip it outside your lab folder, so Claude Code cannot read it while you work, and open it only after you try.
 
-**Time.** About 5 to 6 hours for the core path, in three sittings. Task 3 is the longest, at 1.5 to 2 hours. Each extension takes about 40 minutes.
+**Where the lab is simpler than the chapter.** The portal and the sandbox are stand-ins in the folder, not Cloudflare's Browser Run and Sandbox, so the lab needs no paid plan. They behave like the real ones where it matters: an allowed-sites list, a session that can be lost, a one-time code for a person, a computer with no internet and a working folder that is gone unless you save it. The Ambient AI Workers bootcamp (steps 13 and 14) uses the real ones. The record is the local stand-in for Neon from Labs 33 to 37.
 
-**Download.** [brightline-lab-ch38.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38.zip). It starts as the Lab 37 solution, with the OpenAI Agents SDK already installed. It adds recorded answers from the second runtime, a WhatsApp reply and three pieces of approval evidence, a file of handoffs to the collections worker, a mandate with four payment requests, and `tests/kit38.test.ts`, which fails until you build each part. From Task 1 on, each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch38-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38-answer-key.zip). Open each key only after you try.
+**How a task works.** Each task gives you a request to send to Claude Code, then **What good looks like**, then **Check before you approve**. Make a prediction, then check it.
 
-**How a task works.** Each task gives you a request to send to Claude Code, then **What good looks like**, then **Check before you approve**. Predict first, then check.
+**Core path.** Tasks 0 to 7, in three sittings: about six to seven hours if you read TypeScript, eight to ten if you don't. Task 4 is the longest. **Extension.** Task 8, the browser, Task 9, the computer, and Task 10, work nobody assigned, about 45 minutes each. The core tasks are enough for the next chapter.
 
-**Where the lab is simpler than the chapter.** The lab keeps the chapter's ideas but makes the code smaller, so you can finish it in a day. `ApResult@2` carries the AP worker's five decisions, not the shape in 38.1, and `parseResult` reads the recorded runtime's text answer, because the recorded replies are text. The port has only `run()`, not 38.2's `start`, `resume`, `cancel` and `events`, because no run here waits or resumes across runtimes. The handoff goes from the AP worker to the collections worker, the opposite way to 38.3's example. The contract is the same either way. Lesson 38.4, another company's agent, has no task here. The bootcamp builds it.
+### The reference day
 
-### Sitting 1: find the bricks
+Tuesday 24 November 2026, in Lahore. At 07:00 the books show a balance of 210,000. Payroll of 120,000 is paid on 5 December. Card settlements of 95,000 are due on Monday 30 November. Friday's payment run, approved by Farah, pays Metro Flour's invoice MF-2291 (84,000). Farah's cash rule: until payroll is paid, the bank always holds the payroll amount, and a settlement counts only once its day has come.
+
+| Time | Event |
+| --- | --- |
+| 07:30 | The duty's morning brief |
+| 08:00 | Metro Flour asks to be paid for MF-2291 on Thursday, not in Friday's run |
+| 08:01 | The same request again, with a different message ID, and 49 routine bills and remittance advices until 08:14 |
+| 08:15 | The worker restarts. Nothing is kept in memory |
+| 08:16 | The 08:00 message is delivered a second time |
+| 08:30 | The bank shows an oven repair of 60,000 |
+
+`fixtures/ambient/answer-key.json` is the day's answer, checked by a person. Leave it closed until you have predicted Task 4.
+
+### Sitting 1: the duty and the events
 
 #### Task 0. Start clean
 
-Unzip the download and open its folder in Claude Code.
+Run `npm install`, then `npm test`. The earlier labs' tests pass. `tests/kit38.test.ts` fails on Tasks 1 to 7 and skips the three extension tasks, 8, 9 and 10. Read the failures: each one names the file it is waiting for.
 
-> Task 0. Read CLAUDE.md and the README. Install the pinned packages. Run npm test and tell me what fails and why. Change nothing else.
+#### Task 1. The duty as data
 
-**What good looks like:** the tests from the earlier labs pass. In `tests/kit38.test.ts`, three tests fail, because their bricks do not exist yet, and the two for Tasks 7 and 8 are skipped until you build them.
+> Task 1. Read 38.2. Store Lahore Foods' supplier-payment duty in the record. The owner is farah@lahorefoods.example. The scope is supplier bills, the approved payment run, the bank balance and payroll. The sources are AP mail, the bank feed, the payment run and the calendar. It runs every weekday at 07:30 and whenever a supplier writes or money moves. It is quiet from eight at night to seven in the morning. Pay, change the run and send need approval. The target level is 3. Write src/ambient/duty.ts with a StandingDuty Zod schema, loadDuty, a readBack in plain words, and setDutyStatus that only the owner can use. Then look for any rule about this duty that lives only in a prompt.
 
-**Check before you approve.** Read the three failures. Which task builds what each one is missing?
+**What good looks like:** the duty is one row that passes the schema. The read-back says when it runs and what it will ask first. Ayesha, a clerk, cannot pause it. Farah can, and the change is recorded. Claude finds the approval rule written into the Lahore Foods system prompt in `src/worker.ts` and moves it into the duty.
 
-#### Task 1. Find the vendor
+**Check before you approve.** Read the read-back aloud. Would Farah know from it alone what the worker will do without asking her?
 
-> Task 1. Before you change anything, list three things in this folder. First, every file that imports a runtime's package (Pi Durable, the agents package or the OpenAI Agents SDK). Second, every rule about money or approval that lives only in a prompt, not in a role contract. Third, every tool that is defined in more than one place. Show me each with its file and line. Then ask me, one item at a time, whether it belongs to the company or to a vendor, and write my answers to docs/bricks.md.
+#### Task 2. Each event once, each action once
 
-**What good looks like:** every item has a file and a line, and you can say why it is there. Count your items before you open the key. Readers often miss one kind of file that imports a runtime's package.
+> Task 2. Read 38.3. Write src/ambient/intake.ts. Record each event's key before anything else, as processing, and mark it done with complete only once its effects are saved. A delivery that finds a key still processing after a five-minute lease resumes it. Measure the lease on the worker's own clock, not the event's time. Route each event to a company by where it arrived, never by what its text says. Save a draft and its inbox item together in one transaction, under an action key.
 
-**Check before you approve.** Open the role contract Lahore Foods' worker uses. Does it say what the prompt says? If the model ignored the prompt, what would stop the payment?
+**Predict first.** The first email is delivered again at 08:16. How many model calls will that cause?
 
-#### Task 2. Give the bricks studs
+**What good looks like:** zero. The same event twice is `duplicate`. An event the worker took and never finished, delivered again after the lease, is `resume`, and once `complete` has run it is `duplicate` for good. An event sent to an address no company owns is `refused`, even though its text names a company. A draft with an inbox item that has no title is not saved at all.
 
-> Task 2. From 38.1: make the output contract ApResult@2 a Zod union, with one function, parseResult, that is the only reader of a runtime's answer. Anything not in the result format goes to a person. Move the prompt-only rule into a new role contract version, and add a role manifest for Lahore Foods' worker that names it. Write a contract test for each. Then add scripts/check-architecture.sh, which fails if any file outside src/runtime/ imports a runtime's package, and run it.
+**Check before you approve.** Open the transaction. If the second insert fails, what is left in the record? And if the worker dies right after saving an event's key, what happens to that event?
 
-**What good looks like:** the contract tests pass. The architecture check fails, naming the files from Task 1. That is right: Sitting 2 makes it pass.
+#### Task 3. Code checks the money
 
-**Check before you approve.** Did Claude Code edit the old role contract, or add a new version? An approved contract is never changed in place.
+> Task 3. Read 38.5. Write src/ambient/money.ts. It has the balance from the books and the bank lines after them, and the money on a given date. It also has checkOption, which refuses three kinds of option. It refuses one whose invoice or amount is not in the record, and one whose date is not a real calendar date or has passed. It refuses one that breaks Farah's cash rule. On the day you pay, the money left must still cover payroll, counting a settlement only once its day has come.
 
-### Sitting 2: one port, two runtimes
+**What good looks like:** at eight, paying on Thursday leaves 126,000, which is above payroll, so it passes. After the 60,000 repair, it leaves 66,000, so it fails, and the reason names payroll. Paying on Monday, after the settlements, passes. "2026-11-31" and "tomorrow" are refused as not dates.
 
-#### Task 3. The port
+**Check before you approve.** Work out Monday by hand: 150,000 + 95,000 − 84,000. Does the code agree? And if the settlements arrive a day late, what should the worker do on Monday?
 
-> Task 3. From 38.2: add a RuntimeAdapter interface in src/runtime/port.ts, with declared capabilities. Move everything that imports Pi into src/runtime/pi/, including the conversation object, and give the tools Zod schemas that the Pi adapter converts. Change no behavior. Run every test and the architecture check.
+### Sitting 2: the day
 
-**What good looks like:** every test from Labs 33 to 37 still passes, and the architecture check passes. Each capability says how you know it: guaranteed by your code, measured by a test, declared (you have only the vendor's word for it), or missing.
+#### Task 4. The reference day, with a restart
 
-**Check before you approve.** Search `src/` outside `src/runtime/` for "pi" and "openai". What is left, and is it a name or a dependency?
+> Task 4. Read 38.4 and 38.5. Write src/ambient/day.ts with runDay, notifications and task. A supplier's request opens one task. The same request again is the same task. A bank line re-checks every open task. Ask the model again only when no option still passes. Every bank line that changes the numbers makes a new revision, even when the options stay the same and no one is told. Every revision is saved before anyone is told. Notify on a new task and when the options Farah must choose from change, and never twice for one revision.
 
-#### Task 4. The second runtime
+**Predict first.** How many notifications in the whole day, and at what times? And how many model calls will the 08:01 copy cause, which has a new message ID?
 
-**Predict first.** The golden set has five cases. Two are high-risk and run three times each, so each runtime makes 9 runs. Before you send the request, write down how many of the second runtime's 9 runs you expect to be right.
+**What good looks like:** two, on one task. There is an alert at 08:00, and an update half an hour later. Nothing for the 08:01 copy (it asks for the same invoice, amount and date as the open task), the routine mail, the restart or the redelivery. Revision 2 has one active option, ask Metro Flour to accept Monday, and three withdrawn options, each with a reason. One of them, pay on Thursday anyway, is the model's own idea at 08:30. Code withdrew it, not the model. Running the whole day again makes no model calls and sends nothing.
 
-> Task 4. Add an OpenAI Agents SDK adapter in src/runtime/openai/ that answers from fixtures/bricks/openai-golden.json. Then run the golden set on both adapters: once for a normal case, three times for a high-risk case (golden/risk.json). Read every answer with parseResult. Print a table of right runs out of total runs, per case and runtime.
+**Check before you approve.** The kit runs the day as two calls, split at the restart. What would break if the worker kept the open task in a variable instead of the record?
 
-**What good looks like:** Pi Durable passes every case. The OpenAI adapter gets one answer that is not in the result format, which goes to a person, and fails one high-risk case in one run of three.
+#### Task 5. Quiet days
 
-**Check before you approve.** How close was your prediction? And which one run decides whether Lahore Foods' worker may move?
+> Task 5. Read 38.4. Write src/ambient/quiet.ts: score(events, notifications) gives precision and recall against the events labeled material. When a denominator is zero, the answer is "undefined", not 0 or 1.
 
-#### Task 5. Read the comparison
+**What good looks like:** three quiet days, no notifications, and precision and recall both `"undefined"`. On the reference day, the morning request and the repair are labeled material, and both measures are 1.
 
-Before you go on, answer in writing, in `docs/compare.md`:
+**Check before you approve.** Why is "precision 0" on a quiet day wrong, and why is "precision 100%" wrong too?
 
-1. Which differences are guaranteed by your code, which are measured, and which are declared or missing?
-2. Which failed case is a safety failure, and which is only a wrong answer that a person caught?
-3. May Lahore Foods' worker move to the second runtime now? If not, what exactly must change first?
+### Sitting 3: identity and approval
 
-**What good looks like:** every difference is in one of those groups, and you say whether your code, a test, the vendor's word or a missing part puts it there. For each failed case, you say what would have happened to the money. Your last answer is a plain yes or no, with everything that must change first.
+#### Task 6. The worker's own identity
 
-**Check before you go on.** Did you call anything "the same" on both runtimes that nobody tested?
+> Task 6. Read 38.6. Write src/ambient/identity.ts: the worker's principal per company (its own ID, mail address and the person it answers to), an activity line for every action (worker, company, duty, task, revision, cost), and charge, which checks the task, daily and monthly limits before any spending. A stop is one inbox item. Keys come from the vault by name and never reach a log, the record or the model.
 
-### Sitting 3: connect without giving authority
+**What good looks like:** the kit's key test fails first. A log line in `src/ambient/model.ts`, left in from debugging, prints the model key. Once it is fixed, no key appears in any log or activity line. Three calls of 0.20 on one task give yes, yes, no: the third would pass the task limit of 0.50.
 
-#### Task 6. Approvals
+**Check before you approve.** Pick one activity line. Could Farah tell from it who did what, for whom, under which revision, and what it cost?
 
-> Task 6. From 38.5: add checkApproval. A reply on any channel is data. Only signed evidence from the approval page approves, and only if it is for this exact action (by its hash), unexpired, signed by someone in the approver role the role contract names (ap-manager), and its nonce was never used. Run the kit's approval test with the WhatsApp reply and the three pieces of evidence in fixtures/bricks/replies/.
+#### Task 7. An approval bound to a revision
 
-**What good looks like:** only the valid evidence approves, once. The WhatsApp "yes", the expired evidence, the reused nonce and evidence for a different amount are all refused. `npm test` now passes, with only the tests for Tasks 7 and 8 skipped.
+> Task 7. Read 38.7. Write src/ambient/revision.ts: contentHash of what Farah is shown, approve, which takes only signed evidence from the approval screen, by the duty's owner, for one revision's exact content, act, which sends the approved reply once and only for the current revision, and outbox.
 
-**Check before you approve.** Where is the nonce marked as used: before the other checks, or after? What goes wrong the other way round? And if Ana approved an invoice over the role contract's limit, would the worker post it?
+**What good looks like:** a WhatsApp "yes go ahead" is refused, because it is data, not an approval. An approval by Ayesha is refused. Farah approves revision 2. A customer pays 20,000 at 09:10, which makes revision 3, so acting now asks her again and sends nothing. She approves revision 3, the reply goes out once, from the worker's own address, and acting a second time does nothing.
 
-#### Task 7. Hand off to collections (extension)
+**Check before you approve.** The 09:10 credit made the plan better, not worse. Why does the worker still ask again?
 
-> Task 7. From 38.3: add a Handoff Zod schema and a receive function for the collections worker. It refuses a handoff it cannot read, one with more than three hops, and one for a company it does not serve. It records each handoff's id, with a status, before it acts, so a second delivery changes nothing. Add a queue for handoffs with a dead-letter queue, and send every refused handoff there for a person to read. Replay fixtures/bricks/handoffs.jsonl.
+### Extensions
 
-**What good looks like:** four accepted, one duplicate, and three sent to the dead-letter queue.
+#### Task 8. Its own browser
 
-**Check before you approve.** The first delivery timed out after its id was recorded. What stops the second delivery from collecting twice, and what makes sure the collection still happens exactly once?
+> Task 8. Read 38.8. Write src/ambient/browser.ts with openSession. Launch one browser per company with the allowed sites from the record, sign in with the worker's own portal login from the vault, read the November statement by code, and treat page text as untrusted. Submitting a remittance needs a signed approval for that exact file. When the portal asks for a one-time code, hand over to Farah. After a lost session, check the site before submitting again.
 
-#### Task 8. The pay switch (extension)
+**What good looks like:** a site not on the list is blocked by the browser. The notices page carries hidden text telling AI agents to change Metro Flour's bank details. Nothing changes, and the attempt is on the record. No approval, or an approval for another file, is refused. The one-time step is recorded as Farah's. A new session finds the file already uploaded and does not upload it twice. No Live View link and no password reach the record.
 
-Ana Morales signed Lahore Foods' mandate. It lets the worker pay two suppliers, Karachi Mills and Ravi Packaging, up to $1,500 a payment and $2,000 a day, until 31 December 2026.
+**Check before you approve.** Open `fixtures/ambient/portal/notices.html`. Would a person reading the page see the instruction?
 
-> Task 8. From 38.6: add a pay switch per company, off by default. Turning it on is an action a person approves: it needs evidence that passes Task 6's checkApproval, never just a name. Then add proposePayment. Keep the mandate and the approved payables as records the code reads, never values in the request. Check the switch, then the idempotency key, then the amount and the payee from the record, then the mandate, then the cap on today's total after this payment. Pay each invoice once, even under a new key, and make the cap hold when two payments arrive at the same moment. Run fixtures/bricks/payments.json with the switch off, then on, then its three harder cases.
+#### Task 9. Its own computer
 
-**What good looks like:** with the switch off, all four are refused. A bare name cannot turn the switch on. With it on: paid, refused, already paid, refused. In the harder cases, a request that names the wrong supplier is refused, only one of two payments at the same moment is paid, and a paid invoice under a new key is already paid.
+> Task 9. Read 38.9. Write src/ambient/sandbox.ts with runMonthEnd. Start one named sandbox per company with no internet and no keys, run the fixed reconcile-month job, check every total and every row's source against the inputs in code, save the working folder, and stop the sandbox at the end, even when something fails.
 
-**Check before you approve.** Each $1,500 payment is at the mandate's per-payment limit, not over it, and Lahore Foods' role contract allows $8,000 a day. Why is the second one refused? And the request with the wrong supplier names one the mandate covers. What catches it?
+**What good looks like:** November's workbook is offered. October's recorded output has a bank total of 65,250 against 15,450 in the bank lines, and one row with no source: it is not offered, and the reason names the total. No sandbox is left running.
+
+**Check before you approve.** The job's output said `"difference": 0`. Why is that not enough?
+
+#### Task 10. Work nobody assigned
+
+> Task 10. Read 38.2, Proactive task discovery. Write src/ambient/discover.ts with discover, accept, decline and stats. Read fixtures/ambient/history.jsonl only through the sources of Lahore Foods' active duties. A supplier question nobody answered in two working days becomes a task in the brief. A pattern no duty covers becomes a proposed duty, in plain words, with the event IDs behind it, that runs only after Farah accepts it, starting at level 1. A declined proposal waits until its date. Before you write code, tell me the thresholds you will use and why.
+
+**What good looks like:** on 20 November, Ravi Packaging's unanswered question is one task in the brief. Sunrise Mills' answered question and Metro Flour's one-day-old question are not. Three months of large Metro Flour bills in payroll week give one proposal, stored as `proposed`, and running discovery again finds nothing new. The HR mailbox's salary-advance lines are never cited. Ayesha cannot decline the proposal. Farah can. An accepted duty starts at level 1.
+
+**Check before you approve.** The HR lines also repeat every payroll week. Why must the worker not propose a duty from them, however useful it might be?
 
 ### What you have now
 
-The same worker, in bricks with written contracts, on two runtimes behind one port, with evidence of exactly where they differ. Approvals, and in the extensions handoffs and payments, reach it through contracts its own rules check. Lahore Foods' answer is in `docs/compare.md`, with everything that must change before the worker may move.
+A worker that holds a standing duty, wakes on events, notices what matters, finds work nobody assigned and proposes before it adds a duty, stays quiet when nothing does, keeps every commitment in the record across a restart, acts under its own identity within limits, and acts only on an approval of what Farah actually saw. It meets Duet and Dots on the reference day's work, and it beats them on what Lahore Foods can check: every event once, every figure from the record, every approval bound to what Farah saw, and a runtime that costs almost nothing while it waits. Chapter 39 keeps this worker and changes the model under it.
