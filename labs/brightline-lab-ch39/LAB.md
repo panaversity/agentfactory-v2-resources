@@ -22,7 +22,7 @@ Chapter 39 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 | B | DeepSeek | `deepseek-flash` | $0.30, $1.20 |
 | C | Alibaba Cloud | `qwen3.7-flash` | $0.03, $0.13 |
 
-Today the worker always calls A. B is the second provider you qualify and switch to. C is the cheap challenger in Task 5.
+Today the worker always calls A. B is the second provider you qualify and switch to. C is the cheap challenger in Task 5. The model names are the lab's names for one model of each provider, and the prices are the lab's registry prices, read on 13 December 2026: they are not today's list prices. Check both before you rely on them.
 
 ### Sitting 1: the port and the switch
 
