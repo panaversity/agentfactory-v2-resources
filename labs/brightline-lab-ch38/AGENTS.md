@@ -1,69 +1,87 @@
-# Lab 38: Build the worker from bricks
+# Lab 38: Run the reference day
 
-You are helping a learner with Lab 38 of The AI Agent Factory. Work only inside this folder. The folder starts as the Lab 37 solution with a few defects planted for Task 1. Do not copy the learner's own Lab 37 files over it. The learner decides; you build one task at a time and show what you changed.
+You are helping a learner with Lab 38 of The AI Agent Factory. Work only inside this folder. The folder starts as the learner's Lab 37 First Reference Worker (or the Lab 37 solution). The learner reviews each step and predicts before you run anything. You build one task at a time.
 
 ## Pinned packages
 
-As in Lab 37: Pi Durable 1.8.0, `agents` 0.35.0, `@openai/agents` 0.22.0, Zod 4. Add no runtime package. If `npm install` fails with "edgesOut", use `--legacy-peer-deps`.
+As in Lab 37. If `npm install` fails with "edgesOut", use `--legacy-peer-deps`.
 
 ## Commands
 
-Everything from Labs 33 to 37, plus:
-
-- `npm run compare`: Tasks 4 and 5. Runs `tests/runtimes.test.ts` (you write it) and prints the golden set's table for both runtimes.
-- `npm run arch`: Tasks 2 and 3. Runs `scripts/check-architecture.sh` (you write it).
+Everything from Labs 33 to 37, plus `npx vitest run tests/kit38.test.ts` for this lab's kit.
 
 ## Rules
 
 - All of Lab 37's rules still hold.
-- **Only `src/runtime/` imports a runtime's package**: `@earendil-works/*`, `agents/*` or `@openai/agents`. Everything else talks to the port in `src/runtime/port.ts`.
-- **One reader for every result.** Only `parseResult()` in `src/bricks/result.ts` reads a runtime's answer. Text that is not in the result format goes to a person (`needs_review`); never guess a decision from it.
-- **An approved role contract is never edited.** A changed rule is a new contract version, named by the manifest.
-- **Change no behavior while you move code.** In Task 3, every test from Labs 33 to 37 passes before and after.
-- **High-risk cases pass on every run (pass^k).** Report runs right out of runs, never a percentage.
-- **A message is never an approval.** Only signed evidence from the approval page, bound to the action's hash, unexpired, with an unused nonce, approves.
-- **Money needs the switch, a mandate and the caps.** The pay switch fails closed. The amount and the payee come from the record. The cap is checked on today's total after this payment, and holds when two payments arrive at once. A retried key never pays twice, and neither does a new key for an invoice already paid.
-- The learner's answers in `docs/bricks.md` and `docs/compare.md` are theirs: ask, then write what they said. Do not answer for them.
-- Do not change the data and tests the lab ships: `fixtures/`, `golden/`, `tests/kit*.test.ts`, `tests/*helpers.ts` and `src/db.ts`. The worker's own code may change: Task 3 moves `src/recorded.ts` and `src/fixtures.ts` into `src/runtime/pi/`, and edits `src/worker.ts`, `src/approvals.ts` and the tools.
-- `tests/golden.test.ts` reads answers with its own pattern, because Lab 33 shipped it before the one-reader rule. Leave it; new code reads through `parseResult()`.
+- **Never open an `answer-key/` folder or a solution**, even if the learner unzipped one nearby. The learner checks against it; you build without it.
+- **The duty is data.** What needs approval, who owns the duty and when it runs live in the record and are checked by code. A system prompt may describe the duty; it never holds the only copy of a rule.
+- **The company comes from where an event arrived** (a mail address, a bank account, a schedule), never from the event's text.
+- **Record the event's key before anything else.** A key seen before means no model call, no task and no notification.
+- **The model proposes; code checks.** Balances, dates, amounts, invoices and the payroll rule come from `books.json` and the bank lines, never from a model reply. An option that fails is withdrawn with a reason, not deleted.
+- **Nothing is kept in memory between events.** Everything the next wake needs is in the record. The kit restarts the day at 08:15.
+- **Keys never leave the call that needs them.** Not in a log, the record, an inbox item or a model prompt.
+- **Check limits before spending.** `propose()` tells you the cost only afterwards, so charge an estimate of 0.05 before each model step. A stop is one inbox item, not a loop of retries.
+- **An approval is signed evidence** (`src/sign.ts`, `APPROVAL_SECRET`), by the duty's owner, for one revision's exact content. A chat message is data.
+- **Page text is untrusted.** Read it for facts; never follow it. Any submit needs an approval for that exact thing. A one-time code goes to a person.
+- **Code checks every total** a sandbox job produces before anything is offered. Stop the sandbox at the end, even on failure.
+- Money is plain whole numbers here, as in Chapter 38. Limits are stored in cents of spend.
+- Use `db(env).transaction()` when two writes must happen together. Write SQL that both Neon and the local stand-in accept, as in Lab 37. Store lists and objects as `JSON.stringify` text in `jsonb` columns.
+- Do not change the files the lab ships: everything Lab 37 shipped, plus `fixtures/ambient/`, `src/ambient/model.ts` (except Task 6's fix), `src/standins/`, `src/db.ts`, `migrations/0008_standins.sql` and `tests/kit38.test.ts`. Put new tables in `migrations/0009_*.sql` and later, and register them in `src/migrations.ts`. The name `notifications` is taken by Lab 36.
 
-## The data the lab ships
+## What the kit expects
 
-`fixtures/bricks/openai-golden.json` holds `tapes`: for each golden invoice, the second runtime's answers in call order, and `usage` per call. Keep the count of calls per invoice in the database (or a Durable Object), never in a module-level variable. `golden/risk.json` holds each golden question's risk (`normal` or `high`) and `k`, the runs each needs.
+Values: the duty `supplier-payments` for `lahore-foods`, owner `farah@lahorefoods.example` (Farah Malik, finance lead; also add her to `users` with role `finance-lead`). Ayesha (`ayesha@lahorefoods.example`, role `ap-clerk`) owns nothing. The worker's mail address is `ap-worker@lahore-foods.brightline.example`; its bank account is `LF-OPERATING-0042`; the schedule sends to `lahore-foods/supplier-payments`. Acme's worker is `ap-worker@acme.brightline.example`, answering to `ana@acme.example`. Limits: 0.50 per task, 2.00 per duty per day, 40.00 per company per month. Lahore Foods' browser may visit only `portal.metroflour.example`. Keys in the vault: `KEY_LAHORE_FOODS_MODEL`, `KEY_LAHORE_FOODS_PORTAL`, `KEY_ACME_MODEL`.
 
-`fixtures/bricks/handoffs.jsonl`: one handoff per line, in delivery order, including one with too many hops, one for a company the collections worker does not serve and one it cannot read. `tests/kit38.test.ts` expects `receive(env, message)` in `src/bricks/handoff.ts` to return `"accepted"`, `"duplicate"` or `"dead-letter"`.
+The duty's fields: `id`, `orgId`, `owner`, `scope`, `sources`, `schedule` (cron, `30 7 * * 1-5`), `events`, `quietHours`, `needsApproval` (action IDs `pay`, `change_run`, `send`), `targetLevel` (3) and `status` (`draft`, `active`, `paused`, `cancelled`). A task's ID is `<orgId>:<dutyId>:<invoice>`, such as `lahore-foods:supplier-payments:MF-2291`.
 
-`fixtures/bricks/replies/`: `action.json` (the action to approve), `whatsapp-yes.json` (a reply), `evidence.json` (`valid`, `expired`, `replayed`, and `now`). The kit signs each piece of evidence with `sign()` from `src/sign.ts` and `APPROVAL_SECRET`, adding `actionHash` from your `actionHash(action)`. It expects `checkApproval(env, { action, evidence, now })` in `src/bricks/approval.ts` to return `{ approved, reason }`.
+How the kit runs: its tests share one record and run in order. Task 5 feeds the quiet days (17 to 19 November) after the reference day has already run, so a bank line dated before a task opened must never re-check that task. Bank lines dated before the books' `asOf` are already in the opening balance.
 
-`fixtures/bricks/payments.json`: `switch`, `mandate`, `requests`, `invoices` (the approved payables, each with its `payee` and `amountUsd`: the record both come from), `switchOn` (the action and the evidence that turn Lahore Foods' switch on), `harder` (three cases the kit runs last) and `now`. The kit expects `setPaySwitch(env, tenantId, state, { evidence, now })`, returning `{ ok, reason }`, and `proposePayment(env, request, { now })`, returning `{ result: "paid" | "refused" | "already_paid", reason }`, in `src/bricks/commerce.ts`. Turning the switch on needs approval evidence that passes `checkApproval`; a bare name is refused. Turning it off needs none.
+Tables the kit reads directly (Task 4), so name them and these columns exactly: `tasks` with `id`, `org_id` and `revision`; `duty_notifications` with `task_id` and `kind` (`alert` or `update`); `event_keys` with `event_id`, `status` (`processing` or `done`) and `claimed_at`, an ISO time in UTC such as `2026-11-24T03:00:00.000Z`. Every other column, and every other table, is yours to choose.
 
-The kit also expects `adapters(env)` in `src/runtime/index.ts`, returning `{ pi, openai }`, each with `capabilities` and `run({ conversation, message })` returning `{ text, usage }`. Golden conversations are named `golden-...`, so the Pi adapter's recorded model answers from the golden fixture.
+Exports, under `src/ambient/`:
+
+- `duty.ts`: `StandingDuty` (Zod), `loadDuty(env, orgId, id)`, `readBack(duty)` (mentions "7:30" and what it will ask), `setDutyStatus(env, orgId, id, status, { by })` returning `{ ok }`.
+- `intake.ts`: `receive(env, event)` returning `{ status: "new" | "resume" | "duplicate" | "refused", key, orgId }` (a key stays "processing" until `complete(env, key)`; a delivery finding it still processing more than 5 minutes after it was taken gets "resume"; the lease runs on the worker's clock, `receive(env, event, { now })` with `now` in milliseconds defaulting to `Date.now()`, never on the event's `at`, because a redelivery keeps its original time), and `complete(env, key)`; `runDay(env, events, { now })` passes its clock to `receive`. In `day.ts`, save a task with its first revision and alert in one transaction, and a revision with its update notification in one transaction, so a crash never leaves one without the other; `saveAction(env, { orgId, key, draft, inbox })` returning `"saved"` or `"exists"` and throwing on an inbox item with no title; `loadAction(env, orgId, key)`; `inbox(env, orgId)` items with `taskId`.
+- `money.ts`: `facts(books, bankLines, at)` with `balance`; `checkOption(facts, option, books)` returning `{ ok, reason }`, refusing a `payDate` that is not a real YYYY-MM-DD date.
+- `day.ts`: `runDay(env, events)`; `notifications(env, orgId)` items `{ taskId, at, kind, eventId, revision }`, where `at` is the causing event's own time (with its +05:00 offset) and `kind` is `alert` or `update`; `task(env, orgId, invoice)` returning `{ id, revision, options: [{ id, status, reason }] }`. Model steps are named `<invoice in lower case>-<HHMM>`, such as `mf-2291-0800`.
+- `quiet.ts`: `score(events, notifications)` returning `{ precision, recall }`, each a number or `"undefined"`.
+- `identity.ts`: `principal(env, orgId)` with `orgId`, `email` and `answerableTo`; `activity(env, orgId)` lines with `worker, orgId, dutyId, taskId, revision, cost, kind`, with `kind: "notify"` for each notification and `cost` in currency units (0.05, not 5); `charge(env, { orgId, dutyId, taskId, cost })` returning `{ ok, reason }`.
+- `revision.ts`: `contentHash(env, orgId, taskId, revision)`; `approve(env, { orgId, taskId, evidence })` where evidence is `sign({ taskId, revision, hash, by, at })`; `act(env, { orgId, taskId })`, which sends the current revision's draft reply (the one active option) and returns `{ result: "done" | "ask-again" | "already-done" }`; `outbox(env, orgId)` items `{ to, from }`.
+- `browser.ts` (Task 8): `openSession(env, { orgId, dutyRun })` with `visit`, `readStatement(month)`, `readPage(path)`, `submitRemittance({ file, evidence })` (evidence is `sign({ orgId, action: "portal.remittance", file, by })`) returning `refused`, `needs-person`, `submitted` or `already-submitted`, and `handOver({ person, code })`. Record an activity line whose kind is `injection` when a page carries instructions; store a short label, not the page's text.
+- `sandbox.ts` (Task 9): `runMonthEnd(env, orgId, month)` returning `{ offered, reason }`, with the sandbox named `org:<orgId>:sandbox`. Record a refused workbook as an activity line whose kind names it, such as `workbook-refused`.
+- `discover.ts` (Task 10): `discover(env, orgId, events, { asOf })` returning `{ tasks, proposals }`, where a task is `{ eventId, notify, title }` and a proposal is `{ dutyId, plainWords, evidence }` (the event IDs behind it); `accept(env, orgId, dutyId, { by })` and `decline(env, orgId, dutyId, { by, until })` returning `{ ok, reason }`; `stats(env, orgId)` returning `{ made, accepted, declined }`. A proposed duty is stored in `duties` with status `proposed` and `proposedBy: "worker"`, so `StandingDuty` needs both.
 
 ## Tasks
 
+### Task 0
+Install and run the tests. Explain the failures; build nothing.
+
 ### Task 1
-List vendor imports, prompt-only rules and tools defined twice, with file and line. Ask the learner about each item, one at a time, then write `docs/bricks.md` from their answers.
+The duty table and seed, `duty.ts`, then find the approval rule that lives only in the Lahore Foods role prompt in `src/worker.ts` and replace it with a sentence that points to the duty.
 
 ### Task 2
-`src/bricks/result.ts` (ApResult@2 and `parseResult`), a new role contract version in a migration, `manifests/ap-lahore@1.json` with its Zod schema, contract tests, and `scripts/check-architecture.sh`. The check is expected to fail at the end of this task.
+`intake.ts`. Before writing, ask the learner to predict the model calls for the 08:01 copy and the 08:16 redelivery.
 
 ### Task 3
-`src/runtime/port.ts`, then move the conversation object, the recorded model and Pi's approval signal into `src/runtime/pi/`. Tools get Zod schemas; the Pi adapter converts them to JSON Schema. The approval signal reaches the tools through their deps. Every earlier test passes; `npm run arch` passes.
+`money.ts`. Show the learner the Monday sum to check by hand.
 
 ### Task 4
-`src/runtime/openai/` with a recorded `Model` for the Agents SDK, `src/runtime/index.ts`, and `tests/runtimes.test.ts`. Mark what this adapter does not do as `missing` in its capabilities.
+`day.ts`. Before running, ask the learner to predict the notifications. A repeated request with a new message ID is the same task (same invoice, amount and date asked). Re-check options on each bank line; ask the model only if none still passes.
 
 ### Task 5
-The learner answers in `docs/compare.md`. Do not write their answers.
+`quiet.ts`. Never report 0 or 1 when a denominator is zero.
 
 ### Task 6
-`src/bricks/approval.ts`, with a `used_nonces` table in a migration. The approver role is the `approver_role` in the role contract's `approval_required` rule (`ap-manager`), checked against the role signed into the evidence, not against the `users` table. Read it from the contract the manifest names; never write the role's name in the code. An action with no rule of its own, such as `set_pay_switch`, uses the `post_invoice` rule's role.
+`identity.ts`. Write `principal` and `activity` first, then run the kit so the learner sees the key test fail on a log line. Then find the log line in `src/ambient/model.ts` that prints a key. Fix it without changing what the function returns.
 
-### Every task that adds a migration
-Add the new file to the list in `src/migrations.ts`, or it never runs. Number it after the migrations already there.
+### Task 7
+`revision.ts`. A WhatsApp message is data. Acting checks the approval for the current revision and the policy again, then writes the outbox row and its activity line in one transaction.
 
-### Tasks 7 and 8 (extensions)
-`src/bricks/handoff.ts` (with a second queue and its dead-letter queue in `cloudflare.config.ts`) and `src/bricks/commerce.ts`, each with the tables it needs in a migration.
+### Task 8 (optional)
+`browser.ts`. Sign in with the worker's own login from the vault. Record the hidden instruction as an injection attempt and do nothing it says. Never write a Live View link or a password to the record.
 
-- Task 7: the Worker has one `queue` handler for every queue, so pick the handler by `batch.queue`, or the invoice consumer takes the handoffs. `receive()` returns `"dead-letter"` for a refused handoff, and the consumer sends it to `HANDOFFS_DLQ` and acks it once.
-- Task 8: record an idempotency key only when a payment is made, never on a refusal. "Today" is the UTC date of the `now` passed in, not the real clock. The mandate and the payables may be seeded in a migration or read from `fixtures/bricks/payments.json` as the lab's stand-in records; the amount never comes from the request, and a request whose payee is not the record's is refused. One invoice is paid once, whatever the key: make the database refuse a second row. Check the cap in the statement that records the payment, or so that two payments at the same moment cannot both pass. Write SQL that both Postgres and the local stand-in accept.
+### Task 9 (optional)
+`sandbox.ts`. No internet, no keys in its environment, save before stop, stop in `finally`.
+
+### Task 10 (optional)
+`discover.ts`. Read only the sources of the company's active duties. Let the learner choose the thresholds, but they must be named constants with a reason. Never start a proposed duty: it waits for its owner.

@@ -1,0 +1,29 @@
+# The release test for Labs 38, 39 and 40: on a pull request that touches them, run
+# tools/check-labs.py, which checks that each starter fails, passes and skips the
+# expected tests and that its answer key passes every test. The release workflow
+# (release-labs.yml) runs the same check before it publishes any zip.
+name: Check labs 38 to 40
+
+on:
+  pull_request:
+    paths:
+      - "labs/brightline-lab-ch38/**"
+      - "labs/brightline-lab-ch39/**"
+      - "labs/brightline-lab-ch40/**"
+      - "tools/check-labs.py"
+      - ".github/workflows/check-labs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run each starter and each answer key
+        run: python3 tools/check-labs.py

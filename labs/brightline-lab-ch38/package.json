@@ -25,10 +25,7 @@
     "learning-report": "vitest run tests/learning-report.test.ts --disableConsoleIntercept",
     "inject": "node scripts/inject.mjs",
     "learn": "node scripts/learn.mjs",
-    "reference": "node scripts/reference.mjs",
-    "lookup": "node scripts/lookup.mjs",
-    "compare": "vitest run tests/runtimes.test.ts --disableConsoleIntercept",
-    "arch": "bash scripts/check-architecture.sh"
+    "reference": "node scripts/reference.mjs"
   },
   "dependencies": {
     "@earendil-works/pi-durable": "1.8.0",
