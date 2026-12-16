@@ -38,7 +38,21 @@ permissions:
   contents: write
 
 jobs:
+  # The release test for Labs 38 to 40 (tools/check-labs.py): each starter fails, passes
+  # and skips the expected tests, and each answer key passes every test. No zip is
+  # published while it fails.
+  check-labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run each starter and each answer key
+        run: python3 tools/check-labs.py
+
   release:
+    needs: check-labs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
