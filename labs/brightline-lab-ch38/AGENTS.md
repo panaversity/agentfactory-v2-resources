@@ -36,6 +36,8 @@ The duty's fields: `id`, `orgId`, `owner`, `scope`, `sources`, `schedule` (cron,
 
 How the kit runs: its tests share one record and run in order. Task 5 feeds the quiet days (17 to 19 November) after the reference day has already run, so a bank line dated before a task opened must never re-check that task. Bank lines dated before the books' `asOf` are already in the opening balance.
 
+Tables the kit reads directly (Task 4), so name them and these columns exactly: `tasks` with `id`, `org_id` and `revision`; `duty_notifications` with `task_id` and `kind` (`alert` or `update`); `event_keys` with `event_id`, `status` (`processing` or `done`) and `claimed_at`, an ISO time in UTC such as `2026-11-24T03:00:00.000Z`. Every other column, and every other table, is yours to choose.
+
 Exports, under `src/ambient/`:
 
 - `duty.ts`: `StandingDuty` (Zod), `loadDuty(env, orgId, id)`, `readBack(duty)` (mentions "7:30" and what it will ask), `setDutyStatus(env, orgId, id, status, { by })` returning `{ ok }`.

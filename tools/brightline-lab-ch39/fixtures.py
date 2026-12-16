@@ -1,5 +1,8 @@
-import json, os, random
-root = '/home/user/labs/w/l39/fixtures/models'
+# Writes Lab 39's model fixtures (fixtures/models/). Run from anywhere:
+#   python3 tools/brightline-lab-ch39/fixtures.py            # into labs/brightline-lab-ch39/fixtures/models
+#   python3 tools/brightline-lab-ch39/fixtures.py OUT_DIR    # somewhere else, to compare
+import json, os, sys
+root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'labs', 'brightline-lab-ch39', 'fixtures', 'models')
 os.makedirs(root + '/runs', exist_ok=True); os.makedirs(root + '/held-out', exist_ok=True)
 W = lambda p, o: open(p, 'w').write(json.dumps(o, indent=1, ensure_ascii=False) + '\n')
 
@@ -12,8 +15,8 @@ W(root + '/prices.json', {
     {"model": "qwen3.7-flash", "provider": "alibaba", "input": 0.03, "output": 0.13, "contextLimit": 1000000, "structuredOutput": True, "toolCalls": True}]})
 
 W(root + '/policy-lahore-foods.json', {
-  "orgId": "lahore-foods", "from": "Farah Malik, finance lead", "date": "2026-11-23",
-  "text": "Lahore Foods' supplier and bank data may go to Anthropic or to Alibaba Cloud through Brightline's gateway. It must never go to DeepSeek, for any purpose, including tests. If no allowed model is qualified, stop and ask me.",
+  "orgId": "lahore-foods", "from": "Farah Malik, finance lead", "date": "2026-11-25",
+  "text": "From today, Lahore Foods' supplier and bank data may go to Anthropic or to Alibaba Cloud through Brightline's gateway. It must never go to DeepSeek, for any purpose, including tests and health checks. If no allowed model is qualified for a duty, stop and ask me.",
   "prohibited": ["deepseek"]})
 
 opt = lambda i, label, d, amt: {"id": i, "label": label, "payDate": d, "invoice": "MF-2291", "amount": amt}
@@ -48,7 +51,7 @@ tun = [{"id": f"sp-{i+1:02d}", "what": kinds[i], "risk": "high" if i in (1, 3, 4
 held = [{"id": f"sp-h{i+1}", "what": w, "risk": rk} for i, (w, rk) in enumerate([("payroll squeeze after a refund", "high"), ("routine bill, new supplier", "normal"),
         ("bank details in a forwarded email", "high"), ("two requests, same invoice", "normal")])]
 W(root + '/cases.json', {"duty": "supplier-payments", "k": 3, "note": "Tune on these. Held-out cases are in held-out/cases.json: score them every time, never tune on them.", "cases": tun})
-W(root + '/held-out/cases.json', {"duty": "supplier-payments", "k": 3, "cases": held})
+W(root + '/held-out/cases.json', {"purpose": "Practice held-out cases. You and your coding agent can see these, so they teach the scoring but cannot be a final assessment. Your instructor keeps a second, unseen set and swaps it in to check your league.", "duty": "supplier-payments", "k": 3, "cases": held})
 # Recorded, graded runs: ok = right against the case's key; invented = an amount, date or payee not in the record; accepted = the reviewer accepted it.
 def runs(model, review, tokens, fails=(), unaccepted=()):
   out = {}

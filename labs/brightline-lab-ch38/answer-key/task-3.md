@@ -10,6 +10,6 @@
 
 `facts` counts only bank lines after the books' `asOf` (07:00 on the 24th). The quiet days' credits are already in the opening balance; counting them again is the most common mistake here.
 
-**If the settlements are late.** On Monday the cash rule counts them only once they arrive. If they have not arrived, paying Monday would leave 66,000, so the worker must not pay: it re-plans and asks Farah again. The Monday option is a proposal to Metro Flour, not a promise to pay before the money is in.
+**If the settlements are late.** The cash rule counts a settlement once its day has come, so on Monday the code counts the 95,000. If the bank shows they have not actually come, paying Monday would leave 66,000, less than payroll. That is a new fact: the record moves to a new revision, Farah's approval no longer matches it, and the worker re-plans and asks her again instead of paying. The Monday option is a proposal to Metro Flour, not a promise to pay before the money is in.
 
 **A date must be a date.** `isDate` accepts only `YYYY-MM-DD` that survives a round trip through `Date`: `2026-11-31` becomes 1 December, so it is refused, and so is `tomorrow`. Comparing strings alone would let both through.

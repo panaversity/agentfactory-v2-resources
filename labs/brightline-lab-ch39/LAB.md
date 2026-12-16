@@ -4,7 +4,7 @@ Chapter 39 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **What you do.** Lahore Foods wants a second model provider for its supplier-payment duty. You put every model call behind one port and qualify a second provider. Then you prove that the worker can switch providers in the middle of the reference day without changing a rule. Then Farah Malik forbids one provider, and you prove it receives nothing. Last, you write down what you measured, and what you only read.
 
-**What you need.** The lab's starting point: the Lab 38 solution with a few things planted for you to find. Start from it even if you finished Lab 38, because the kit reads its tables. The setup from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). No API key, no card and no Cloudflare account. Task 5 is optional.
+**What you need.** The lab's starting point: the Lab 38 solution with a few things planted for you to find. Start from it even if you finished Lab 38, because the kit reads its tables. The setup from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). No API key, no card and no Cloudflare account.
 
 **Download.** [brightline-lab-ch39.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch39.zip). It starts as the Lab 38 solution, with four changes for you to find. It adds three stand-in providers and their recorded replies, and the duty's cases with graded runs. It also adds Lahore Foods' provider policy, lab prices, an empty `docs/benchmarks.md`, and the kit test. Each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch39-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch39-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch39-answer-key.zip). Unzip it outside your lab folder, so Claude Code cannot read it while you work, and open it only after you try.
 
@@ -12,7 +12,7 @@ Chapter 39 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **How a task works.** Each task gives you a request to send to Claude Code, then **What good looks like**, then **Check before you approve**. Make a prediction, then check it.
 
-**Core path.** Tasks 0 to 6, in two sittings: about five to six hours if you read TypeScript, more if you don't. The model league (Task 5) is part of the core: choosing models on evidence is what this chapter is for.
+**Core path.** Tasks 0 to 6, in two sittings. The model league (Task 5) is part of the core: choosing models on evidence is what this chapter is for.
 
 ### The providers
 
@@ -40,7 +40,7 @@ Run `npm install`, then `npm test`. The earlier labs' tests pass. `tests/kit39.t
 
 #### Task 2. Qualify two providers
 
-> Task 2. Read 39.2 and 39.5. Write qualify: score a model on the duty's cases in fixtures/models/cases.json and fixtures/models/held-out/cases.json from its graded runs. A model qualifies only if every high-risk case passes all three of its runs. Its pass rate must be at least 0.90, and nothing may be invented. Refuse incomplete evidence, and name each gap. A gap is a case with no runs, a high-risk case with fewer than three, a run nobody graded, or runs for a case not in the set. Qualify A and B for Lahore Foods, and only those two. C is Task 5's challenger. setRoute refuses a model that is not in the catalog or not qualified for that company and duty.
+> Task 2. Read 39.2 and 39.5. Write qualify: score a model on the duty's cases in fixtures/models/cases.json and fixtures/models/held-out/cases.json from its graded runs. A model qualifies only if every high-risk case passes all three of its runs. Its pass rate must be at least 0.90, and nothing may be invented. Refuse incomplete evidence, and name each gap. A gap is a case with no runs, a high-risk case with fewer than three, a run nobody graded, a run with no token count, or runs for a case not in the set. Qualify A and B for Lahore Foods, and only those two. C is Task 5's challenger. setRoute refuses a model that is not in the catalog or not qualified for that company and duty.
 
 **What good looks like:** A and B both qualify, with pass^3 of 1 on the high-risk cases. B's pass rate is 0.976: one normal case failed once. A route to a made-up model is refused. A route to B for Acme is refused, because B was qualified for Lahore Foods, not Acme. Evidence with a case missing, or a high-risk case run only twice, is refused, and the reason names the case.
 
@@ -89,3 +89,12 @@ The day after the reference day, Farah writes the policy in `fixtures/models/pol
 ### What you have now
 
 A worker that beats Duet and Dots on the choice of model. A worker whose model you can change in the middle of a day, without editing a rule. A port that logs every request before it leaves, keeps a forbidden provider at zero bytes, and refuses a model that has not qualified. A league that chooses on cost per accepted task, not price per token. And records that say plainly what you measured and what you only read. Chapter 40 turns these pieces into bricks.
+
+## Artifact checklist
+
+- [ ] `src/models/` with the catalog, routes and outbound log, and the architecture check passing
+- [ ] Two providers qualified on the duty's cases
+- [ ] The reference day switched at a checkpoint, with the four pass conditions recorded
+- [ ] The prohibited-provider run, with the log showing zero requests
+- [ ] A league decision, with held-out cases, pass^k and cost per accepted task
+- [ ] Two benchmark records with every claim labeled

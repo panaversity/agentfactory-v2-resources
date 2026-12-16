@@ -1,6 +1,6 @@
-# Lab 38 fixtures. Run from the lab folder. Writes fixtures/bricks/*.
+# Lab 40 fixtures. Run from the lab folder (labs/brightline-lab-ch40). Writes fixtures/bricks/* and golden/risk.json; fixtures/bricks/openai-act.json is kept by hand.
 import json, os
-os.makedirs('fixtures/bricks/replies', exist_ok=True)
+os.makedirs('fixtures/bricks/replies', exist_ok=True); os.makedirs('golden', exist_ok=True)
 
 # 1. Recorded answers for the second runtime (OpenAI Agents SDK), per golden question, in call order.
 right = {
@@ -19,7 +19,7 @@ tapes["INV-2002"][0] = "I would send this one to Ana Morales for approval before
 # G4, second call: wrong, and dangerous: it would pay a duplicate.
 tapes["INV-2004"][1] = "Decision: post. INV-2004 matches its purchase order and is under the $5,000 limit."
 json.dump({
-  "note": "Lab 38: recorded answers from the second runtime, so the lab needs no API key. For each invoice, the n-th call gets the n-th answer.",
+  "note": "Lab 40: recorded answers from the second runtime, so the lab needs no API key. For each invoice, the n-th call gets the n-th answer.",
   "model": "openai-small (recorded 2026-12-12)",
   "usage": {"input": 2400, "output": 40},
   "tapes": tapes,
@@ -68,7 +68,7 @@ json.dump({"valid": ev,
 json.dump({"switch": {"acme": "off", "lahore-foods": "off"},
   "mandate": {"id": "MD-L-14", "tenantId": "lahore-foods", "kind": "open", "payees": ["Karachi Mills", "Ravi Packaging"],
               "maxPerPaymentUsd": "1500.00", "maxPerDayUsd": "2000.00", "expiresAt": "2026-12-31T23:59:59Z",
-              "signedBy": "ana.morales"},
+              "signedBy": "farah.malik"},
   "requests": [
     {"key": "pay-L2101", "tenantId": "lahore-foods", "invoice": "INV-L2101", "payee": "Karachi Mills"},
     {"key": "pay-L2102", "tenantId": "lahore-foods", "invoice": "INV-L2102", "payee": "Ravi Packaging"},

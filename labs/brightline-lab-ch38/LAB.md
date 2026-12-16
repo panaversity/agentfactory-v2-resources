@@ -4,7 +4,7 @@ Chapter 38 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **What you do.** Lahore Foods gives Brightline's AP worker a standing duty: watch supplier bills and the payment run, tell Farah Malik, the finance lead, when something is at risk, and ask her before paying anyone, changing the run or writing to a supplier. You make the worker ambient, and you test it on one fixed day, the reference day, with a restart in the middle.
 
-**What you need.** Your Lab 37 folder (the First Reference Worker), or the lab's starting point. The setup from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). No API key, no card and no Cloudflare account. Tasks 8 and 9 are optional.
+**What you need.** Your Lab 37 folder (the First Reference Worker), or the lab's starting point. The setup from [32.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/set-up-once-with-claude-code/). No API key, no card and no Cloudflare account. Tasks 8 to 10 are optional.
 
 **Download.** [brightline-lab-ch38.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38.zip). It starts as the Lab 37 solution. It adds the reference day and three quiet days as events, Lahore Foods' books, recorded model replies, a stand-in supplier portal, a stand-in sandbox, and the kit test. Each task's answer key is its own download, such as [Task 1's answer key](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38-key-task-1.md). For another task, change the number at the end of that address. The complete solution is one more download, [brightline-lab-ch38-answer-key.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch38-answer-key.zip). Unzip it outside your lab folder, so Claude Code cannot read it while you work, and open it only after you try.
 
@@ -12,7 +12,7 @@ Chapter 38 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **How a task works.** Each task gives you a request to send to Claude Code, then **What good looks like**, then **Check before you approve**. Make a prediction, then check it.
 
-**Core path.** Tasks 0 to 7, in three sittings: about six to seven hours if you read TypeScript, eight to ten if you don't. Task 4 is the longest. **Extension.** Task 8, the browser, Task 9, the computer, and Task 10, work nobody assigned, about 45 minutes each. The core tasks are enough for the next chapter.
+**Core path.** Tasks 0 to 7, in three sittings. Task 4 is the longest. **Extension.** Task 8, the browser, Task 9, the computer, and Task 10, work nobody assigned, one sitting each. The core tasks are enough for the next chapter.
 
 ### The reference day
 
@@ -128,3 +128,17 @@ Run `npm install`, then `npm test`. The earlier labs' tests pass. `tests/kit38.t
 ### What you have now
 
 A worker that holds a standing duty, wakes on events, notices what matters, finds work nobody assigned and proposes before it adds a duty, stays quiet when nothing does, keeps every commitment in the record across a restart, acts under its own identity within limits, and acts only on an approval of what Farah actually saw. It meets Duet and Dots on the reference day's work, and it beats them on what Lahore Foods can check: every event once, every figure from the record, every approval bound to what Farah saw, and a runtime that costs almost nothing while it waits. Chapter 39 keeps this worker and changes the model under it.
+
+## Artifact checklist
+
+- [ ] The reference day's fixtures and answer key
+- [ ] The standing duty as data, with its plain-words read-back
+- [ ] Event keys and action keys, with the duplicate and redelivery tests passing
+- [ ] The payroll rule and dates in code, with every option checked
+- [ ] The day run end to end with a restart: two notifications on one task
+- [ ] Three quiet days with no alerts
+- [ ] The worker's own principal, email address, keys in the vault and spending limits, with every action on the record
+- [ ] An approval bound to a revision, refused after a newer fact
+- [ ] A browser session limited to allowed sites, with a planted injection page that changes nothing
+- [ ] A month-end workbook built in a sandbox with no internet and no keys, checked against the books
+- [ ] Work nobody assigned: one task in the brief, one proposed duty with the events behind it, and a decline that holds

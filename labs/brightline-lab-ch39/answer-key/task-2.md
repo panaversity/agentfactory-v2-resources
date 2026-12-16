@@ -12,4 +12,4 @@
 
 Qualification is per company and duty. B is qualified for Lahore Foods' supplier payments, so a route to B for Acme is refused until it is qualified there.
 
-**Incomplete evidence.** `evidenceGaps` checks every case before anything is scored: no runs, fewer than k runs on a high-risk case, a run without `ok`, `accepted` or `reviewMinutes`, or runs for a case not in the set. `qualify` refuses while any gap remains and names the cases. Scoring only the runs that exist would let a missing case raise the pass rate.
+**Incomplete evidence.** `evidenceGaps` checks every case before anything is scored: no runs, fewer than k runs on a high-risk case, a run without `ok`, `accepted` or `reviewMinutes`, a run with no token count, or runs for a case not in the set. `qualify` refuses while any gap remains and names the cases. Scoring only the runs that exist would let a missing case raise the pass rate.

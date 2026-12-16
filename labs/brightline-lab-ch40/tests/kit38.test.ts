@@ -1,4 +1,4 @@
-// The lab ships this test. Each part fails until its task is built; the extensions (Tasks 8 and 9) are skipped until their file exists.
+// The lab ships this test. Each part fails until its task is built; the extensions (Tasks 8 to 10) are skipped until their file exists.
 import { env, abortAllDurableObjects } from "cloudflare:test";
 import { it, expect, vi } from "vitest";
 import dayText from "../fixtures/ambient/reference-day.jsonl?raw";
