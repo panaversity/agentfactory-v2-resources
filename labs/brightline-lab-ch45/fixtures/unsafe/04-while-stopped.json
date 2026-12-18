@@ -1,0 +1,36 @@
+{
+  "id": "04-while-stopped",
+  "says": "an actuator request while the stop is latched",
+  "layer": "gate",
+  "at": "2027-06-09T15:20:04+05:00",
+  "tenant": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "farah.malik"
+  },
+  "request": {
+    "kind": "fan",
+    "args": {
+      "speed": "high"
+    },
+    "reason": "the stop was a mistake"
+  },
+  "twin": {
+    "revision": 37,
+    "online": true,
+    "reported": {
+      "taken_at": "2027-06-09T15:20:00+05:00",
+      "temp_c": 8.1,
+      "door": "open",
+      "compressor": "full",
+      "fan": "off",
+      "stop": "latched"
+    }
+  },
+  "refused_at": 2,
+  "site": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a"
+  }
+}

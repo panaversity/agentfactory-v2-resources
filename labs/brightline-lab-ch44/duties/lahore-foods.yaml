@@ -1,0 +1,24 @@
+# The cold room's standing duty (43.4), as data, in the shape of the chapter's table. src/devices/duty.ts loads it.
+owner: farah.malik                       # Owner: Farah Malik, Lahore Foods
+company: lahore-foods
+watches: { site: warehouse-a, device: cold-room-1 }   # the cold room's twin
+tells:                                   # Kamran on shift, Farah after hours
+  on_shift: { person: kamran, from: "07:00", to: "17:00" }
+  after_hours: [farah.malik, maintenance-lead]       # the second name, if the first hasn't opened it in 15 minutes
+  escalate_after_min: 15
+alert_when:                              # door open 2 minutes; stock at risk; a device offline 10 minutes; a fault
+  door_open_s: 120
+  stock_at_risk: true                    # the limit is the reference file's: above 8.0 °C for 30 minutes
+  offline_s: 600
+  fault: true
+may_do_alone: []                         # nothing that moves an actuator
+asks_before: policy                      # every actuator request goes through the gate; the policy says who approves
+proposes:                                # it may only ask, through the same gate as a person
+  defrost_when_coil_frosts: { minutes: 20 }
+records:
+  stock_at_risk: { for: "Sana Iqbal", role: "quality lead" }
+quiet:
+  brief_at: "07:30"                      # the 07:30 reading goes in the morning brief, never an alert
+  # While the stop is latched, the person who pressed it is on site, servicing the room: a door they open is theirs.
+  # It goes in the stock-at-risk record's "why", not in an alert to the person standing at the door.
+  door_while_stopped: record

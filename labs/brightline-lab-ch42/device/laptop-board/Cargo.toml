@@ -1,0 +1,11 @@
+# The laptop board: a stand-in for the cold room's controller. It feeds events into device/rules and carries actions out.
+[package]
+name = "laptop-board"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+rules = { path = "../rules" }
+serde_json = "=1.0.157"

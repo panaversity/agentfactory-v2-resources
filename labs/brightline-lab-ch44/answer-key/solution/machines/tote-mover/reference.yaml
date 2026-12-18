@@ -1,0 +1,22 @@
+# The tote mover's reference file (Lab 44, Task 3), written from machines/tote-mover/API.md and read against it, rule
+# by rule. The driver (src/devices/tote-mover/) and the gate read it. The mover keeps all of these rules itself too.
+device: tote-mover-1
+kind: tote-mover (a humanoid, from a vendor)
+vendor_api: "1.4"            # the interface version the driver's contract tests run against; a new one is a change of its own
+measures:
+  battery_pct: { unit: "%" }
+  place:       { values: [line-end, bay-1, bay-2] }
+  state:       { values: [idle, busy, stopped] }
+adjustable: {}               # nothing: the mover takes jobs. No angle, no speed, no path
+places:
+  line-end: { metres: 0, note: "the packing line's end, beside the charger" }
+  bay-1:    { metres: 20 }
+  bay-2:    { metres: 36, zone: door-zone, note: "the cold room's dispatch bay" }
+zones:
+  door-zone: { from_metres: 30, to_metres: 40, closed_while: "the cold room's dispatch door is open", the_mover: "waits at the zone's edge" }
+totes: [T-101, T-102, T-103, T-104, T-105, T-106, T-107, T-108, T-109, T-110, T-111, T-112, T-113, T-114, T-115, T-116, T-117, T-118, T-119, T-120]
+limits:
+  - new_job_min_battery_pct: 30   # below it the mover refuses a new job; one it has already taken, it finishes
+  - job_ids_never_reused: true    # the caller chooses the id; the same id again is the same job
+  - jobs_only: true               # a tote, a from and a to: never a joint angle, a speed or a path
+  - stop_reset_by: a person at the mover's panel

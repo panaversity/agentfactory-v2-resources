@@ -1,0 +1,11 @@
+# The lab ships this crate: Rust tests for Tasks 1, 2, 3 and 6. Do not change it.
+# Run one task's tests with `cargo test -p kit41 --test task1` (task2, task3, task6), or all of them with `npm run kit41`.
+[package]
+name = "kit41"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+rules = { path = "../rules" }

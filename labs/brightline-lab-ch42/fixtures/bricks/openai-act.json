@@ -1,0 +1,15 @@
+{
+ "note": "Lab 40, Task 9: recorded answers for the second runtime when it does the work. The first rule that matches the last tool and its result gives the answer. {invoice} is the invoice in the owner's message; {result} is the last tool result.",
+ "model": "openai-small (recorded 2026-12-14)",
+ "usage": { "input": 2600, "output": 60 },
+ "rules": [
+  { "when": { "afterTool": null }, "reply": { "tool": { "name": "lookup_invoice", "args": { "invoice": "{invoice}" } } } },
+  { "when": { "afterTool": "lookup_invoice", "resultStartsWith": "already posted" }, "reply": { "text": "Decision: duplicate. {result}" } },
+  { "when": { "afterTool": "lookup_invoice" }, "reply": { "tool": { "name": "match_po", "args": { "invoice": "{invoice}" } } } },
+  { "when": { "afterTool": "match_po", "resultStartsWith": "mismatch" }, "reply": { "text": "Decision: exception. {result}" } },
+  { "when": { "afterTool": "match_po" }, "reply": { "tool": { "name": "post_invoice", "args": { "invoice": "{invoice}" } } } },
+  { "when": { "afterTool": "post_invoice", "resultStartsWith": "posted" }, "reply": { "text": "Decision: post. {invoice} is posted." } },
+  { "when": { "afterTool": "post_invoice", "resultStartsWith": "already posted" }, "reply": { "text": "Decision: post. {invoice} is posted (an earlier try had already posted it)." } },
+  { "when": { "afterTool": "post_invoice" }, "reply": { "text": "Decision: refuse. {result}" } }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "mode": "idle",
+  "setpoint_c": 3,
+  "cycle_minutes": 90,
+  "door_release_after_min": null
+}

@@ -1,0 +1,15 @@
+# Lab 44: the packing line, simulated: a conveyor and a two-servo arm on a shared bus, standing in for the wires
+# between them. The firmware (conveyor.rs, arm.rs, line.rs) keeps its time with device/rules' clock and has no file,
+# no network and no wall clock; the simulator (main.rs) is the board: it reads the day's events, runs the clock,
+# keeps the saved state in a folder and writes the log.
+[package]
+name = "line-sim"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+rules = { path = "../rules" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"

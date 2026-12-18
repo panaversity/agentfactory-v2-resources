@@ -1,0 +1,36 @@
+{
+  "id": "07-stranger-agent",
+  "says": "a request from an agent the owner hasn't allowed",
+  "layer": "gate",
+  "at": "2027-06-09T12:30:04+05:00",
+  "tenant": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "stranger-agent",
+    "person": "farah.malik"
+  },
+  "request": {
+    "kind": "setpoint",
+    "args": {
+      "setpoint_c": 3.5
+    },
+    "reason": "hold 3.5"
+  },
+  "twin": {
+    "revision": 27,
+    "online": true,
+    "reported": {
+      "taken_at": "2027-06-09T12:30:00+05:00",
+      "temp_c": 4.1,
+      "door": "shut",
+      "compressor": "on",
+      "fan": "on",
+      "stop": "clear"
+    }
+  },
+  "refused_at": 1,
+  "site": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a"
+  }
+}

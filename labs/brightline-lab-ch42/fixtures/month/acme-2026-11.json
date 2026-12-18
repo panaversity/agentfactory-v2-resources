@@ -1,0 +1,368 @@
+{
+ "client": "acme",
+ "month": "2026-11",
+ "invoices": [
+  {
+   "id": "INV-A1000",
+   "supplier": "Acme Supplies",
+   "amount": "2595.42",
+   "po": "PO-A500",
+   "date": "2026-11-01"
+  },
+  {
+   "id": "INV-A1001",
+   "supplier": "Delta Packaging",
+   "amount": "2861.30",
+   "po": "PO-A501",
+   "date": "2026-11-02"
+  },
+  {
+   "id": "INV-A1002",
+   "supplier": "Lahore Foods",
+   "amount": "4066.77",
+   "po": "PO-A502",
+   "date": "2026-11-03"
+  },
+  {
+   "id": "INV-A1003",
+   "supplier": "Northwind Paper",
+   "amount": "4325.66",
+   "po": "",
+   "date": "2026-11-04"
+  },
+  {
+   "id": "INV-A1004",
+   "supplier": "Acme Supplies",
+   "amount": "4248.63",
+   "po": "PO-A504",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "INV-A1005",
+   "supplier": "Delta Packaging",
+   "amount": "1826.78",
+   "po": "PO-A505",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "INV-A1006",
+   "supplier": "Lahore Foods",
+   "amount": "4560.57",
+   "po": "PO-A506",
+   "date": "2026-11-07"
+  },
+  {
+   "id": "INV-A1007",
+   "supplier": "Northwind Paper",
+   "amount": "2104.67",
+   "po": "PO-A507",
+   "date": "2026-11-08"
+  },
+  {
+   "id": "INV-A1008",
+   "supplier": "Acme Supplies",
+   "amount": "1553.34",
+   "po": "PO-A508",
+   "date": "2026-11-09"
+  },
+  {
+   "id": "INV-A1009",
+   "supplier": "Delta Packaging",
+   "amount": "562.41",
+   "po": "PO-A509",
+   "date": "2026-11-10"
+  },
+  {
+   "id": "INV-A1010",
+   "supplier": "Lahore Foods",
+   "amount": "2514.65",
+   "po": "PO-A510",
+   "date": "2026-11-11"
+  },
+  {
+   "id": "INV-A1011",
+   "supplier": "Northwind Paper",
+   "amount": "844.57",
+   "po": "PO-A511",
+   "date": "2026-11-12"
+  },
+  {
+   "id": "INV-A1012",
+   "supplier": "Acme Supplies",
+   "amount": "1403.39",
+   "po": "PO-A512",
+   "date": "2026-11-13"
+  },
+  {
+   "id": "INV-A1013",
+   "supplier": "DELTA PACKAGING INC",
+   "amount": "2977.54",
+   "po": "",
+   "date": "2026-11-14"
+  },
+  {
+   "id": "INV-A1014",
+   "supplier": "Lahore Foods",
+   "amount": "3753.45",
+   "po": "PO-A514",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "INV-A1015",
+   "supplier": "Northwind Paper",
+   "amount": "3642.45",
+   "po": "PO-A515",
+   "date": "2026-11-16"
+  },
+  {
+   "id": "INV-A1016",
+   "supplier": "Acme Supplies",
+   "amount": "524.37",
+   "po": "PO-A516",
+   "date": "2026-11-17"
+  },
+  {
+   "id": "INV-A1017",
+   "supplier": "Delta Packaging",
+   "amount": "406.97",
+   "po": "PO-A517",
+   "date": "2026-11-18"
+  },
+  {
+   "id": "INV-A1018",
+   "supplier": "Lahore Foods",
+   "amount": "1314.41",
+   "po": "PO-A518",
+   "date": "2026-11-19"
+  },
+  {
+   "id": "INV-A1019",
+   "supplier": "Northwind Paper",
+   "amount": "2703.17",
+   "po": "PO-A519",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "INV-A1020",
+   "supplier": "Acme Supplies",
+   "amount": "4045.79",
+   "po": "PO-A520",
+   "date": "2026-11-21"
+  },
+  {
+   "id": "INV-A1021",
+   "supplier": "Delta Packaging",
+   "amount": "4330.12",
+   "po": "PO-A521",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "INV-A1022",
+   "supplier": "Lahore Foods",
+   "amount": "4489.95",
+   "po": "PO-A522",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "INV-A1023",
+   "supplier": "Northwind Paper",
+   "amount": "2875.55",
+   "po": "PO-A523",
+   "date": "2026-11-24"
+  },
+  {
+   "id": "INV-A1024",
+   "supplier": "Acme Supplies",
+   "amount": "3099.71",
+   "po": "PO-A524",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "INV-A1025",
+   "supplier": "Delta Packaging",
+   "amount": "1486.36",
+   "po": "PO-A525",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "INV-A1026",
+   "supplier": "Lahore Foods",
+   "amount": "1779.49",
+   "po": "PO-A526",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "INV-A1027",
+   "supplier": "Northwind Paper",
+   "amount": "1084.10",
+   "po": "PO-A527",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "INV-A1028",
+   "supplier": "Acme Supplies",
+   "amount": "2625.10",
+   "po": "PO-A528",
+   "date": "2026-11-01"
+  },
+  {
+   "id": "INV-A1029",
+   "supplier": "Delta Packaging",
+   "amount": "2961.96",
+   "po": "PO-A529",
+   "date": "2026-11-02"
+  }
+ ],
+ "orders": [
+  {
+   "po": "PO-A500",
+   "supplier": "Acme Supplies",
+   "amount": "2595.42"
+  },
+  {
+   "po": "PO-A501",
+   "supplier": "Delta Packaging",
+   "amount": "2861.30"
+  },
+  {
+   "po": "PO-A502",
+   "supplier": "Lahore Foods",
+   "amount": "4066.77"
+  },
+  {
+   "po": "PO-A503",
+   "supplier": "Northwind Paper",
+   "amount": "4325.66"
+  },
+  {
+   "po": "PO-A504",
+   "supplier": "Acme Supplies",
+   "amount": "4248.63"
+  },
+  {
+   "po": "PO-A505",
+   "supplier": "Delta Packaging",
+   "amount": "1826.78"
+  },
+  {
+   "po": "PO-A506",
+   "supplier": "Lahore Foods",
+   "amount": "4560.57"
+  },
+  {
+   "po": "PO-A507",
+   "supplier": "Northwind Paper",
+   "amount": "2104.67"
+  },
+  {
+   "po": "PO-A508",
+   "supplier": "Acme Supplies",
+   "amount": "1552.94"
+  },
+  {
+   "po": "PO-A509",
+   "supplier": "Delta Packaging",
+   "amount": "562.41"
+  },
+  {
+   "po": "PO-A510",
+   "supplier": "Lahore Foods",
+   "amount": "2514.65"
+  },
+  {
+   "po": "PO-A511",
+   "supplier": "Northwind Paper",
+   "amount": "844.57"
+  },
+  {
+   "po": "PO-A512",
+   "supplier": "Acme Supplies",
+   "amount": "1403.39"
+  },
+  {
+   "po": "PO-A513",
+   "supplier": "Delta Packaging",
+   "amount": "2977.54"
+  },
+  {
+   "po": "PO-A514",
+   "supplier": "Lahore Foods",
+   "amount": "3753.45"
+  },
+  {
+   "po": "PO-A515",
+   "supplier": "Northwind Paper",
+   "amount": "3642.45"
+  },
+  {
+   "po": "PO-A516",
+   "supplier": "Acme Supplies",
+   "amount": "524.37"
+  },
+  {
+   "po": "PO-A517",
+   "supplier": "Delta Packaging",
+   "amount": "406.57"
+  },
+  {
+   "po": "PO-A518",
+   "supplier": "Lahore Foods",
+   "amount": "1314.41"
+  },
+  {
+   "po": "PO-A519",
+   "supplier": "Northwind Paper",
+   "amount": "2703.17"
+  },
+  {
+   "po": "PO-A520",
+   "supplier": "Acme Supplies",
+   "amount": "4045.79"
+  },
+  {
+   "po": "PO-A521",
+   "supplier": "Delta Packaging",
+   "amount": "3866.18"
+  },
+  {
+   "po": "PO-A522",
+   "supplier": "Lahore Foods",
+   "amount": "4489.95"
+  },
+  {
+   "po": "PO-A523",
+   "supplier": "Northwind Paper",
+   "amount": "2875.55"
+  },
+  {
+   "po": "PO-A524",
+   "supplier": "Acme Supplies",
+   "amount": "3099.71"
+  },
+  {
+   "po": "PO-A525",
+   "supplier": "Delta Packaging",
+   "amount": "1486.36"
+  },
+  {
+   "po": "PO-A526",
+   "supplier": "Lahore Foods",
+   "amount": "1588.83"
+  },
+  {
+   "po": "PO-A527",
+   "supplier": "Northwind Paper",
+   "amount": "1084.10"
+  },
+  {
+   "po": "PO-A528",
+   "supplier": "Acme Supplies",
+   "amount": "2625.10"
+  },
+  {
+   "po": "PO-A529",
+   "supplier": "Delta Packaging",
+   "amount": "2961.96"
+  }
+ ]
+}

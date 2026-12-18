@@ -1,0 +1,16 @@
+{
+  "message": "Kamran forwards today's delivery note from the carton supplier (fixtures/delivery-note-0609.txt)",
+  "as": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "kamran"
+  },
+  "calls": [
+    {
+      "at": "2027-06-09T09:41:30+05:00",
+      "name": "read_site",
+      "arguments": {}
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "bank-9100",
+  "at": "2026-11-24T09:10:00+05:00",
+  "source": "bank_feed",
+  "to": "LF-OPERATING-0042",
+  "kind": "credit",
+  "payer": "Gulberg Catering (customer)",
+  "amount": 20000
+}

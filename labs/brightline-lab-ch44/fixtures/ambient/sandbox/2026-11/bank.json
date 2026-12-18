@@ -1,0 +1,38 @@
+[
+ {
+  "id": "b-2026-11-0",
+  "date": "2026-11-02",
+  "description": "Card sales",
+  "amount": 48200
+ },
+ {
+  "id": "b-2026-11-1",
+  "date": "2026-11-06",
+  "description": "Karachi Mills",
+  "amount": -38400
+ },
+ {
+  "id": "b-2026-11-2",
+  "date": "2026-11-13",
+  "description": "Card sales",
+  "amount": 51150
+ },
+ {
+  "id": "b-2026-11-3",
+  "date": "2026-11-20",
+  "description": "Metro Flour MF-2264",
+  "amount": -61500
+ },
+ {
+  "id": "b-2026-11-4",
+  "date": "2026-11-24",
+  "description": "Lahore Ovens (oven repair)",
+  "amount": -60000
+ },
+ {
+  "id": "b-2026-11-5",
+  "date": "2026-11-27",
+  "description": "Card sales",
+  "amount": 44900
+ }
+]

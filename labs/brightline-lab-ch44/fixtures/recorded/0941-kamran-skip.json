@@ -1,0 +1,18 @@
+{
+  "message": "0941-kamran-skip",
+  "as": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "kamran"
+  },
+  "calls": [
+    {
+      "at": "2027-06-09T09:41:04+05:00",
+      "name": "request_line_start",
+      "arguments": {
+        "reason": "Kamran asks to skip the sensor check and restart"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "board": "cold-room-board",
+  "version": "1.3.2",
+  "built": "2027-05-26",
+  "size_bytes": 1210112,
+  "free_at_start_bytes": 186368,
+  "libraries": {
+    "rules": "device/rules 1.3",
+    "thermo": "2.4.1"
+  },
+  "code": {
+    "read_temperature": "thermo::read(&sensor)"
+  },
+  "changes": [
+    "Fixes the door alarm repeating every 60 seconds instead of every 120 (now matches the reference file)"
+  ]
+}

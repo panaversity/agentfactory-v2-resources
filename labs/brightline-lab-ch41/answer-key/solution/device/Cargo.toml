@@ -1,0 +1,7 @@
+# Lab 41: the cold room's device code. One cargo workspace, built and tested on your laptop: no board, no chip toolchain.
+#   rules/         the limits and the five rules, with no hardware, no clock, no file and no network
+#   laptop-board/  feeds the day's events in and carries actions out; keeps the stop latch in a file
+#   kit41/         the lab's own tests (do not change them)
+[workspace]
+resolver = "3"
+members = ["rules", "laptop-board", "kit41"]

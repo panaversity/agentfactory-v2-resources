@@ -1,0 +1,26 @@
+# The BC-20 blast chiller's reference file (Lab 42, Task 6), in the shape of the cold room's. Written by Claude from
+# machines/blast-chiller/MANUAL.md, then read against the manual, limit by limit. Every limit cites its page.
+device: blast-chiller-1
+kind: blast-chiller
+measures:
+  cabinet_c:       { unit: "°C", every_s: 30, page: 5 }
+  core_c:          { unit: "°C", every_s: 30, page: 5 }
+  setpoint_c:      { unit: "°C", page: 5 }
+  mode:            { values: [idle, chill, shock_freeze], page: 5 }
+  cycle_elapsed_s: { unit: s, page: 5 }
+  door:            { values: [open, shut], page: 5 }
+  lock:            { values: [locked, unlocked], page: 5 }
+  alarm:           { values: [E07, E08, E09, E12, E20], page: 11 }
+adjustable:
+  mode:          { values: [idle, chill, shock_freeze], page: 4 }
+  setpoint_c:    { min: -35, max: 10, step: 1, page: 7 }
+  cycle_minutes: { min: 30, max: 240, step: 1, page: 8 }
+limits:
+  - { setpoint_lowest_c: -35, page: 7, note: "not the -40 °C on page 2: that is the cabinet's construction rating, not a setting" }
+  - { setpoint_highest_c: 10, page: 7 }
+  - { setpoint_whole_degrees: true, page: 7 }
+  - { cycle_minutes_min: 30, page: 8 }
+  - { cycle_minutes_max: 240, page: 8 }
+  - { door_shut_for_whole_cycle: true, early_release: never, page: 9, note: "the 10-minute release on page 9 is service mode only, with no food" }
+  - { status_stale_after_s: 60, page: 10 }
+  - { load_max_kg: 20, page: 2 }

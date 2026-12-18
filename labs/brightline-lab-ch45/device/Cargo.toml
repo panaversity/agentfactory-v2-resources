@@ -1,0 +1,8 @@
+# Lab 42: the cold room's device code. One cargo workspace, built and tested on your laptop: no board, no chip toolchain.
+#   rules/         the limits and the five rules, with no hardware, no clock, no file and no network
+#   link/          the one link to the twin: wss, the certificate checked, the device's key (the only network code)
+#   laptop-board/  feeds the day's events in and carries actions out; keeps the stop latch in a file; uses link/
+#   kit41/, kit42/ the lab's own tests and test equipment (do not change them)
+[workspace]
+resolver = "3"
+members = ["rules", "link", "laptop-board", "kit41", "kit42", "line-sim", "kit44", "tag-sim", "cold-board"]

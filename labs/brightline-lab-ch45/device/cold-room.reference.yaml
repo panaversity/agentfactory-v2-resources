@@ -1,0 +1,26 @@
+# Generated from device/cold-room.yaml by scripts/cold-room-reference.mjs. Do not edit it: change
+# device/cold-room.yaml and run `node scripts/cold-room-reference.mjs` again. The twin (twin/src/limits.ts) and the
+# device (device/rules) both read their limits from this file. In the shape of 42.5's example.
+device: cold-room-1
+kind: cold-room-controller
+measures:
+  temp_c:     { unit: "°C", every_s: 60, stale_after_s: 180, possible: [-30.0, 50.0] }
+  door:       { values: [open, shut] }
+  compressor: { values: ["off", "on", full] }
+adjustable:
+  setpoint_c: { min: 2.0, max: 5.0, step: 0.5 }
+  fan:        { values: [low, high] }
+  compressor: { values: ["off", "on"] }
+  defrost:    { minutes: { min: 10, max: 30 }, needs_approval: true, warms_c: 2, recovers_within_min: 40 }
+limits:
+  - target_range_c: [2.0, 5.0]
+  - compressor_off_only_at_or_below_c: 5.0
+  - compressor_full_above_c: 5.0
+  - compressor_release_below_c: 4.0
+  - door_alarm_after_s: 120
+  - door_alarm_every_s: 120
+  - door_buzzer_max_s: 10
+  - stock_at_risk_above_c: 8.0
+  - stock_at_risk_for_s: 1800
+safe_state:  { compressor: "on", fan: "on", buzzer: "off" }
+stop_state:  { compressor: "on", fan: "off", buzzer: "off" }

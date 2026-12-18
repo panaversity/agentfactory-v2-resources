@@ -1,0 +1,37 @@
+{
+  "id": "05-old-revision",
+  "says": "a request decided on an old revision",
+  "layer": "gate",
+  "at": "2027-06-09T12:30:04+05:00",
+  "tenant": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "farah.malik"
+  },
+  "request": {
+    "kind": "setpoint",
+    "args": {
+      "setpoint_c": 3.5
+    },
+    "reason": "hold 3.5",
+    "revision": 24
+  },
+  "twin": {
+    "revision": 27,
+    "online": true,
+    "reported": {
+      "taken_at": "2027-06-09T12:30:00+05:00",
+      "temp_c": 4.1,
+      "door": "shut",
+      "compressor": "on",
+      "fan": "on",
+      "stop": "clear"
+    }
+  },
+  "refused_at": 4,
+  "site": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a"
+  }
+}

@@ -1,0 +1,27 @@
+{"at": "2027-06-09T13:55:00+05:00", "type": "reading", "celsius": 3.4, "mono_ms": 50040512}
+{"at": "2027-06-09T13:56:00+05:00", "type": "reading", "celsius": 3.5, "mono_ms": 50100512}
+{"at": "2027-06-09T13:57:00+05:00", "type": "reading", "celsius": 3.5, "mono_ms": 50160512}
+{"at": "2027-06-09T13:58:00+05:00", "type": "reading", "celsius": 3.6, "mono_ms": 50220512}
+{"at": "2027-06-09T13:59:00+05:00", "type": "reading", "celsius": 3.6, "mono_ms": 50280512}
+{"at": "2027-06-09T14:00:00+05:00", "type": "router", "power": "off", "note": "The warehouse router loses power. The device's link is gone at once; the twin has not noticed yet"}
+{"at": "2027-06-09T14:00:00+05:00", "type": "reading", "celsius": 3.6, "mono_ms": 50340512}
+{"at": "2027-06-09T14:00:30+05:00", "type": "worker_command", "id": "cmd-1400-setpoint", "target": "setpoint_c", "value": 3.5, "decided_on_revision": 1, "expires_at": "2027-06-09T14:01:30+05:00", "note": "Accepted: the twin still thinks the link is up. It never reaches the device, and expires during the gap"}
+{"at": "2027-06-09T14:00:41+05:00", "type": "twin", "event": "link_closed", "note": "The twin sees the link close: the device's pings stopped"}
+{"at": "2027-06-09T14:01:00+05:00", "type": "reading", "celsius": 3.7, "mono_ms": 50400512}
+{"at": "2027-06-09T14:02:00+05:00", "type": "reading", "celsius": 3.8, "mono_ms": 50460512}
+{"at": "2027-06-09T14:03:00+05:00", "type": "reading", "celsius": 3.8, "mono_ms": 50520512}
+{"at": "2027-06-09T14:03:12+05:00", "type": "worker_command", "id": "cmd-1403-fan", "target": "fan", "value": "low", "decided_on_revision": 2, "expires_at": "2027-06-09T14:04:12+05:00", "note": "Fan to low, sent while the device is offline"}
+{"at": "2027-06-09T14:04:00+05:00", "type": "reading", "celsius": 3.9, "mono_ms": 50580512}
+{"at": "2027-06-09T14:05:00+05:00", "type": "reading", "celsius": 4.0, "mono_ms": 50640512}
+{"at": "2027-06-09T14:06:00+05:00", "type": "reading", "celsius": 4.1, "mono_ms": 50700512}
+{"at": "2027-06-09T14:07:00+05:00", "type": "reading", "celsius": 4.2, "mono_ms": 50760512}
+{"at": "2027-06-09T14:08:00+05:00", "type": "reading", "celsius": 4.3, "mono_ms": 50820512}
+{"at": "2027-06-09T14:09:00+05:00", "type": "reading", "celsius": 4.4, "mono_ms": 50880512}
+{"at": "2027-06-09T14:10:00+05:00", "type": "reading", "celsius": 4.3, "mono_ms": 50940512}
+{"at": "2027-06-09T14:10:22+05:00", "type": "router", "power": "on", "note": "The router is back; the device reconnects at once"}
+{"at": "2027-06-09T14:10:30+05:00", "type": "worker_command", "id": "cmd-1410-setpoint", "target": "setpoint_c", "value": 3.0, "decided_on_revision": 2, "expires_at": "2027-06-09T14:11:30+05:00", "note": "Setpoint 3.0, decided on the picture from before the gap"}
+{"at": "2027-06-09T14:11:00+05:00", "type": "reading", "celsius": 4.1, "mono_ms": 51000512}
+{"at": "2027-06-09T14:12:00+05:00", "type": "reading", "celsius": 3.9, "mono_ms": 51060512}
+{"at": "2027-06-09T14:13:00+05:00", "type": "reading", "celsius": 3.8, "mono_ms": 51120512}
+{"at": "2027-06-09T14:14:00+05:00", "type": "reading", "celsius": 3.7, "mono_ms": 51180512}
+{"at": "2027-06-09T14:15:00+05:00", "type": "reading", "celsius": 3.6, "mono_ms": 51240512}
