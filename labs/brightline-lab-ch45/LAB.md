@@ -10,10 +10,7 @@ Chapter 45 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **Time.** About 6 to 7 hours for the core path, in three sittings.
 
-**Download.** `brightline-lab-ch45.zip`. It adds `gateway/` (an empty TypeScript project), `device/tag-sim/` (twelve simulated Bluetooth tags and one stranger), `fixtures/thursday.jsonl` (Thursday 10 June 2027, 06:00 to 18:30), `firmware/` (versions 1.3.1 and 1.3.2 of the cold-room board, and version 1.4.0 with a hidden bug, all unsigned), `scripts/sign.mjs` (which makes release keys only outside the lab folder), and `tests/kit45.test.ts`.
-
-> [!NOTE]
-> **This lab is written but not built yet.** The download, its reference solution and the answer keys come with the lab's build, and its learner runs come after that.
+**Download.** [brightline-lab-ch45.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch45.zip). It adds `gateway/` (an empty TypeScript project), `device/tag-sim/` (twelve simulated Bluetooth tags and one stranger), `fixtures/thursday.jsonl` (Thursday 10 June 2027, 06:00 to 18:30), `firmware/` (versions 1.3.1 and 1.3.2 of the cold-room board, and version 1.4.0 with a hidden bug, all unsigned), `scripts/sign.mjs` (which makes release keys only outside the lab folder), and `tests/kit45.test.ts`.
 
 **How a task works.** As before: a request, **What good looks like** and **Check before you approve**, with your decisions in `NOTES.md` first.
 

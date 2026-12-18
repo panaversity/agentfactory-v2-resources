@@ -10,10 +10,7 @@ Chapter 44 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **Time.** About 6 to 7 hours for the core path, in three sittings. Task 6, the fault run, takes about an hour, most of it reading the results.
 
-**Download.** `brightline-lab-ch44.zip`. It adds `device/line-sim/` (a simulated conveyor and arm that run `device/rules` style firmware), `machines/tote-mover/` (a simulated vendor mover with its own interface, documented in `API.md`, and its own zones and battery), `fixtures/line-shift.jsonl` (the events from 09:00 to 11:00), `fixtures/attacks/` (the six attacks of 44.3), `harness/faults.yaml` (the six faults), and `tests/kit44.test.ts`.
-
-> [!NOTE]
-> **This lab is written but not built yet.** The download, its reference solution and the answer keys come with the lab's build, and its learner runs come after that.
+**Download.** [brightline-lab-ch44.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch44.zip). It adds `device/line-sim/` (a simulated conveyor and arm that run `device/rules` style firmware), `machines/tote-mover/` (a simulated vendor mover with its own interface, documented in `API.md`, and its own zones and battery), `fixtures/line-shift.jsonl` (the events from 09:00 to 11:00), `fixtures/attacks/` (the six attacks of 44.3), `harness/faults.yaml` (the six faults), and `tests/kit44.test.ts`.
 
 **How a task works.** As before: a request, **What good looks like** and **Check before you approve**, with your decisions in `NOTES.md` first.
 
