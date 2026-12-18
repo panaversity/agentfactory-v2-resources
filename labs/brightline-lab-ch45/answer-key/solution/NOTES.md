@@ -4,7 +4,7 @@ One learner's answers, for comparison. Yours are yours: the keys say what to che
 
 ## Task 0
 
-`npm run kit45`: Labs 32 to 44 pass (220 tests), and so does the kit's Task 0 test: its stand-in broker starts with a configuration of its own and enforces it. (No real Mosquitto: the kit's stand-in loads the three files the gateway writes and enforces them as Mosquitto does, without TLS, since it has no socket.) The kit's sixteen tests for Tasks 1 to 6 fail, and Task 7 is skipped (so is Lab 42's Task 7).
+`npm run kit45`: Labs 32 to 44 pass (224 tests), and so does the kit's Task 0 test: its stand-in broker starts with a configuration of its own and enforces it. (No real Mosquitto: the kit's stand-in loads the three files the gateway writes and enforces them as Mosquitto does, without TLS, since it has no socket.) The kit's sixteen tests for Tasks 1 to 6 fail, and Task 7 is skipped (so is Lab 42's Task 7).
 
 Which need what: Tasks 1 to 3 need the gateway (`gateway/src/index.ts` is missing). Task 4's three and Task 5's first two need only the firmware: the board installs anything over its one slot, so the slots, the refusals and the rollback all fail. Task 5's staged update needs both (`gateway/src/rollout.ts`, and the board's rollback to report). Task 6: the fleet view needs both; the budgets and CI need only the firmware (no `budgets` script); the release notes are a file, `RELEASE-1.3.2.md`.
 

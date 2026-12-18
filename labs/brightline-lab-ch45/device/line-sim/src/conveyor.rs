@@ -87,12 +87,14 @@ impl Conveyor {
         if self.state != DevState::Running {
             return;
         }
-        // Interlock: the conveyor stops when the arm faults, so no block goes past a stopped arm onto the floor.
-        if bus.arm_faulted {
+        // Interlock: the conveyor stops when the arm faults, or stops running for any other reason, so no block goes
+        // past an arm that isn't taking it, onto the floor.
+        if bus.arm_faulted || !bus.arm_running {
+            let why = if bus.arm_faulted { "arm-1 faulted" } else { "arm-1 is not running" };
             self.state = DevState::Halted;
-            self.why = Some("arm-1 faulted".into());
+            self.why = Some(why.into());
             self.next_move = None;
-            did.push(Did::Halted("arm-1 faulted".into()));
+            did.push(Did::Halted(why.into()));
             return;
         }
         let Some(next) = self.next_move else { return };
@@ -118,5 +120,23 @@ impl Conveyor {
             self.idle("the order is packed");
             did.push(Did::Emptied);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_conveyor_halts_when_the_arm_is_not_running() {
+        let mut c = Conveyor::new(ConveyorLimits { index_every_ms: 1000, blocks_before_arm: 4, ready_check_ms: 500 });
+        c.load(4);
+        c.run(0);
+        let mut did = Vec::new();
+        // The arm hasn't faulted, but it isn't running either: no block may move towards it.
+        c.step(1000, &Bus { arm_running: false, ..Bus::default() }, &mut did);
+        assert_eq!(c.state, DevState::Halted);
+        assert_eq!(did, vec![Did::Halted("arm-1 is not running".into())]);
+        assert_eq!((c.belt, c.in_position, c.dropped), (4, false, 0), "nothing moved");
     }
 }

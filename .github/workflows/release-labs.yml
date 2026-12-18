@@ -48,8 +48,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Labs 41 to 45 drive cargo (their device crates), so the check needs stable Rust.
-      - uses: dtolnay/rust-toolchain@stable
+      # Labs 41 to 45 drive cargo (their device crates). They need Rust 1.85 or newer (edition 2024), so the check
+      # runs on 1.85.0, the oldest a learner may have: a crate that needs a newer Rust fails here first.
+      # The action has no release tags, so it is pinned to a commit of its master branch.
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master, as of 2026-12-18
+        with:
+          toolchain: 1.85.0
       - name: Run each starter and each answer key
         run: python3 tools/check-labs.py
 

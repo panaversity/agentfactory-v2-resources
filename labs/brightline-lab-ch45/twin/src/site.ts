@@ -51,6 +51,11 @@ const PHONE_SKEW_MS = 30_000;
 type Listed = { person: string; name: string; publicKey: string };
 const discrete = (r: Partial<Reported> | null) => (r ? JSON.stringify([r.door, r.compressor, r.fan, r.stop]) : null);
 
+/** The offset a time is written in, "Z" or "+05:00"; null if it has none the twin can read. */
+export function offsetOf(t: string): string | null {
+  return t.match(/(Z|[+-]\d\d:\d\d)$/)?.[1] ?? null;
+}
+
 /** "+05:00" -> minutes. */
 function minutes(tz: string) {
   const m = tz.match(/^([+-])(\d\d):(\d\d)$/);
@@ -124,7 +129,8 @@ export class SiteTwin extends DurableObject<Env> {
     const publicKey = request.headers.get("x-twin-key");
     if (!name || !device || !publicKey) return new Response("the twin is reached through its Worker", { status: 400 });
     const known = this.meta("name");
-    if (known && known !== name) return new Response("wrong twin", { status: 500 });
+    // A link meant for another site's twin: the caller's mistake, not this twin's, so a 409 that says which.
+    if (known && known !== name) return new Response(`wrong twin: this is ${known}, not ${name}`, { status: 409 });
     this.setMeta("name", name);
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
@@ -199,12 +205,18 @@ export class SiteTwin extends DurableObject<Env> {
       ws.close(1008, "bad signature");
       return;
     }
+    // The site's offset comes from the device's own times. The envelope allows only Z or +hh:mm, but check anyway.
+    const tz = offsetOf(m.taken_at);
+    if (!tz) {
+      this.audit("link_refused", link.device, `the hello's time ${m.taken_at} has no offset the twin can read: no link`);
+      ws.close(1008, "no time offset");
+      return;
+    }
     // One link per device: a new one replaces any the twin still thinks is open.
     for (const old of this.links(link.device)) old.close(1000, "replaced by a new link");
     link.verified = true;
     link.reconciling = true;
     ws.serializeAttachment(link);
-    const tz = m.taken_at.match(/(Z|[+-]\d\d:\d\d)$/)![1];
     this.setMeta("tz", tz);
     const now = this.now();
     if (!this.row(link.device)) {

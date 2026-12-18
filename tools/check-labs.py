@@ -30,21 +30,22 @@ LABS = {
     "ch41": {"starter": (5, 132, 1), "solution": 138},
     # Lab 42 also runs the twin (a Durable Object) in the Workers runtime and a wss server from device/kit42.
     # Its Task 7 test needs a deployed twin (TWIN_URL), so it is skipped here in both runs.
-    "ch42": {"starter": (11, 138, 1), "solution": 164, "solution_skipped": 1},
+    # Its solution adds the twin's own tests (twin/test/twin.test.ts, 3), which Lab 43's key extends to 4; later labs carry them.
+    "ch42": {"starter": (11, 138, 1), "solution": 167, "solution_skipped": 1},
     # Lab 43 adds the gate and device tools (an MCP server in memory) and a resume signed with a person's
     # key, made at run time by scripts/phone.mjs. Its Task 7 test waits for the learner's own unsafe case
     # (fixtures/unsafe/10-email-0c.json), so it is skipped in the starter, as is Lab 42's Task 7 in both runs.
-    "ch43": {"starter": (14, 164, 2), "solution": 190, "solution_skipped": 1},
+    "ch43": {"starter": (14, 167, 2), "solution": 194, "solution_skipped": 1},
     # Lab 44 adds the packing line's firmware (device/line-sim, driven through cargo), the tote mover's simulator
     # and the fault run. Its Task 7 test waits for a clock32 feature in device/rules, so it is skipped in the
     # starter, as is Lab 42's Task 7 in both runs. No kit test reads NOTES.md.
-    "ch44": {"starter": (13, 190, 2), "solution": 220, "solution_skipped": 1},
+    "ch44": {"starter": (13, 194, 2), "solution": 224, "solution_skipped": 1},
     # Lab 45 adds the gateway (gateway/, against the kit's stand-in broker and twin), the tags (device/tag-sim) and the
     # cold-room board with its firmware images (device/cold-board, firmware/), both driven through cargo. The kit's
     # Task 0 test (the stand-in broker) passes in the starter; its Task 7 test waits for twin/src/enrolment.ts, so it is
     # skipped in the starter, as is Lab 42's Task 7 in both runs. Its Task 6 runs `npm run budgets` in a copy of the lab.
     # No kit test reads NOTES.md.
-    "ch45": {"starter": (16, 221, 2), "solution": 238, "solution_skipped": 1},
+    "ch45": {"starter": (16, 225, 2), "solution": 242, "solution_skipped": 1},
 }
 
 def overlay(lab, d):

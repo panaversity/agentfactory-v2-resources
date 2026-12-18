@@ -120,7 +120,7 @@ fn install(board: &Path, image: Option<String>, sig: Option<String>) -> Result<(
         Some(f) => Some(std::fs::read_to_string(f).map_err(|e| format!("{f}: {e}"))?),
         None => None,
     };
-    let key = match trust::check(&bytes, sig_text.as_deref(), &keys, s["role"].as_str().unwrap_or("test")) {
+    let key = match trust::check(&bytes, sig_text.as_deref(), &keys, s["role"].as_str()) {
         Ok(k) => k,
         Err(why) => return refuse(why),
     };

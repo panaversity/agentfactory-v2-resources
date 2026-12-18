@@ -30,8 +30,15 @@ pub fn keys(trust: &str) -> Result<Vec<Key>, String> {
     Ok(f.keys)
 }
 
-/// Is `image` signed by a key this board trusts? Returns the key's id, or why not.
-pub fn check(image: &[u8], sig: Option<&str>, trust: &[Key], role: &str) -> Result<String, String> {
+/// Is `image` signed by a key this board trusts? Returns the key's id, or why not. `role` is board.json's: a board with
+/// no role, or one that is neither test nor production, installs nothing, as one with no trust list trusts no key.
+pub fn check(image: &[u8], sig: Option<&str>, trust: &[Key], role: Option<&str>) -> Result<String, String> {
+    let production = match role {
+        Some("production") => true,
+        Some("test") => false,
+        Some(other) => return Err(format!("the board's role is {other:?}, neither test nor production: nothing is installed")),
+        None => return Err("the board has no role in board.json: nothing is installed".into()),
+    };
     let Some(sig) = sig else {
         return Err("unsigned: the image came with no signature".into());
     };
@@ -39,7 +46,7 @@ pub fn check(image: &[u8], sig: Option<&str>, trust: &[Key], role: &str) -> Resu
     let Some(key) = trust.iter().find(|k| k.id == s.key_id) else {
         return Err(format!("signed with {}, a key this board doesn't trust ({})", s.key_id, trust.iter().map(|k| k.id.as_str()).collect::<Vec<_>>().join(", ")));
     };
-    if role == "production" && key.usage != "production" {
+    if production && key.usage != "production" {
         return Err(format!("signed with {}, a {} key: a production board runs only firmware signed with a production key", key.id, key.usage));
     }
     let spki = STANDARD.decode(key.public_key.trim()).map_err(|_| format!("the trust list's key {} is not base64", key.id))?;
@@ -51,4 +58,18 @@ pub fn check(image: &[u8], sig: Option<&str>, trust: &[Key], role: &str) -> Resu
         .verify(image, &signature)
         .map_err(|_| format!("the signature does not match the image: changed after it was signed, or not signed with {}", key.id))?;
     Ok(key.id.clone())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::check;
+
+    #[test]
+    fn a_board_with_no_role_or_an_unknown_one_installs_nothing() {
+        let sig = Some(r#"{"key_id": "test-1", "signature": "AA"}"#);
+        assert!(check(b"image", sig, &[], None).is_err_and(|e| e.contains("no role")));
+        assert!(check(b"image", sig, &[], Some("Production")).is_err_and(|e| e.contains("neither test nor production")));
+        // A known role goes on to the signature, which this empty trust list refuses.
+        assert!(check(b"image", sig, &[], Some("test")).is_err_and(|e| e.contains("doesn't trust")));
+    }
 }

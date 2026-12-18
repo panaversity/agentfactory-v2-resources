@@ -10,6 +10,10 @@ use crate::{DevReport, DevState};
 use rules::clock::{self, Millis};
 use serde::{Deserialize, Serialize};
 
+/// How many command ids the line remembers, newest last. A command lives about a minute, so an id older than these
+/// has expired long before it could come round again, and the expiry check refuses it.
+pub const SEEN_KEEP: usize = 64;
+
 /// What must survive a restart. The board keeps it in a file; a chip keeps it in its own flash.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Saved {
@@ -155,7 +159,12 @@ impl<S: LineStore> Line<S> {
                 let _ = device;
                 self.bus.stop = true;
             }
+            Input::Reset { by } if by.trim().is_empty() => {
+                // As the cold room's reset: only a named person, on site, clears the stop.
+                out.push(Out::Refused { id: "reset".into(), reason: "the line's stop: only a named person, on site, can reset it".into() });
+            }
             Input::Reset { by } => {
+                let by = by.trim().to_string();
                 self.bus.stop = false;
                 for (latched, state, why) in [(&mut self.conveyor.latched, &mut self.conveyor.state, &mut self.conveyor.why), (&mut self.arm.latched, &mut self.arm.state, &mut self.arm.why)] {
                     if *latched {
@@ -184,6 +193,9 @@ impl<S: LineStore> Line<S> {
             return refuse(out, format!("command {id} was seen before: an id is used once"));
         }
         self.seen.push(id.clone()); // seen, whether or not it passes: a replay of a refused command is refused too
+        if self.seen.len() > SEEN_KEEP {
+            self.seen.drain(..self.seen.len() - SEEN_KEEP); // bounded: the store and the check stay small
+        }
         if clock::reached(now, deadline) {
             return refuse(out, format!("command {id} has expired"));
         }
@@ -214,6 +226,7 @@ impl<S: LineStore> Line<S> {
     fn wire(&mut self) {
         self.bus.conveyor_running = self.conveyor.state == DevState::Running;
         self.bus.arm_faulted = self.arm.state == DevState::Faulted;
+        self.bus.arm_running = self.arm.state == DevState::Running;
         self.bus.block_in_position = self.conveyor.in_position;
     }
 
@@ -230,6 +243,7 @@ impl<S: LineStore> Line<S> {
                 self.arm.run(now);
             }
         }
+        self.wire(); // the conveyor reads the arm as it is now: a start this step has set both running
         let mut c = Vec::new();
         self.conveyor.step(now, &self.bus, &mut c);
         self.wire();
@@ -311,5 +325,47 @@ impl<S: LineStore> Line<S> {
             self.last_report = Some(r.clone());
             out.push(Out::Report(r));
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::limits::{ArmLimits, ConveyorLimits};
+
+    struct Memory;
+    impl LineStore for Memory {
+        fn load(&mut self) -> Result<Saved, String> { Ok(Saved::default()) }
+        fn save(&mut self, _: &Saved) -> Result<(), String> { Ok(()) }
+    }
+    fn line() -> Line<Memory> {
+        let limits = LineLimits {
+            conveyor: ConveyorLimits { index_every_ms: 1000, blocks_before_arm: 4, ready_check_ms: 500 },
+            arm: ArmLimits { sensor_stuck_after_ms: 60_000, blocks_per_carton: 10 },
+        };
+        Line::boot(limits, Memory, 0).0
+    }
+
+    #[test]
+    fn a_reset_needs_a_named_person_and_the_seen_ids_stay_bounded() {
+        let mut l = line();
+        l.input(0, Input::Button { device: "line".into(), by: "kamran".into() });
+        assert_eq!(l.report().stop, "latched");
+        for by in ["", "   "] {
+            let out = l.input(1, Input::Reset { by: by.into() });
+            assert!(out.iter().any(|o| matches!(o, Out::Refused { id, .. } if id == "reset")), "a blank name is refused");
+            assert_eq!(l.report().stop, "latched", "and the stop stays latched");
+        }
+        let out = l.input(2, Input::Reset { by: "kamran".into() });
+        assert!(out.contains(&Out::Reset { by: "kamran".into() }));
+        assert_eq!(l.report().stop, "clear");
+
+        for n in 0..(SEEN_KEEP + 36) {
+            l.input(3, Input::Command { id: format!("c{n}"), value: "start".into(), deadline: 0 });
+        }
+        assert_eq!(l.seen.len(), SEEN_KEEP, "only the newest ids are kept");
+        let newest = format!("c{}", SEEN_KEEP + 35);
+        let out = l.input(4, Input::Command { id: newest.clone(), value: "start".into(), deadline: 60_000 });
+        assert!(out.iter().any(|o| matches!(o, Out::Refused { reason, .. } if reason.contains("seen before"))), "a recent id is still refused");
     }
 }

@@ -8,7 +8,7 @@ cp -r answer-key/solution/gateway answer-key/solution/device answer-key/solution
 
 Use a plain `cp -r`, which gives each copied file a new time. A copy that keeps the key's old times (`cp -a`, or an unzip straight over the lab) can leave `cargo` using its earlier build of `device/rules` or `device/cold-board`; if that happens, delete `device/target` and run again.
 
-Then run `npm test` (or `npm run kit45` for this lab's kit alone), `npm run budgets`, and `cargo test` in `device/`. The reference passes 238 tests and skips 1: the 220 from Labs 32 to 44 and the kit's 18. The skipped one is Lab 42's Task 7, which needs a deployed twin (`TWIN_URL`). `cargo test` in `device/` passes 38 tests (the starter's 38: the solution adds none). `npm run budgets` passes, and `bash scripts/check-architecture.sh` passes.
+Then run `npm test` (or `npm run kit45` for this lab's kit alone), `npm run budgets`, and `cargo test` in `device/`. The reference passes 242 tests and skips 1: the 224 from Labs 32 to 44 and the kit's 18. The skipped one is Lab 42's Task 7, which needs a deployed twin (`TWIN_URL`). `cargo test` in `device/` passes 41 tests (the starter's 40, and one in `src/trust.rs`: a board with no role, or an unknown one, installs nothing). `npm run budgets` passes, and `bash scripts/check-architecture.sh` passes.
 
 It is one way to build the lab, not the only way:
 
