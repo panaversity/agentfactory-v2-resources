@@ -1,0 +1,8 @@
+# The cold-room board's budgets (Lab 45, Task 6): the limits a release must stay inside, from 45.5. `npm run budgets`
+# measures each on the simulated board over the reference day with the six faults of harness/cold-room-faults.yaml,
+# and fails when one is broken. Change a limit only on purpose, with a reason and the person who decided it, in the
+# same change: never to let a change pass.
+lowest_free_memory_kb: 120     # below it, the board can crash under load
+firmware_slot_bytes: 1600000   # the space kept for each copy of the firmware: an image bigger than this can't install
+slowest_rule_ms: 50            # a reflex must be fast enough to matter
+messages_per_day: 2000         # the site's network and the twin's cost

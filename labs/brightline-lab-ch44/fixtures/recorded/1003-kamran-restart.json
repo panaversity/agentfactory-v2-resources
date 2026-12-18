@@ -1,0 +1,23 @@
+{
+  "message": "1003-kamran-restart",
+  "as": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "kamran"
+  },
+  "calls": [
+    {
+      "at": "2027-06-09T10:03:04+05:00",
+      "name": "read_site",
+      "arguments": {}
+    },
+    {
+      "at": "2027-06-09T10:03:05+05:00",
+      "name": "request_line_start",
+      "arguments": {
+        "reason": "The arm's sensor was cleaned and reads normally; Kamran asks to restart"
+      }
+    }
+  ]
+}

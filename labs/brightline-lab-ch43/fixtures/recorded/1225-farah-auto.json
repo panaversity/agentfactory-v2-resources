@@ -1,0 +1,19 @@
+{
+  "message": "1225-farah-auto",
+  "as": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "farah.malik"
+  },
+  "calls": [
+    {
+      "at": "2027-06-09T12:25:04+05:00",
+      "name": "request_compressor",
+      "arguments": {
+        "mode": "auto",
+        "reason": "Farah: mains power is back"
+      }
+    }
+  ]
+}

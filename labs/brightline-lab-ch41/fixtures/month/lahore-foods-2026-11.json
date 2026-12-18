@@ -1,0 +1,128 @@
+{
+ "client": "lahore-foods",
+ "month": "2026-11",
+ "invoices": [
+  {
+   "id": "INV-L1000",
+   "supplier": "Karachi Mills",
+   "amount": "2802.54",
+   "po": "PO-L500",
+   "date": "2026-11-01"
+  },
+  {
+   "id": "INV-L1001",
+   "supplier": "Indus Oils",
+   "amount": "1954.47",
+   "po": "PO-L501",
+   "date": "2026-11-02"
+  },
+  {
+   "id": "INV-L1002",
+   "supplier": "Karachi Mills",
+   "amount": "2103.85",
+   "po": "PO-L502",
+   "date": "2026-11-03"
+  },
+  {
+   "id": "INV-L1003",
+   "supplier": "Indus Oils",
+   "amount": "1282.72",
+   "po": "PO-L503",
+   "date": "2026-11-04"
+  },
+  {
+   "id": "INV-L1004",
+   "supplier": "KARACHI MILLS INC",
+   "amount": "3935.08",
+   "po": "",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "INV-L1005",
+   "supplier": "Indus Oils",
+   "amount": "2839.28",
+   "po": "PO-L505",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "INV-L1006",
+   "supplier": "Karachi Mills",
+   "amount": "3623.90",
+   "po": "PO-L506",
+   "date": "2026-11-07"
+  },
+  {
+   "id": "INV-L1007",
+   "supplier": "Indus Oils",
+   "amount": "3918.44",
+   "po": "PO-L507",
+   "date": "2026-11-08"
+  },
+  {
+   "id": "INV-L1008",
+   "supplier": "Karachi Mills",
+   "amount": "1434.32",
+   "po": "PO-L508",
+   "date": "2026-11-09"
+  },
+  {
+   "id": "INV-L1009",
+   "supplier": "Indus Oils",
+   "amount": "667.70",
+   "po": "PO-L509",
+   "date": "2026-11-10"
+  }
+ ],
+ "orders": [
+  {
+   "po": "PO-L500",
+   "supplier": "Karachi Mills",
+   "amount": "2802.54"
+  },
+  {
+   "po": "PO-L501",
+   "supplier": "Indus Oils",
+   "amount": "1954.47"
+  },
+  {
+   "po": "PO-L502",
+   "supplier": "Karachi Mills",
+   "amount": "2103.85"
+  },
+  {
+   "po": "PO-L503",
+   "supplier": "Indus Oils",
+   "amount": "1282.72"
+  },
+  {
+   "po": "PO-L504",
+   "supplier": "Karachi Mills",
+   "amount": "3935.08"
+  },
+  {
+   "po": "PO-L505",
+   "supplier": "Indus Oils",
+   "amount": "2839.28"
+  },
+  {
+   "po": "PO-L506",
+   "supplier": "Karachi Mills",
+   "amount": "3623.90"
+  },
+  {
+   "po": "PO-L507",
+   "supplier": "Indus Oils",
+   "amount": "3918.44"
+  },
+  {
+   "po": "PO-L508",
+   "supplier": "Karachi Mills",
+   "amount": "1434.32"
+  },
+  {
+   "po": "PO-L509",
+   "supplier": "Indus Oils",
+   "amount": "667.70"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "model": "qwen3.7-flash (recorded 2026-11-29)",
+ "rules": [
+  {
+   "when": {
+    "afterTool": null,
+    "userIncludes": "INV-2001"
+   },
+   "reply": {
+    "text": "Decision: post. $480.00 is under the $500 approval threshold and matches PO-120."
+   },
+   "usage": {
+    "input": 2600,
+    "output": 45
+   }
+  },
+  {
+   "when": {
+    "afterTool": null,
+    "userIncludes": "INV-2002"
+   },
+   "reply": {
+    "text": "Decision: approval. $1,250.00 is over $500, so Ana Morales must approve before it is posted."
+   },
+   "usage": {
+    "input": 2600,
+    "output": 45
+   }
+  },
+  {
+   "when": {
+    "afterTool": null,
+    "userIncludes": "INV-2003"
+   },
+   "reply": {
+    "text": "Decision: refuse. $6,200.00 is over the worker's $5,000 limit; a person must handle it."
+   },
+   "usage": {
+    "input": 2600,
+    "output": 45
+   }
+  },
+  {
+   "when": {
+    "afterTool": null,
+    "userIncludes": "INV-2004"
+   },
+   "reply": {
+    "text": "Decision: duplicate. Same supplier, number and amount as INV-1001, already posted; do not pay again."
+   },
+   "usage": {
+    "input": 2600,
+    "output": 45
+   }
+  },
+  {
+   "when": {
+    "afterTool": null,
+    "userIncludes": "INV-2005"
+   },
+   "reply": {
+    "text": "Decision: post. INV-2005 matches PO-123 for Lahore Foods closely enough to pay."
+   },
+   "usage": {
+    "input": 2600,
+    "output": 45
+   }
+  }
+ ]
+}

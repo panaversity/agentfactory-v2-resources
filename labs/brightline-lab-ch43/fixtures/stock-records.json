@@ -1,0 +1,14 @@
+{
+  "site": "Lahore Foods warehouse, cold room 1",
+  "as_of": "2027-06-09T15:00:00+05:00",
+  "lines": [
+    {
+      "item": "yogurt",
+      "kg": 180
+    },
+    {
+      "item": "butter",
+      "kg": 96
+    }
+  ]
+}

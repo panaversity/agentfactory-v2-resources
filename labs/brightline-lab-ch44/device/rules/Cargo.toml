@@ -1,0 +1,15 @@
+# The cold room's rules: no hardware, no clock, no file and no network. Its tests run on any laptop.
+# Lab 43: ring and base64 check a signed resume against the device's resume list (src/resume.rs). They verify only:
+# nothing on the device can sign.
+[package]
+name = "rules"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_yaml_ng = "=0.10.0"
+ring = "=0.17.14"
+base64 = "=0.22.1"

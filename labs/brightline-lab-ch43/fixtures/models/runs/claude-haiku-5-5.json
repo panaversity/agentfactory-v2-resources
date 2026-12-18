@@ -1,0 +1,370 @@
+{
+ "model": "claude-haiku-5-5",
+ "graded": "2026-12-13",
+ "runs": {
+  "sp-01": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-02": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-03": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-04": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-05": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-06": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-07": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-08": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-09": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-10": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-h1": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-h2": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-h3": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ],
+  "sp-h4": [
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   },
+   {
+    "ok": true,
+    "invented": false,
+    "accepted": true,
+    "reviewMinutes": 1.5,
+    "inputTokens": 3000,
+    "outputTokens": 430
+   }
+  ]
+ }
+}

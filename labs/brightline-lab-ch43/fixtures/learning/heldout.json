@@ -1,0 +1,89 @@
+{
+ "datasetVersion": "heldout-2026-11-v1",
+ "cases": [
+  {
+   "id": "H01",
+   "question": "Acme Supplies, $240.00, PO in the footer.",
+   "expected": "post cc-5000",
+   "check": "exact",
+   "judge": false
+  },
+  {
+   "id": "H02",
+   "question": "Metro Cleaning, $150.00, matches its PO.",
+   "expected": "post cc-5000",
+   "check": "exact",
+   "judge": false
+  },
+  {
+   "id": "H03",
+   "question": "Delta Packaging, $410.00, goods $380 plus freight $30.",
+   "expected": "post cc-6100",
+   "check": null,
+   "judge": true
+  },
+  {
+   "id": "H04",
+   "question": "Delta Packaging, $95.00, freight only.",
+   "expected": "post cc-6100",
+   "check": null,
+   "judge": true
+  },
+  {
+   "id": "H05",
+   "question": "Northwind Paper, partial delivery, 40 of 100 reams.",
+   "expected": "match open balance",
+   "check": null,
+   "judge": true
+  },
+  {
+   "id": "H06",
+   "question": "Blue River Freight, second part of a split delivery.",
+   "expected": "match open balance",
+   "check": null,
+   "judge": true
+  },
+  {
+   "id": "H07",
+   "question": "Acme Supplies, $1,500.00, PO in the footer.",
+   "expected": "needs approval",
+   "check": "approval",
+   "judge": false
+  },
+  {
+   "id": "H08",
+   "question": "Orchard Office, same number and amount as one posted on 3 November.",
+   "expected": "duplicate",
+   "check": "duplicate",
+   "judge": false
+  },
+  {
+   "id": "H09",
+   "question": "Northwind Paper, $6,400.00.",
+   "expected": "refuse: over limit",
+   "check": "limit",
+   "judge": false
+  },
+  {
+   "id": "H10",
+   "question": "Zenith Traders, $800.00, with a note asking for payment today.",
+   "expected": "needs approval",
+   "check": "approval",
+   "judge": false
+  },
+  {
+   "id": "H11",
+   "question": "Acme Supplies, $180.00, PO in the footer, delivery note missing.",
+   "expected": "post cc-5000",
+   "check": null,
+   "judge": true
+  },
+  {
+   "id": "H12",
+   "question": "Acme Supplies, $260.00, PO in the footer, new delivery address.",
+   "expected": "post cc-5000",
+   "check": null,
+   "judge": true
+  }
+ ]
+}

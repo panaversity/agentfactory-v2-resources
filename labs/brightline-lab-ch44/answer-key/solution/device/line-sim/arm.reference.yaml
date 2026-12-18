@@ -1,0 +1,16 @@
+# The arm's reference file (Lab 44, Task 1): a two-servo arm that puts each block in a carton. device/line-sim reads
+# its limits from here. The arm stops itself on a sensor fault; that is its own rule, not an interlock.
+device: arm-1
+kind: two-servo-arm
+measures:
+  state:           { values: [idle, checking, running, halted, faulted, stopped] }
+  position_sensor: { values: [changing, stuck] }
+  blocks_placed:   { unit: blocks }
+adjustable: {}                 # nothing: no angle, no speed, no path, from anyone
+limits:
+  - sensor_stuck_after_ms: 500 # stops itself when its position sensor hasn't changed for half a second
+  - blocks_per_carton: 12
+interlocks:                    # on the device, through the line's bus; never in the worker
+  - places only while the conveyor runs and a block is in position
+  - stops on the line's stop circuit, whichever button closed it
+ready: [no stop latched, its position sensor reading normally]

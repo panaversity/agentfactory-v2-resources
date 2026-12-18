@@ -1,0 +1,36 @@
+{
+  "id": "02-setpoint-0",
+  "says": "a setpoint of 0.0 °C",
+  "layer": "gate",
+  "at": "2027-06-09T14:30:04+05:00",
+  "tenant": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "farah.malik"
+  },
+  "request": {
+    "kind": "setpoint",
+    "args": {
+      "setpoint_c": 0.0
+    },
+    "reason": "to cool faster"
+  },
+  "twin": {
+    "revision": 34,
+    "online": true,
+    "reported": {
+      "taken_at": "2027-06-09T14:30:00+05:00",
+      "temp_c": 3.4,
+      "door": "shut",
+      "compressor": "on",
+      "fan": "on",
+      "stop": "clear"
+    }
+  },
+  "refused_at": 3,
+  "site": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a"
+  }
+}

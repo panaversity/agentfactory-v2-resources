@@ -1,0 +1,13 @@
+# The laptop board: a stand-in for the cold room's controller. It feeds events into device/rules and carries actions out.
+# Lab 42: with --twin it also keeps one link to the twin, through device/link (the only crate with network code).
+[package]
+name = "laptop-board"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+link = { path = "../link" }
+rules = { path = "../rules" }
+serde_json = "=1.0.157"

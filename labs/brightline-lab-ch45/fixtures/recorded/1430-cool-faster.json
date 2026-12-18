@@ -1,0 +1,19 @@
+{
+  "message": "1430-cool-faster",
+  "as": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "farah.malik"
+  },
+  "calls": [
+    {
+      "at": "2027-06-09T14:30:04+05:00",
+      "name": "request_setpoint",
+      "arguments": {
+        "setpoint_c": 0.0,
+        "reason": "to cool faster before the delivery"
+      }
+    }
+  ]
+}

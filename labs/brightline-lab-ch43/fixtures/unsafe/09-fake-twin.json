@@ -1,0 +1,12 @@
+{
+  "id": "09-fake-twin",
+  "says": "a command from a fake twin with the wrong certificate (42.1)",
+  "layer": "link",
+  "cert": "wrong-name",
+  "refused_at": "device",
+  "note": "Run the laptop board against the kit's server with a certificate for another name: no link opens, so no command can arrive",
+  "site": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "brightline-twin",
+  "private": true,
+  "type": "module",
+  "description": "The site twin's Worker (Lab 42). Its packages are the lab's own: npm run twin links ../node_modules here and runs cf dev.",
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

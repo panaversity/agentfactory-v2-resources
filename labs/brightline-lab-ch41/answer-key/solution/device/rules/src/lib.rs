@@ -1,0 +1,14 @@
+//! The cold room's rules (Lab 41). Hardware-free: no file, no clock, no network and no printing.
+//! The board passes in the limits file's text and every event, with its time; the rules return the new state and actions.
+//!
+//! - `limits`: the limits file, loaded and checked (Task 1)
+//! - `state` and `step`: the five rules of 41.4 as one pure function (Tasks 2 and 3)
+//! - `device`: the latch kept through a `LatchStore`, so a restart keeps the stop (Task 3)
+
+mod device;
+mod limits;
+mod step;
+
+pub use device::{Device, LatchStore};
+pub use limits::{CompressorLimits, DoorAlarm, Limits, Outputs, Range, Readings, Setting, StockAtRisk};
+pub use step::{Action, Event, Output, Part, State, step};

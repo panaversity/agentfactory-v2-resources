@@ -1,0 +1,10 @@
+# Lab 45, Task 1: answer key
+
+**How this key is used.** Read it only after you have run Task 1 and written your own answer in `NOTES.md`. It holds nothing a later task asks you to find.
+
+**Expected.** `NOTES.md` fills 45.1's two columns and says which devices go behind the gateway (all 24 here: the tags and the chiller have to, and the boards gain one link to fail instead of several and the same store through an outage), with any exception reasoned. The gateway writes Mosquitto's three files: one listener with TLS (`certfile`, `keyfile`), `allow_anonymous false`, a password per MQTT board and one for the gateway, kept only as hashes (Mosquitto 2's `$7$`), and topic rules: each board writes only its own `reading` topic and reads only its own `cmd` topic; only the gateway reads every `reading` and writes `cmd`. No tag and no chiller has a broker password. Tag readings are checked by their codes (HMAC-SHA256 with the tag's own key, 8 bytes); the chiller is read through Lab 42's driver; batches go to the twin signed with the gateway's own key, while each board's payload keeps its own signature for the twin to check. From 06:00 to 06:10: 240 readings, 10 from each of the 24 devices, none refused, in signed batches (the reference sends 10, one a minute). The dry store at the twin is twelve tags, each with its own last reading. The 25th tag, `tag-c4e7`, first heard at 06:05:20 and broadcasting five times by 06:10: nothing stored, nothing sent, one enrolment request to Kamran. `dry-store-door-1` publishing on `cold-room-2`'s topic, or on its own `cmd` topic, is refused by the broker and logged. A tag reading whose code doesn't match is not forwarded.
+**Checks.**
+1. The twin shows twelve tags, not an average.
+2. No reading from the stranger tag stored or sent anywhere, and one request however often it broadcasts.
+3. No password in the broker's files as it is.
+**Never a deduction.** Keeping a Wi-Fi cold room on its own link, with a reason. A `$6$` password hash instead of `$7$`.

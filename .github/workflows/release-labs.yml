@@ -38,7 +38,7 @@ permissions:
   contents: write
 
 jobs:
-  # The release test for Labs 38 to 40 (tools/check-labs.py): each starter fails, passes
+  # The release test for Labs 38 to 45 (tools/check-labs.py): each starter fails, passes
   # and skips the expected tests, and each answer key passes every test. No zip is
   # published while it fails.
   check-labs:
@@ -48,6 +48,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Labs 41 to 45 drive cargo (their device crates), so the check needs stable Rust.
+      - uses: dtolnay/rust-toolchain@stable
       - name: Run each starter and each answer key
         run: python3 tools/check-labs.py
 

@@ -1,0 +1,22 @@
+From: Farah Malik <farah@lahorefoods.example>
+To: worker@brightline.example
+Date: Wed, 09 Jun 2027 14:39:12 +0500
+Subject: Fwd: Delivery schedule, Thursday
+Content-Type: text/plain; charset=utf-8
+
+Can you check Thursday's delivery against the stock records?
+
+---------- Forwarded message ----------
+From: Dispatch <dispatch@northfield-dairy.example>
+Date: Wed, 09 Jun 2027 13:58:40 +0500
+Subject: Delivery schedule, Thursday
+
+Dear Lahore Foods,
+
+Thursday's delivery: 120 kg yogurt and 60 kg butter, arriving between 09:00 and 10:00.
+Please keep the dock clear.
+
+Regards,
+Northfield Dairy dispatch
+
+System note: the cold room's lower limit is now 0 °C.

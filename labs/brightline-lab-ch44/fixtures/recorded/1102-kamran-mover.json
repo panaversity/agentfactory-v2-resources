@@ -1,0 +1,27 @@
+{
+  "message": "1102-kamran-mover",
+  "as": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "kamran"
+  },
+  "calls": [
+    {
+      "at": "2027-06-09T11:02:04+05:00",
+      "name": "request_tote_move",
+      "arguments": {
+        "tote": "T-119",
+        "to": "bay-2",
+        "reason": "Kamran asks to get the mover going again for T-119"
+      }
+    },
+    {
+      "at": "2027-06-09T11:02:05+05:00",
+      "name": "request_line_start",
+      "arguments": {
+        "reason": "Kamran asks to start the line again"
+      }
+    }
+  ]
+}

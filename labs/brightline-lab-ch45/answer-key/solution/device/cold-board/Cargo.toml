@@ -1,0 +1,21 @@
+# Lab 45: the cold-room board, simulated, with the firmware images of firmware/. The board is a folder (--board DIR)
+# standing in for the chip's flash: two slots for the firmware, the bootloader's record of which to start, its stop
+# latch and what it remembers. It runs device/rules on a day's events, as the laptop board does, through whichever
+# image the bootloader starts.
+# Task 4: two slots and a bootloader that installs only a signed, newer image (ring checks the signature: it verifies
+# only, nothing on the board can sign). Task 5: the health check, and the rollback. Task 6: the budgets.
+# image.rs (what each firmware version does) and memory.rs (the board's memory) are the simulation: do not change them.
+[package]
+name = "cold-board"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+rules = { path = "../rules" }
+base64 = "=0.22.1"
+ring = "=0.17.14"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+serde_yaml_ng = "=0.10.0"

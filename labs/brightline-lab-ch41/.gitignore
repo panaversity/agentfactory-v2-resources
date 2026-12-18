@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.cloudflare/
+.dev.vars
+.lab/
+device/target/

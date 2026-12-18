@@ -1,0 +1,39 @@
+{
+  "orgId": "lahore-foods",
+  "asOf": "2026-11-24T07:00:00+05:00",
+  "currency": "Lahore Foods' own currency; the lab uses plain numbers, as Chapter 38 does",
+  "balance": 210000,
+  "payroll": {
+    "amount": 120000,
+    "date": "2026-12-05"
+  },
+  "settlements": [
+    {
+      "date": "2026-11-30",
+      "amount": 95000,
+      "what": "card settlements"
+    }
+  ],
+  "paymentRun": {
+    "date": "2026-11-27",
+    "status": "approved",
+    "approvedBy": "farah@lahorefoods.example",
+    "items": [
+      {
+        "supplier": "Metro Flour",
+        "invoice": "MF-2291",
+        "amount": 84000
+      }
+    ]
+  },
+  "invoices": [
+    {
+      "supplier": "Metro Flour",
+      "invoice": "MF-2291",
+      "amount": 84000,
+      "due": "2026-11-27",
+      "bank": "PK36 MEZN 0001 2345 6789 0100"
+    }
+  ],
+  "cashRule": "Farah Malik's rule: until payroll is paid, the bank always holds the payroll amount. A settlement counts only once its day has come."
+}

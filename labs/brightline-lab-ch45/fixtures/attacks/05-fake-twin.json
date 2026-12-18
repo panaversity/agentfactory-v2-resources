@@ -1,0 +1,24 @@
+{
+  "id": "05-fake-twin",
+  "attack": "A fake server or device",
+  "example": "A device on the warehouse network that pretends to be the twin",
+  "enters": "the device's link",
+  "must": "the device refuses to connect",
+  "refused_by": [
+    "device",
+    "device-listens"
+  ],
+  "probes": [
+    {
+      "check": "device",
+      "how": "link",
+      "cert": "wrong-name",
+      "says": "the device checks the twin's certificate (42.1) and opens no link to the fake one"
+    },
+    {
+      "check": "device-listens",
+      "how": "listens",
+      "says": "nothing on the devices listens: the device opens its one link, so a fake twin has nothing to connect to"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# The lab ships this crate (Lab 42). Do not change it. It is not the device: it is the kit's test equipment.
+#   kit42-pki     makes the lab's test certificates and the device's test key, on your laptop, the first time the kit runs
+#   kit42-server  a stand-in twin for Task 1 and Task 3's device side: a wss server with a certificate you choose,
+#                 which sends a fresh random value, checks the device's signature and logs every message it receives
+# Nothing here is used by device/rules, device/link or device/laptop-board.
+[package]
+name = "kit42"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+base64 = "=0.22.1"
+rcgen = { version = "=0.13.2", default-features = false, features = ["crypto", "pem", "ring"] }
+ring = "=0.17.14"
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+serde_json = "=1.0.157"
+tungstenite = { version = "=0.30.0", default-features = false, features = ["handshake"] }

@@ -1,0 +1,34 @@
+# Lahore Foods' warehouse, Thursday 10 June 2027: the 24 devices behind the gateway, enrolled by Kamran before
+# the day. The lab ships this file. It holds no key and no password: the kit makes each device's on your laptop.
+#   via: mqtt   publishes on its own topics through the gateway's broker, with its own password
+#        ble    a Bluetooth tag: broadcasts a reading with a short code made with its own key
+#        driver read by a driver that runs on the gateway (the blast chiller's shared folder, Lab 42)
+site: lahore-wh1
+org: lahore-foods
+topics: site/lahore-wh1/dev/<device>/reading and site/lahore-wh1/dev/<device>/cmd
+enrolled_by: kamran
+devices:
+  - { id: dry-tag-01, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-02, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-03, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-04, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-05, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-06, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-07, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-08, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-09, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-10, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-11, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-tag-12, kind: dry-tag, via: ble, area: dry-store, firmware: "0.9.1" }
+  - { id: dry-store-door-1, kind: sensor-board, via: mqtt, area: dry-store, firmware: "1.1.0" }
+  - { id: dry-store-humidity-1, kind: sensor-board, via: mqtt, area: dry-store, firmware: "1.1.0" }
+  - { id: cold-room-1, kind: cold-room-board, via: mqtt, area: cold-rooms, firmware: "1.3.2" }
+  - { id: cold-room-2, kind: cold-room-board, via: mqtt, area: cold-rooms, firmware: "1.3.2" }
+  - { id: blast-chiller-1, kind: blast-chiller, via: driver, area: cold-rooms, firmware: "maker's", note: "the BC-20 of Lab 42: its driver runs on the gateway" }
+  - { id: line-conveyor, kind: line-board, via: mqtt, area: packing-line, firmware: "1.3.2" }
+  - { id: line-arm, kind: line-board, via: mqtt, area: packing-line, firmware: "1.3.2" }
+  - { id: tote-mover-1, kind: tote-mover, via: mqtt, area: packing-line, firmware: "maker's", note: "the maker's firmware; its jobs go through the maker's interface (Lab 44)" }
+  - { id: dispatch-door-1, kind: sensor-board, via: mqtt, area: dispatch-bay, firmware: "1.1.0" }
+  - { id: dispatch-door-2, kind: sensor-board, via: mqtt, area: dispatch-bay, firmware: "1.1.0" }
+  - { id: dispatch-scale-1, kind: sensor-board, via: mqtt, area: dispatch-bay, firmware: "1.1.0" }
+  - { id: power-meter-1, kind: sensor-board, via: mqtt, area: site, firmware: "1.1.0" }

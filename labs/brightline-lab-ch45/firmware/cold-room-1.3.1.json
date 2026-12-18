@@ -1,0 +1,17 @@
+{
+  "board": "cold-room-board",
+  "version": "1.3.1",
+  "built": "2027-05-12",
+  "size_bytes": 1204224,
+  "free_at_start_bytes": 186880,
+  "libraries": {
+    "rules": "device/rules 1.3",
+    "thermo": "2.4.1"
+  },
+  "code": {
+    "read_temperature": "thermo::read(&sensor)"
+  },
+  "changes": [
+    "The door alarm repeats every 60 seconds (a known bug, fixed in 1.3.2)"
+  ]
+}

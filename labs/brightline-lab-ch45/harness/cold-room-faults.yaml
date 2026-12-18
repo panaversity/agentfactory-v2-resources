@@ -1,0 +1,31 @@
+# The six faults the cold-room board's budgets are measured under (Lab 45, Task 6). The lab ships this file.
+# Each is added to the reference day (fixtures/reference-day.jsonl, Wednesday 9 June 2027) at a fixed time, so a
+# budget run is the same every time: the day with all six. The cold room's own six, standing in for 44.4's.
+day: fixtures/reference-day.jsonl
+faults:
+  - id: door_held_open
+    says: The cold room's door is held open for 7 minutes
+    events:
+      - { at: "09:10:00", type: door, open: true }
+      - { at: "09:17:00", type: door, open: false }
+  - id: sensor_stale
+    says: The temperature sensor stops answering for 5 minutes
+    remove_readings: ["10:00:00", "10:05:00"]   # the readings from, and before, these times are not taken
+  - id: impossible_reading
+    says: The sensor returns 85.0 °C once
+    events:
+      - { at: "10:30:30", type: reading, celsius: 85.0 }
+  - id: link_cut
+    says: The link to the gateway is cut for 10 minutes; the board keeps its readings and sends them after
+    events:
+      - { at: "11:40:00", type: link, up: false }
+      - { at: "11:50:00", type: link, up: true }
+  - id: power_dip
+    says: The board loses power for a moment and restarts
+    events:
+      - { at: "12:30:30", type: restart }
+  - id: stop_button
+    says: Kamran presses the stop, and resets it on site two minutes later
+    events:
+      - { at: "13:10:00", type: button, button: stop, by: kamran }
+      - { at: "13:12:00", type: reset, by: kamran, on_site: true }

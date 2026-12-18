@@ -1,0 +1,17 @@
+# The conveyor's reference file (Lab 44, Task 1), in the shape of 42.5's. device/line-sim reads its limits from here,
+# and the twin and the gate read what "ready" means. Change a number here, and the conveyor changes with it.
+device: conveyor-1
+kind: conveyor
+measures:
+  state:             { values: [idle, checking, running, halted, faulted, stopped] }
+  blocks_before_arm: { unit: blocks }
+  dropped:           { unit: blocks }
+adjustable: {}            # nothing: the worker asks the line to start, and never sets the conveyor's speed
+limits:
+  - index_every_ms: 6400  # one block reaches the arm every 6.4 s
+  - blocks_before_arm: 4  # the belt holds four blocks before the arm
+  - ready_check_ms: 5000  # a start checks every device for 5 s before the line runs
+interlocks:               # on the device, through the line's bus; never in the worker
+  - stops when the arm faults
+  - stops on the line's stop circuit, whichever button closed it
+ready: [no stop latched, no fault of its own]

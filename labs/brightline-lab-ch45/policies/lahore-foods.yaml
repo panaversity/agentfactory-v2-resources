@@ -1,0 +1,19 @@
+# Lahore Foods' policy for its cold room (43.2), as data. One file per company; src/devices/policy.ts loads it.
+# Farah Malik wrote it as owner, and only she changes it: a change is a pull request she approves, never the worker's.
+# Check 1 of the gate reads it: which agents may ask, for which people, for what, and which requests need whose
+# approval. There is no way in it to clear a stop: that is a person's signed word on the device (43.3), never policy.
+company: lahore-foods
+owner: farah.malik
+sites:
+  warehouse-a:                      # Lahore Foods warehouse: cold room 1
+    agents:
+      brightline-worker:            # Brightline's worker. Any other agent: nothing
+        for:
+          farah.malik:
+            may_ask: [setpoint, compressor, defrost, fan]
+            needs_approval:
+              defrost: { from: [kamran, farah.malik], expires_after_min: 15 }
+          kamran:                   # Lab 44: Kamran runs the packing line and the tote mover; Farah's worker asks neither
+            may_ask: [setpoint, fan, line_start, tote_move, delivery_confirm]
+            needs_approval:
+              line_start: { from: [kamran], expires_after_min: 15, only_after_fault: true }

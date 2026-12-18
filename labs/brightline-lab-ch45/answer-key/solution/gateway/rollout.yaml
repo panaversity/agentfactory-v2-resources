@@ -1,0 +1,13 @@
+# The staged plan of 45.3, for any board's firmware. Only boards that run the image's own firmware (its board kind)
+# are in an update: a cold-room image never goes to a tag, a line board or a maker's machine. A stage with no such
+# board is skipped. Each stage goes on only when every board in it passed its health check, its wait is over, and a
+# person presses next; a rollback anywhere stops the update, and anyone on the release can halt it.
+stages:
+  - name: canary
+    boards: 1            # one board first
+    wait_hours: 24       # including one night's defrost
+  - name: early
+    one_of_each_other_kind: true   # with a cold-room image, none: every board it may go to is a cold-room board
+    wait_hours: 24
+  - name: rest
+    wait_hours: 0

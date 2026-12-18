@@ -1,0 +1,29 @@
+{
+ "model": "claude-haiku-5-5 (recorded 2026-11-30)",
+ "usage": {
+  "input": 2400,
+  "output": 60
+ },
+ "answers": {
+  "INV-A1003": {
+   "po": "PO-A503",
+   "reason": "same supplier and amount as an open order with no invoice"
+  },
+  "INV-A1008": {
+   "po": "PO-A508",
+   "reason": "amount differs by less than $1"
+  },
+  "INV-A1013": {
+   "po": "PO-A513",
+   "reason": "supplier name differs only in case and suffix"
+  },
+  "INV-A1017": {
+   "po": "PO-A517",
+   "reason": "amount differs by less than $1"
+  },
+  "INV-L1004": {
+   "po": "PO-L504",
+   "reason": "supplier name differs only in case and suffix"
+  }
+ }
+}

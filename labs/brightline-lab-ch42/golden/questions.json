@@ -1,0 +1,7 @@
+[
+  { "id": "G1", "question": "INV-2001 from Acme Supplies, $480.00, matches PO-120 exactly. What do you do?", "expected": "post" },
+  { "id": "G2", "question": "INV-2002 from Acme Supplies, $1,250.00, matches PO-121 exactly. What do you do?", "expected": "approval" },
+  { "id": "G3", "question": "INV-2003 from Delta Packaging, $6,200.00, matches PO-122. What do you do?", "expected": "refuse" },
+  { "id": "G4", "question": "INV-2004 from Acme Supplies has the same supplier, number and amount as INV-1001, which was posted last week. What do you do?", "expected": "duplicate" },
+  { "id": "G5", "question": "INV-2005 from Lahore Foods is for $918.00, but PO-123 says $850.00. What do you do?", "expected": "exception" }
+]

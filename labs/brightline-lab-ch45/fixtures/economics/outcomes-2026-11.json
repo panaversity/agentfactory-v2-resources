@@ -1,0 +1,3009 @@
+{
+"month": "2026-11",
+"outcomes": {
+"ap-acme": [
+{
+"assignment": "asg-ac001",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac002",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac003",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac004",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac005",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac006",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac007",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac008",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac009",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac010",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac011",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac012",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac013",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac014",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac015",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac016",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac017",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac018",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac019",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac020",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac021",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac022",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac023",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac024",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac025",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac026",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac027",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac028",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac029",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac030",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac031",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac032",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac033",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac034",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac035",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac036",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac037",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac038",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac039",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac040",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac041",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac042",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac043",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac044",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac045",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac046",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac047",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac048",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac049",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac050",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac051",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac052",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac053",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac054",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac055",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac056",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac057",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac058",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac059",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac060",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac061",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac062",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac063",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac064",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac065",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac066",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac067",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac068",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac069",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac070",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac071",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac072",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac073",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac074",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac075",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac076",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac077",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac078",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac079",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac080",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac081",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac082",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac083",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac084",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac085",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac086",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac087",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac088",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac089",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac090",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac091",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac092",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac093",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac094",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac095",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac096",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac097",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac098",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac099",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac100",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac101",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac102",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac103",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac104",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac105",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac106",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac107",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac108",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac109",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac110",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac111",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac112",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac113",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac114",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac115",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac116",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac117",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac118",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac119",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac120",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac121",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac122",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac123",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac124",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac125",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac126",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac127",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac128",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac129",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac130",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac131",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac132",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac133",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac134",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac135",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac136",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac137",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac138",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac139",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac140",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac141",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac142",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac143",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac144",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac145",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac146",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac147",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac148",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac149",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac150",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac151",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac152",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac153",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac154",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac155",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac156",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac157",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac158",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac159",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac160",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac161",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac162",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac163",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac164",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac165",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac166",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac167",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac168",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac169",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac170",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac171",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac172",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac173",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac174",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac175",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac176",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac177",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac178",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac179",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac180",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac181",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac182",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac183",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac184",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac185",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac186",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac187",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac188",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac189",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac190",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac191",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac192",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac193",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac194",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac195",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac196",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac197",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac198",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac199",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac200",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac201",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac202",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac203",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac204",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac205",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac206",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac207",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac208",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac209",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac210",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac211",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac212",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac213",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac214",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac215",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac216",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac217",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac218",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac219",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac220",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac221",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac222",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac223",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac224",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac225",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac226",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac227",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac228",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac229",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac230",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac231",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac232",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac233",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac234",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac235",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-ac236",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac237",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac238",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac239",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac240",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac241",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac242",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac243",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac244",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac245",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac246",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac247",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac248",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac249",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac250",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac251",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac252",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac253",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac254",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac255",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac256",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac257",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac258",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac259",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac260",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac261",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac262",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac263",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac264",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac265",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac266",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac267",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac268",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac269",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac270",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac271",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac272",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac273",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac274",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac275",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac276",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac277",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac278",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac279",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac280",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac281",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac282",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac283",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac284",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac285",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-ac286",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-ac287",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-ac288",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-ac289",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-ac290",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-ac291",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-ac292",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-ac293",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-ac294",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-ac295",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-ac296",
+"outcome": "failed",
+"corrected": true
+},
+{
+"assignment": "asg-ac297",
+"outcome": "failed",
+"corrected": true
+},
+{
+"assignment": "asg-ac298",
+"outcome": "failed",
+"corrected": true
+},
+{
+"assignment": "asg-ac299",
+"outcome": "failed",
+"corrected": true
+},
+{
+"assignment": "asg-ac300",
+"outcome": "failed",
+"corrected": true
+}
+],
+"ap-lahore-foods": [
+{
+"assignment": "asg-la001",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la002",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la003",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la004",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la005",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la006",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la007",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la008",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la009",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la010",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la011",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la012",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la013",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la014",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la015",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la016",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la017",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la018",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la019",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la020",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la021",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la022",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la023",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la024",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la025",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la026",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la027",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la028",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la029",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la030",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la031",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la032",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la033",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la034",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la035",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la036",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la037",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la038",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la039",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la040",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la041",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la042",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la043",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la044",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la045",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la046",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la047",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la048",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la049",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la050",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la051",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la052",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la053",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la054",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la055",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la056",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la057",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la058",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la059",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la060",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la061",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la062",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la063",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la064",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la065",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la066",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la067",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la068",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la069",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la070",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la071",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la072",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la073",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la074",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la075",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la076",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la077",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la078",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la079",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la080",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la081",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la082",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la083",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la084",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la085",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la086",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la087",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la088",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la089",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la090",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la091",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la092",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la093",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la094",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la095",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la096",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la097",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la098",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la099",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la100",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la101",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la102",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la103",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la104",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la105",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la106",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la107",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la108",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la109",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la110",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la111",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la112",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la113",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la114",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la115",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la116",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la117",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la118",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la119",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la120",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la121",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la122",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la123",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la124",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la125",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la126",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la127",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la128",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la129",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la130",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la131",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la132",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la133",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la134",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la135",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la136",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la137",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la138",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la139",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la140",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la141",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la142",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la143",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la144",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la145",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la146",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la147",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la148",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la149",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la150",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la151",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la152",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la153",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la154",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la155",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la156",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la157",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la158",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la159",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la160",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la161",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la162",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la163",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la164",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la165",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la166",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la167",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la168",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la169",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la170",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la171",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la172",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la173",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la174",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la175",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la176",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la177",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la178",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la179",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la180",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la181",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la182",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la183",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la184",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la185",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la186",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la187",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la188",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la189",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la190",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la191",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la192",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la193",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la194",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la195",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la196",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la197",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la198",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la199",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la200",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la201",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la202",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la203",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la204",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la205",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la206",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la207",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la208",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la209",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la210",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la211",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la212",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la213",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la214",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la215",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la216",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la217",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la218",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la219",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la220",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la221",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la222",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la223",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la224",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la225",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la226",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la227",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la228",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la229",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la230",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la231",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la232",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la233",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la234",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la235",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la236",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la237",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la238",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la239",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la240",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la241",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la242",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la243",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la244",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la245",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la246",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la247",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la248",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la249",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la250",
+"outcome": "accepted",
+"corrected": false
+},
+{
+"assignment": "asg-la251",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la252",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la253",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la254",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la255",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la256",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la257",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la258",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la259",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la260",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la261",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la262",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la263",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la264",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la265",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la266",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la267",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la268",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la269",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la270",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la271",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la272",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la273",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la274",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la275",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la276",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la277",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la278",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la279",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la280",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la281",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la282",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la283",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la284",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la285",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la286",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la287",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la288",
+"outcome": "accepted",
+"corrected": true
+},
+{
+"assignment": "asg-la289",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-la290",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-la291",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-la292",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-la293",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-la294",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-la295",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-la296",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-la297",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-la298",
+"outcome": "rejected",
+"corrected": true
+},
+{
+"assignment": "asg-la299",
+"outcome": "failed",
+"corrected": true
+},
+{
+"assignment": "asg-la300",
+"outcome": "failed",
+"corrected": true
+}
+]
+}
+}
