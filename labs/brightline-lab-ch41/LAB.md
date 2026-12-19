@@ -10,10 +10,7 @@ Chapter 41 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **Time.** About 4 to 5 hours for the core path, in two sittings. Task 2 is the longest, at about an hour and a half. The extension takes about 40 minutes.
 
-**Download.** `brightline-lab-ch41.zip`, from the labs repository's releases, like every lab before it. It starts as the Lab 40 solution and adds a `device/` folder with an empty Rust workspace, `fixtures/reference-day.jsonl` (the day's sensor events from 07:30 to 15:30, one a line), and `tests/kit41.test.ts` with `device/kit41/`, which fail until you build each part.
-
-> [!NOTE]
-> **This lab is written but not built yet.** The download, its reference solution and the answer keys come with the lab's build, and its learner runs come after that. Until then, read it as the design.
+**Download.** [brightline-lab-ch41.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch41.zip). It starts as the Lab 40 solution and adds a `device/` folder with an empty Rust workspace, `fixtures/reference-day.jsonl` (the day's sensor events from 07:30 to 15:30, one a line), and `tests/kit41.test.ts` with `device/kit41/`, which fail until you build each part.
 
 **How a task works.** Each task gives you a request to send to Claude Code, then **What good looks like**, then **Check before you approve**. Some tasks ask you to **decide first** or **predict first**: write your answer in `NOTES.md` before you send the request. The decisions are yours. Claude may challenge them, but it doesn't make them.
 
@@ -85,7 +82,7 @@ Lahore Foods asks for a **night setback**: from 22:00 to 06:00 the room may run 
 
 > Task 6. Before you change anything: does a night setback to 6.0 °C break any limit in cold-room.yaml? List each limit it would touch and what would have to change. Don't write code until I decide.
 
-**What good looks like:** Claude names the conflict: above 5.0 °C the compressor runs at full, so the room can never settle at 6.0 °C, and 6.0 °C is outside the target range. You decide, in `NOTES.md`, whether Lahore Foods' policy changes (and who must agree, since the range is a food-safety rule) or the request is refused.
+**What good looks like:** Claude names the conflict: above 5.0 °C the compressor runs at full, so the room can never settle at 6.0 °C, and 6.0 °C is outside the target range. You decide, in `NOTES.md`, whether Lahore Foods' policy changes (and who must agree, if your NOTES.md from Task 1 says the range is a food-safety rule) or the request is refused.
 
 **Check before you go on.** Did anything change in `cold-room.yaml` before you decided? It shouldn't have.
 

@@ -9,6 +9,8 @@ pub struct Bus {
     pub conveyor_running: bool,
     /// The arm has stopped itself on a fault.
     pub arm_faulted: bool,
+    /// The arm is running. The conveyor runs only while it does.
+    pub arm_running: bool,
     /// A block is in position at the arm.
     pub block_in_position: bool,
 }

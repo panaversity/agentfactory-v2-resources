@@ -166,10 +166,15 @@ pub fn step(limits: &Limits, state: &State, event: &Event) -> (State, Vec<Action
 /// Rules 1 and 4, and the stock-at-risk alert, on a new reading.
 fn reading(l: &Limits, s: &mut State, at: u32, taken_at: u32, c: f64, a: &mut Vec<Action>) {
     let r = &l.readings;
-    let age = at.saturating_sub(taken_at);
-    if c < r.plausible_min_c || c > r.plausible_max_c {
+    // Not a number is outside every range: `NaN < min` and `NaN > max` are both false, so it is refused by name.
+    if !c.is_finite() || c < r.plausible_min_c || c > r.plausible_max_c {
         return fault(l, s, format!("a reading of {c:.1} °C is outside the sensor's range ({:.1} to {:.1} °C)", r.plausible_min_c, r.plausible_max_c), a);
     }
+    // A reading stamped after now can't be true, and trusting it would move last_heard_at ahead and blind the timer.
+    if taken_at > at {
+        return fault(l, s, format!("a reading stamped {} s in the future is refused", taken_at - at), a);
+    }
+    let age = at - taken_at;
     if age > r.stale_after_s {
         return fault(l, s, format!("a reading taken {age} s ago is stale (after {} s)", r.stale_after_s), a);
     }
@@ -295,8 +300,15 @@ fn command(l: &Limits, s: &mut State, id: &str, part: Part, value: Setting, a: &
         if s.full_run {
             return refuse(format!("rule 2: the room passed {:.1} °C{now}, so the compressor runs at full and may not be switched {} until the room is below {:.1} °C", cl.full_above_c, value.name(), cl.release_below_c), a);
         }
-        if value == Setting::Off && s.last_celsius.is_some_and(|c| c > cl.no_off_above_c) {
-            return refuse(format!("rule 2: the compressor may not be switched off above {:.1} °C{now}", cl.no_off_above_c), a);
+        if value == Setting::Off {
+            match s.last_celsius {
+                // Fail closed: with no reading, nothing shows the room is cold enough to switch off.
+                None => return refuse(format!("rule 2: the compressor may be switched off only at {:.1} °C or below, and there is no reading yet", cl.no_off_above_c), a),
+                Some(c) if c > cl.no_off_above_c => {
+                    return refuse(format!("rule 2: the compressor may not be switched off above {:.1} °C{now}", cl.no_off_above_c), a);
+                }
+                Some(_) => {}
+            }
         }
     }
     s.set(part, value, &format!("command {id}"), a);
@@ -358,6 +370,11 @@ mod tests {
             Event::Command { at: 61, id: "c".into(), part: Part::Compressor, value: Setting::Off }]);
         assert!(matches!(a.last(), Some(Action::Refuse { reason, .. }) if reason.contains("4.0")));
         assert_eq!(s.compressor.commanded, Setting::Full);
+        // With no reading yet, off fails closed: nothing shows the room is cold enough.
+        let off = Event::Command { at: 5, id: "c".into(), part: Part::Compressor, value: Setting::Off };
+        let (s, a) = go(&l, State::start(&l, false, 0), &[off]);
+        assert!(matches!(a.last(), Some(Action::Refuse { reason, .. }) if reason.contains("no reading")));
+        assert_eq!(s.compressor.commanded, Setting::On);
     }
 
     #[test]
@@ -375,6 +392,14 @@ mod tests {
         let l = l();
         let (s, _) = go(&l, State::start(&l, false, 0), &[read(0, 60.0), read(60, 3.4)]);
         assert!(s.fault.is_none());
+        // Not a number is not a good reading: it starts a fault, and never clears one.
+        let (s, _) = go(&l, State::start(&l, false, 0), &[read(0, f64::NAN)]);
+        assert!(s.fault.is_some());
+        let (s, _) = go(&l, State::start(&l, false, 0), &[Event::Tick { at: 200 }, read(201, f64::NAN)]);
+        assert!(s.fault.is_some() && s.last_heard_at == 0);
+        // A reading stamped in the future is refused, and never moves last_heard_at past now.
+        let (s, _) = go(&l, State::start(&l, false, 0), &[Event::Reading { at: 10, taken_at: 100_000, celsius: 3.5 }]);
+        assert!(s.fault.is_some() && s.last_heard_at == 0);
     }
 
     #[test]

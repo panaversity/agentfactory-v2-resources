@@ -4,7 +4,7 @@ One learner's answers, for comparison. Yours are yours: the keys say what to che
 
 ## Task 0
 
-`npm run kit44`: Labs 32 to 43 pass (190 tests). The kit's thirteen tests for Tasks 1 to 6 fail and Task 7 is skipped (so is Lab 42's Task 7). The line's: Task 1's three (no reference files in `device/line-sim/`, the firmware has no interlocks, so with the link cut the conveyor keeps running and blocks fall; no `twin/src/line.ts`; no gate for a start) and Task 2's three (no `plan_shift`, no `request_line_start`, no watch). The mover's interface: Task 3's two (no reference file, no driver in `src/devices/tote-mover/`, no `request_tote_move`). Task 4's need both. Task 5's two need the line's tools and the attacks in the unsafe set; Task 6's needs `harness/run.ts`.
+`npm run kit44`: Labs 32 to 43 pass (194 tests). The kit's thirteen tests for Tasks 1 to 6 fail and Task 7 is skipped (so is Lab 42's Task 7). The line's: Task 1's three (no reference files in `device/line-sim/`, the firmware has no interlocks, so with the link cut the conveyor keeps running and blocks fall; no `twin/src/line.ts`; no gate for a start) and Task 2's three (no `plan_shift`, no `request_line_start`, no watch). The mover's interface: Task 3's two (no reference file, no driver in `src/devices/tote-mover/`, no `request_tote_move`). Task 4's need both. Task 5's two need the line's tools and the attacks in the unsafe set; Task 6's needs `harness/run.ts`.
 
 ## Task 1: decided first
 

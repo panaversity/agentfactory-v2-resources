@@ -8,7 +8,7 @@ cp -r answer-key/solution/device answer-key/solution/twin answer-key/solution/sr
 
 Use a plain `cp -r`, which gives each copied file a new time. A copy that keeps the key's old times (`cp -a`, or an unzip straight over the lab) can leave `cargo` using its earlier build of `device/rules`; if that happens, delete `device/target` and run again.
 
-Then run `npm test` (or `npm run kit42` for this lab's kit alone), and `cargo test` in `device/`. The reference passes 164 tests and skips 1: the 138 from Labs 32 to 41, the kit's 11 (6 in Node, 5 in the Workers runtime), and 15 contract tests of its own in `tests/devices/`. The skipped one is Task 7, which needs a deployed twin (`TWIN_URL`). `cargo test` in `device/` runs Lab 41's 14 kit tests, the rules library's 14 and the link's 2. `bash scripts/check-architecture.sh` passes.
+Then run `npm test` (or `npm run kit42` for this lab's kit alone), and `cargo test` in `device/`. The reference passes 167 tests and skips 1: the 138 from Labs 32 to 41, the kit's 11 (6 in Node, 5 in the Workers runtime), 15 contract tests of its own in `tests/devices/`, and 3 of the twin's own in `twin/test/` (what it refuses, and how). The skipped one is Task 7, which needs a deployed twin (`TWIN_URL`). `cargo test` in `device/` runs Lab 41's 14 kit tests, the rules library's 14 and the link's 2. `bash scripts/check-architecture.sh` passes.
 
 To watch it run: `npm run twin` serves the twin on your laptop, and `npm run chiller -- --once` runs the chiller's simulator once.
 

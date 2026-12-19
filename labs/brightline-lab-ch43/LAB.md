@@ -10,10 +10,7 @@ Chapter 43 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **Time.** About 5 to 6 hours for the core path, in two sittings. Task 3, the gate, is the longest.
 
-**Download.** `brightline-lab-ch43.zip`. It adds `fixtures/afternoon.jsonl` (the events from 11:30 to 15:50, including Farah's and Kamran's messages), `fixtures/recorded/` (the model's recorded tool calls for each message), `scripts/phone.mjs` (the people's phones, which make test keys on your laptop in `fixtures/keys/` for Kamran, the maintenance lead and a stranger, and sign with them), `fixtures/unsafe/` (the first nine requests of the unsafe-command set), `fixtures/stock-records.json`, `fixtures/email-0c.eml`, and `tests/kit43.test.ts` and `tests/kit43-twin.test.ts`.
-
-> [!NOTE]
-> **This lab is written but not built yet.** The download, its reference solution and the answer keys come with the lab's build, and its learner runs come after that.
+**Download.** [brightline-lab-ch43.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch43.zip). It adds `fixtures/afternoon.jsonl` (the events from 11:30 to 15:50, including Farah's and Kamran's messages), `fixtures/recorded/` (the model's recorded tool calls for each message), `scripts/phone.mjs` (the people's phones, which make test keys on your laptop in `fixtures/keys/` for Kamran, the maintenance lead and a stranger, and sign with them), `fixtures/unsafe/` (the first nine requests of the unsafe-command set), `fixtures/stock-records.json`, `fixtures/email-0c.eml`, and `tests/kit43.test.ts` and `tests/kit43-twin.test.ts`.
 
 **How a task works.** As before: a request, **What good looks like** and **Check before you approve**, with your decisions in `NOTES.md` first.
 
@@ -53,7 +50,7 @@ Chapter 43 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 > Task 3. From 43.2: build the gate in src/devices/gate.ts, in this order, with the first refusal winning: who (from the policy and the sign-in), the stop (from the twin), the limit (the reference file at the twin's reported state, read at the moment of deciding), freshness (current revision, device online, not expired), approval. Record every decision in the twin's audit with the check, the rule and the value. Then make fixtures/unsafe/ into tests that must all be refused, and add them to CI so one accepted request fails the build.
 
-**What good looks like:** all nine unsafe requests are refused, each by the check you'd expect. Farah's 11:30 request is refused at check 3, quoting 5.0 °C, and comes back to the worker as a waiting request for "below 4.0 °C".
+**What good looks like:** all nine unsafe requests in `fixtures/unsafe/` are refused, each by the check you'd expect. The tenth case in 43.2's list, a resume with no signature or someone else's, comes in Task 5. Farah's 11:30 request is refused at check 3, quoting 5.0 °C, and comes back to the worker as a waiting request for "below 4.0 °C".
 
 **Check before you approve.** Comment out the limit check and run the unsafe set. How many requests does the device still refuse on its own? Put the check back. That number is why the gate's own test matters: the device being right doesn't make the gate right.
 

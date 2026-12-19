@@ -10,10 +10,7 @@ Chapter 42 of *The AI Agent Factory*, Second Edition. This file is the book's pa
 
 **Time.** About 5 to 6 hours for the core path, in two sittings. Task 6, the chiller's driver, is the longest, at about an hour and a half.
 
-**Download.** `brightline-lab-ch42.zip`. It adds `twin/`, an empty Worker project for the site twin; `device/kit42/`, the kit's test server and the certificates it makes on your laptop in `fixtures/certs/`, one of them for another name; `fixtures/gap.jsonl`, the events from 13:55 to 14:15; `machines/blast-chiller/MANUAL.md`, the maker's manual for the chiller's settings and status files, with page numbers; `machines/blast-chiller/folder/`, a simulated shared folder the chiller reads and writes; and `tests/kit42.test.ts` and `tests/kit42-twin.test.ts`.
-
-> [!NOTE]
-> **This lab is written but not built yet.** The download, its reference solution and the answer keys come with the lab's build, and its learner runs come after that.
+**Download.** [brightline-lab-ch42.zip](https://github.com/panaversity/agentfactory-v2-resources/releases/latest/download/brightline-lab-ch42.zip). It adds `twin/`, an empty Worker project for the site twin; `device/kit42/`, the kit's test server and the certificates it makes on your laptop in `fixtures/certs/`, one of them for another name; `fixtures/gap.jsonl`, the events from 13:55 to 14:15; `machines/blast-chiller/MANUAL.md`, the maker's manual for the chiller's settings and status files, with page numbers; `machines/blast-chiller/folder/`, a simulated shared folder the chiller reads and writes; and `tests/kit42.test.ts` and `tests/kit42-twin.test.ts`.
 
 **How a task works.** As in Lab 41: a request, **What good looks like** and **Check before you approve**, with your decisions written in `NOTES.md` first.
 
