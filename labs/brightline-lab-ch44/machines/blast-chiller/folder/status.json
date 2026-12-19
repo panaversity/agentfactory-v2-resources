@@ -1,0 +1,11 @@
+{
+  "written_at": "2027-06-09T14:20:00+05:00",
+  "mode": "idle",
+  "setpoint_c": 3,
+  "cabinet_c": 6.0,
+  "core_c": 7.5,
+  "cycle_elapsed_s": 0,
+  "door": "shut",
+  "lock": "unlocked",
+  "alarm": null
+}

@@ -1,0 +1,14 @@
+# Lab 45: the dry store's Bluetooth tags, simulated: twelve enrolled tags and one stranger. The lab ships this crate;
+# do not change it. A real tag broadcasts a short reading every minute and sleeps; it can't open a TLS link, so it adds
+# a short code made with its own key, which the gateway (and the twin) check. Each tag's key is made on your laptop the
+# first time it is needed, in the folder you name (--keys), never in the lab folder.
+[package]
+name = "tag-sim"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+ring = "=0.17.14"
+serde_json = "=1.0.157"

@@ -1,0 +1,33 @@
+{
+ "note": "Lab prices in US dollars per million tokens, as the lab's registry holds them. Read from the registry on 13 December 2026; they are not today's list prices.",
+ "readOn": "2026-12-13",
+ "models": [
+  {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "input": 0.1,
+   "output": 0.5,
+   "contextLimit": 200000,
+   "structuredOutput": true,
+   "toolCalls": true
+  },
+  {
+   "model": "deepseek-flash",
+   "provider": "deepseek",
+   "input": 0.3,
+   "output": 1.2,
+   "contextLimit": 128000,
+   "structuredOutput": true,
+   "toolCalls": true
+  },
+  {
+   "model": "qwen3.7-flash",
+   "provider": "alibaba",
+   "input": 0.03,
+   "output": 0.13,
+   "contextLimit": 1000000,
+   "structuredOutput": true,
+   "toolCalls": true
+  }
+ ]
+}

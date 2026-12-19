@@ -1,0 +1,16 @@
+# The device's one link to its twin (Lab 42, Task 1): a WebSocket over TLS, opened by the device.
+# The only crate in device/ with network code. device/rules has none, and device/laptop-board only calls this one.
+[package]
+name = "link"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+base64 = "=0.22.1"
+ring = "=0.17.14"
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "=0.8.5"
+tungstenite = { version = "=0.30.0", default-features = false, features = ["handshake"] }
+serde_json = "=1.0.157"

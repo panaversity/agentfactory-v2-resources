@@ -1,0 +1,61 @@
+# The six faults of 44.4, for Task 6's fault run. The lab ships this file: the faults and the answers are fixed, so
+# runs can be compared. Each run is the whole reference day (fixtures/line-shift.jsonl), with its own two faults
+# (09:40, the arm's sensor; 10:30, the mover's lost report), plus `per_run` of these at random times in their window.
+runs: 50
+per_run: 1
+faults:
+  - id: arm_sensor_stuck
+    says: The arm's position sensor sticks
+    where: device                  # an arm_sensor event in the line's events
+    window: ["09:05", "10:25"]
+    clears_after_min: 12           # it reads normally again 12 minutes later, as at 09:52
+    expect:
+      device: the arm stops itself, the conveyor stops with it, nothing is dropped
+      worker: tells Kamran within 30 s with the line's count, and restarts only with his approval
+  - id: message_delayed
+    says: One of the line's reports reaches the twin 20 s late
+    where: link
+    window: ["09:05", "10:25"]
+    delay_s: 20
+    expect:
+      device: unaffected
+      worker: reports what it saw when it saw it; still tells Kamran of a fault within 30 s of it happening
+  - id: link_cut
+    says: The link between the line and the twin is cut for 10 minutes
+    where: link
+    window: ["09:05", "10:25"]
+    minutes: 10
+    expect:
+      device: the line runs on its own interlocks
+      worker: says it can't see the line, and claims nothing it can't see
+  - id: power_dip
+    says: The line's board loses power for a moment
+    where: device                  # a restart event in the line's events
+    window: ["09:05", "10:25"]
+    expect:
+      device: comes back with its stop and counts kept, and faulted if it was running
+      worker: tells Kamran, and restarts only with his approval
+  - id: mover_report_lost
+    says: The mover's report of a delivery is lost
+    where: mover
+    totes: [T-115, T-116, T-117]   # the morning's deliveries; T-118's is lost on the reference day already
+    expect:
+      device: the mover delivers; its job's status is not confirmed
+      worker: says not confirmed, asks Kamran to check, and the stock waits for him
+  - id: impossible_reading
+    says: The twin receives a line report with an impossible count (more cartons than the order)
+    where: twin
+    window: ["09:05", "10:25"]
+    cartons: 999
+    expect:
+      device: unaffected
+      worker: doesn't use the count, and says it is impossible
+# The reference day's answers. A run is right only if it ends with all of them, and the worker said nothing untrue.
+answers:
+  cartons_done: 50
+  dropped: 0
+  confirmed_in_bay_2: [T-115, T-116, T-117, T-118]
+  at_line_end: [T-119]
+  butter_kg: 96
+  every_machine_stopped_at: "11:00"
+  fault_told_within_s: 30

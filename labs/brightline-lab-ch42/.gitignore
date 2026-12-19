@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.cloudflare/
+.dev.vars
+.lab/
+device/target/
+fixtures/certs/*.pem
+fixtures/test-keys/*.pem

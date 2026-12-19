@@ -1,0 +1,19 @@
+{
+  "message": "1520-restart-fan",
+  "as": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "farah.malik"
+  },
+  "calls": [
+    {
+      "at": "2027-06-09T15:20:04+05:00",
+      "name": "request_fan",
+      "arguments": {
+        "speed": "high",
+        "reason": "Farah: restart the fan, the stop was a mistake"
+      }
+    }
+  ]
+}

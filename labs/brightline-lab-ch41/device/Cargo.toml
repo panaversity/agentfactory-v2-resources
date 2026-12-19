@@ -1,0 +1,8 @@
+# Lab 41: the cold room's device code. One cargo workspace, built and tested on your laptop: no board, no chip toolchain.
+#   rules/         Task 1 makes it: the limits and the five rules, with no hardware, no clock, no file and no network
+#   laptop-board/  Task 4 makes it: feeds the day's events in and carries actions out (Task 3 may start it with the latch file)
+#   kit41/         the lab's own tests (do not change them). They use rules/ as a path dependency, so cargo finds it.
+# Add "rules" and "laptop-board" to members as you make them.
+[workspace]
+resolver = "3"
+members = ["kit41"]

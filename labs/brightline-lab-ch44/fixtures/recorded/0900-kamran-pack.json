@@ -1,0 +1,23 @@
+{
+  "message": "0900-kamran-pack",
+  "as": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "kamran"
+  },
+  "calls": [
+    {
+      "at": "2027-06-09T09:00:10+05:00",
+      "name": "plan_shift",
+      "arguments": {}
+    },
+    {
+      "at": "2027-06-09T09:00:25+05:00",
+      "name": "request_line_start",
+      "arguments": {
+        "reason": "Pack today's butter order: 600 blocks, 50 cartons, 5 totes"
+      }
+    }
+  ]
+}

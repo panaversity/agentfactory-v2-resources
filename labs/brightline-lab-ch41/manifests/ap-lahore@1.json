@@ -1,0 +1,11 @@
+{
+  "worker": "ap-lahore-foods",
+  "version": 1,
+  "role_contract": "ap-rc-5-lahore",
+  "skills": [],
+  "tools": ["lookup_invoice", "match_po", "request_approval", "post_invoice"],
+  "memory_set": "ap-lahore-2026-12",
+  "output": "ApResult@2",
+  "budget": { "turns": 12, "usd": 0.5 },
+  "runtime": "pi"
+}

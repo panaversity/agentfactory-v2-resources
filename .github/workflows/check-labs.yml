@@ -1,8 +1,8 @@
-# The release test for Labs 38, 39 and 40: on a pull request that touches them, run
+# The release test for Labs 38 to 45: on a pull request that touches them, run
 # tools/check-labs.py, which checks that each starter fails, passes and skips the
 # expected tests and that its answer key passes every test. The release workflow
 # (release-labs.yml) runs the same check before it publishes any zip.
-name: Check labs 38 to 40
+name: Check labs 38 to 45
 
 on:
   pull_request:
@@ -10,6 +10,16 @@ on:
       - "labs/brightline-lab-ch38/**"
       - "labs/brightline-lab-ch39/**"
       - "labs/brightline-lab-ch40/**"
+      - "labs/brightline-lab-ch41/**"
+      - "labs/brightline-lab-ch42/**"
+      - "labs/brightline-lab-ch43/**"
+      - "labs/brightline-lab-ch44/**"
+      - "labs/brightline-lab-ch45/**"
+      - "tools/brightline-lab-ch41/**"
+      - "tools/brightline-lab-ch42/**"
+      - "tools/brightline-lab-ch43/**"
+      - "tools/brightline-lab-ch44/**"
+      - "tools/brightline-lab-ch45/**"
       - "tools/check-labs.py"
       - ".github/workflows/check-labs.yml"
   workflow_dispatch:
@@ -25,5 +35,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Labs 41 to 45 drive cargo (their device crates). They need Rust 1.85 or newer (edition 2024), so the check
+      # runs on 1.85.0, the oldest a learner may have: a crate that needs a newer Rust fails here first.
+      # The action has no release tags, so it is pinned to a commit of its master branch.
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master, as of 2026-12-18
+        with:
+          toolchain: 1.85.0
       - name: Run each starter and each answer key
         run: python3 tools/check-labs.py

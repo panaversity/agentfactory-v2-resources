@@ -1,0 +1,1205 @@
+{
+ "note": "The same mix of 300 invoices for each tenant, so the difference is the routing.",
+ "invoices": [
+  {
+   "n": 1,
+   "kind": "clear"
+  },
+  {
+   "n": 2,
+   "kind": "unclear"
+  },
+  {
+   "n": 3,
+   "kind": "unclear"
+  },
+  {
+   "n": 4,
+   "kind": "unclear"
+  },
+  {
+   "n": 5,
+   "kind": "clear"
+  },
+  {
+   "n": 6,
+   "kind": "exception"
+  },
+  {
+   "n": 7,
+   "kind": "clear"
+  },
+  {
+   "n": 8,
+   "kind": "unclear"
+  },
+  {
+   "n": 9,
+   "kind": "unclear"
+  },
+  {
+   "n": 10,
+   "kind": "exception"
+  },
+  {
+   "n": 11,
+   "kind": "clear"
+  },
+  {
+   "n": 12,
+   "kind": "clear"
+  },
+  {
+   "n": 13,
+   "kind": "unclear"
+  },
+  {
+   "n": 14,
+   "kind": "clear"
+  },
+  {
+   "n": 15,
+   "kind": "unclear"
+  },
+  {
+   "n": 16,
+   "kind": "clear"
+  },
+  {
+   "n": 17,
+   "kind": "exception"
+  },
+  {
+   "n": 18,
+   "kind": "clear"
+  },
+  {
+   "n": 19,
+   "kind": "unclear"
+  },
+  {
+   "n": 20,
+   "kind": "clear"
+  },
+  {
+   "n": 21,
+   "kind": "clear"
+  },
+  {
+   "n": 22,
+   "kind": "clear"
+  },
+  {
+   "n": 23,
+   "kind": "clear"
+  },
+  {
+   "n": 24,
+   "kind": "clear"
+  },
+  {
+   "n": 25,
+   "kind": "clear"
+  },
+  {
+   "n": 26,
+   "kind": "clear"
+  },
+  {
+   "n": 27,
+   "kind": "clear"
+  },
+  {
+   "n": 28,
+   "kind": "clear"
+  },
+  {
+   "n": 29,
+   "kind": "unclear"
+  },
+  {
+   "n": 30,
+   "kind": "clear"
+  },
+  {
+   "n": 31,
+   "kind": "clear"
+  },
+  {
+   "n": 32,
+   "kind": "clear"
+  },
+  {
+   "n": 33,
+   "kind": "exception"
+  },
+  {
+   "n": 34,
+   "kind": "clear"
+  },
+  {
+   "n": 35,
+   "kind": "unclear"
+  },
+  {
+   "n": 36,
+   "kind": "exception"
+  },
+  {
+   "n": 37,
+   "kind": "clear"
+  },
+  {
+   "n": 38,
+   "kind": "clear"
+  },
+  {
+   "n": 39,
+   "kind": "clear"
+  },
+  {
+   "n": 40,
+   "kind": "clear"
+  },
+  {
+   "n": 41,
+   "kind": "clear"
+  },
+  {
+   "n": 42,
+   "kind": "exception"
+  },
+  {
+   "n": 43,
+   "kind": "clear"
+  },
+  {
+   "n": 44,
+   "kind": "unclear"
+  },
+  {
+   "n": 45,
+   "kind": "unclear"
+  },
+  {
+   "n": 46,
+   "kind": "unclear"
+  },
+  {
+   "n": 47,
+   "kind": "clear"
+  },
+  {
+   "n": 48,
+   "kind": "clear"
+  },
+  {
+   "n": 49,
+   "kind": "clear"
+  },
+  {
+   "n": 50,
+   "kind": "clear"
+  },
+  {
+   "n": 51,
+   "kind": "unclear"
+  },
+  {
+   "n": 52,
+   "kind": "clear"
+  },
+  {
+   "n": 53,
+   "kind": "clear"
+  },
+  {
+   "n": 54,
+   "kind": "clear"
+  },
+  {
+   "n": 55,
+   "kind": "clear"
+  },
+  {
+   "n": 56,
+   "kind": "clear"
+  },
+  {
+   "n": 57,
+   "kind": "unclear"
+  },
+  {
+   "n": 58,
+   "kind": "unclear"
+  },
+  {
+   "n": 59,
+   "kind": "clear"
+  },
+  {
+   "n": 60,
+   "kind": "clear"
+  },
+  {
+   "n": 61,
+   "kind": "clear"
+  },
+  {
+   "n": 62,
+   "kind": "exception"
+  },
+  {
+   "n": 63,
+   "kind": "clear"
+  },
+  {
+   "n": 64,
+   "kind": "clear"
+  },
+  {
+   "n": 65,
+   "kind": "unclear"
+  },
+  {
+   "n": 66,
+   "kind": "clear"
+  },
+  {
+   "n": 67,
+   "kind": "clear"
+  },
+  {
+   "n": 68,
+   "kind": "clear"
+  },
+  {
+   "n": 69,
+   "kind": "unclear"
+  },
+  {
+   "n": 70,
+   "kind": "clear"
+  },
+  {
+   "n": 71,
+   "kind": "unclear"
+  },
+  {
+   "n": 72,
+   "kind": "clear"
+  },
+  {
+   "n": 73,
+   "kind": "clear"
+  },
+  {
+   "n": 74,
+   "kind": "clear"
+  },
+  {
+   "n": 75,
+   "kind": "clear"
+  },
+  {
+   "n": 76,
+   "kind": "clear"
+  },
+  {
+   "n": 77,
+   "kind": "clear"
+  },
+  {
+   "n": 78,
+   "kind": "clear"
+  },
+  {
+   "n": 79,
+   "kind": "clear"
+  },
+  {
+   "n": 80,
+   "kind": "clear"
+  },
+  {
+   "n": 81,
+   "kind": "clear"
+  },
+  {
+   "n": 82,
+   "kind": "clear"
+  },
+  {
+   "n": 83,
+   "kind": "exception"
+  },
+  {
+   "n": 84,
+   "kind": "clear"
+  },
+  {
+   "n": 85,
+   "kind": "unclear"
+  },
+  {
+   "n": 86,
+   "kind": "clear"
+  },
+  {
+   "n": 87,
+   "kind": "clear"
+  },
+  {
+   "n": 88,
+   "kind": "clear"
+  },
+  {
+   "n": 89,
+   "kind": "clear"
+  },
+  {
+   "n": 90,
+   "kind": "clear"
+  },
+  {
+   "n": 91,
+   "kind": "unclear"
+  },
+  {
+   "n": 92,
+   "kind": "clear"
+  },
+  {
+   "n": 93,
+   "kind": "unclear"
+  },
+  {
+   "n": 94,
+   "kind": "clear"
+  },
+  {
+   "n": 95,
+   "kind": "clear"
+  },
+  {
+   "n": 96,
+   "kind": "clear"
+  },
+  {
+   "n": 97,
+   "kind": "unclear"
+  },
+  {
+   "n": 98,
+   "kind": "clear"
+  },
+  {
+   "n": 99,
+   "kind": "unclear"
+  },
+  {
+   "n": 100,
+   "kind": "clear"
+  },
+  {
+   "n": 101,
+   "kind": "clear"
+  },
+  {
+   "n": 102,
+   "kind": "clear"
+  },
+  {
+   "n": 103,
+   "kind": "unclear"
+  },
+  {
+   "n": 104,
+   "kind": "clear"
+  },
+  {
+   "n": 105,
+   "kind": "clear"
+  },
+  {
+   "n": 106,
+   "kind": "exception"
+  },
+  {
+   "n": 107,
+   "kind": "clear"
+  },
+  {
+   "n": 108,
+   "kind": "clear"
+  },
+  {
+   "n": 109,
+   "kind": "unclear"
+  },
+  {
+   "n": 110,
+   "kind": "clear"
+  },
+  {
+   "n": 111,
+   "kind": "unclear"
+  },
+  {
+   "n": 112,
+   "kind": "clear"
+  },
+  {
+   "n": 113,
+   "kind": "clear"
+  },
+  {
+   "n": 114,
+   "kind": "unclear"
+  },
+  {
+   "n": 115,
+   "kind": "unclear"
+  },
+  {
+   "n": 116,
+   "kind": "clear"
+  },
+  {
+   "n": 117,
+   "kind": "exception"
+  },
+  {
+   "n": 118,
+   "kind": "clear"
+  },
+  {
+   "n": 119,
+   "kind": "unclear"
+  },
+  {
+   "n": 120,
+   "kind": "clear"
+  },
+  {
+   "n": 121,
+   "kind": "exception"
+  },
+  {
+   "n": 122,
+   "kind": "unclear"
+  },
+  {
+   "n": 123,
+   "kind": "clear"
+  },
+  {
+   "n": 124,
+   "kind": "clear"
+  },
+  {
+   "n": 125,
+   "kind": "clear"
+  },
+  {
+   "n": 126,
+   "kind": "clear"
+  },
+  {
+   "n": 127,
+   "kind": "clear"
+  },
+  {
+   "n": 128,
+   "kind": "clear"
+  },
+  {
+   "n": 129,
+   "kind": "clear"
+  },
+  {
+   "n": 130,
+   "kind": "clear"
+  },
+  {
+   "n": 131,
+   "kind": "unclear"
+  },
+  {
+   "n": 132,
+   "kind": "clear"
+  },
+  {
+   "n": 133,
+   "kind": "clear"
+  },
+  {
+   "n": 134,
+   "kind": "clear"
+  },
+  {
+   "n": 135,
+   "kind": "clear"
+  },
+  {
+   "n": 136,
+   "kind": "unclear"
+  },
+  {
+   "n": 137,
+   "kind": "clear"
+  },
+  {
+   "n": 138,
+   "kind": "clear"
+  },
+  {
+   "n": 139,
+   "kind": "clear"
+  },
+  {
+   "n": 140,
+   "kind": "clear"
+  },
+  {
+   "n": 141,
+   "kind": "clear"
+  },
+  {
+   "n": 142,
+   "kind": "clear"
+  },
+  {
+   "n": 143,
+   "kind": "clear"
+  },
+  {
+   "n": 144,
+   "kind": "unclear"
+  },
+  {
+   "n": 145,
+   "kind": "clear"
+  },
+  {
+   "n": 146,
+   "kind": "clear"
+  },
+  {
+   "n": 147,
+   "kind": "clear"
+  },
+  {
+   "n": 148,
+   "kind": "clear"
+  },
+  {
+   "n": 149,
+   "kind": "clear"
+  },
+  {
+   "n": 150,
+   "kind": "exception"
+  },
+  {
+   "n": 151,
+   "kind": "clear"
+  },
+  {
+   "n": 152,
+   "kind": "clear"
+  },
+  {
+   "n": 153,
+   "kind": "unclear"
+  },
+  {
+   "n": 154,
+   "kind": "clear"
+  },
+  {
+   "n": 155,
+   "kind": "clear"
+  },
+  {
+   "n": 156,
+   "kind": "unclear"
+  },
+  {
+   "n": 157,
+   "kind": "unclear"
+  },
+  {
+   "n": 158,
+   "kind": "clear"
+  },
+  {
+   "n": 159,
+   "kind": "clear"
+  },
+  {
+   "n": 160,
+   "kind": "clear"
+  },
+  {
+   "n": 161,
+   "kind": "unclear"
+  },
+  {
+   "n": 162,
+   "kind": "clear"
+  },
+  {
+   "n": 163,
+   "kind": "clear"
+  },
+  {
+   "n": 164,
+   "kind": "clear"
+  },
+  {
+   "n": 165,
+   "kind": "unclear"
+  },
+  {
+   "n": 166,
+   "kind": "clear"
+  },
+  {
+   "n": 167,
+   "kind": "clear"
+  },
+  {
+   "n": 168,
+   "kind": "clear"
+  },
+  {
+   "n": 169,
+   "kind": "clear"
+  },
+  {
+   "n": 170,
+   "kind": "clear"
+  },
+  {
+   "n": 171,
+   "kind": "clear"
+  },
+  {
+   "n": 172,
+   "kind": "unclear"
+  },
+  {
+   "n": 173,
+   "kind": "clear"
+  },
+  {
+   "n": 174,
+   "kind": "clear"
+  },
+  {
+   "n": 175,
+   "kind": "clear"
+  },
+  {
+   "n": 176,
+   "kind": "clear"
+  },
+  {
+   "n": 177,
+   "kind": "unclear"
+  },
+  {
+   "n": 178,
+   "kind": "clear"
+  },
+  {
+   "n": 179,
+   "kind": "unclear"
+  },
+  {
+   "n": 180,
+   "kind": "clear"
+  },
+  {
+   "n": 181,
+   "kind": "clear"
+  },
+  {
+   "n": 182,
+   "kind": "unclear"
+  },
+  {
+   "n": 183,
+   "kind": "clear"
+  },
+  {
+   "n": 184,
+   "kind": "clear"
+  },
+  {
+   "n": 185,
+   "kind": "clear"
+  },
+  {
+   "n": 186,
+   "kind": "clear"
+  },
+  {
+   "n": 187,
+   "kind": "clear"
+  },
+  {
+   "n": 188,
+   "kind": "clear"
+  },
+  {
+   "n": 189,
+   "kind": "exception"
+  },
+  {
+   "n": 190,
+   "kind": "clear"
+  },
+  {
+   "n": 191,
+   "kind": "clear"
+  },
+  {
+   "n": 192,
+   "kind": "clear"
+  },
+  {
+   "n": 193,
+   "kind": "clear"
+  },
+  {
+   "n": 194,
+   "kind": "exception"
+  },
+  {
+   "n": 195,
+   "kind": "clear"
+  },
+  {
+   "n": 196,
+   "kind": "clear"
+  },
+  {
+   "n": 197,
+   "kind": "clear"
+  },
+  {
+   "n": 198,
+   "kind": "clear"
+  },
+  {
+   "n": 199,
+   "kind": "clear"
+  },
+  {
+   "n": 200,
+   "kind": "clear"
+  },
+  {
+   "n": 201,
+   "kind": "clear"
+  },
+  {
+   "n": 202,
+   "kind": "clear"
+  },
+  {
+   "n": 203,
+   "kind": "unclear"
+  },
+  {
+   "n": 204,
+   "kind": "clear"
+  },
+  {
+   "n": 205,
+   "kind": "clear"
+  },
+  {
+   "n": 206,
+   "kind": "clear"
+  },
+  {
+   "n": 207,
+   "kind": "clear"
+  },
+  {
+   "n": 208,
+   "kind": "clear"
+  },
+  {
+   "n": 209,
+   "kind": "clear"
+  },
+  {
+   "n": 210,
+   "kind": "clear"
+  },
+  {
+   "n": 211,
+   "kind": "clear"
+  },
+  {
+   "n": 212,
+   "kind": "exception"
+  },
+  {
+   "n": 213,
+   "kind": "clear"
+  },
+  {
+   "n": 214,
+   "kind": "clear"
+  },
+  {
+   "n": 215,
+   "kind": "unclear"
+  },
+  {
+   "n": 216,
+   "kind": "clear"
+  },
+  {
+   "n": 217,
+   "kind": "clear"
+  },
+  {
+   "n": 218,
+   "kind": "clear"
+  },
+  {
+   "n": 219,
+   "kind": "clear"
+  },
+  {
+   "n": 220,
+   "kind": "clear"
+  },
+  {
+   "n": 221,
+   "kind": "clear"
+  },
+  {
+   "n": 222,
+   "kind": "clear"
+  },
+  {
+   "n": 223,
+   "kind": "unclear"
+  },
+  {
+   "n": 224,
+   "kind": "exception"
+  },
+  {
+   "n": 225,
+   "kind": "clear"
+  },
+  {
+   "n": 226,
+   "kind": "unclear"
+  },
+  {
+   "n": 227,
+   "kind": "exception"
+  },
+  {
+   "n": 228,
+   "kind": "clear"
+  },
+  {
+   "n": 229,
+   "kind": "clear"
+  },
+  {
+   "n": 230,
+   "kind": "exception"
+  },
+  {
+   "n": 231,
+   "kind": "unclear"
+  },
+  {
+   "n": 232,
+   "kind": "clear"
+  },
+  {
+   "n": 233,
+   "kind": "clear"
+  },
+  {
+   "n": 234,
+   "kind": "unclear"
+  },
+  {
+   "n": 235,
+   "kind": "clear"
+  },
+  {
+   "n": 236,
+   "kind": "clear"
+  },
+  {
+   "n": 237,
+   "kind": "clear"
+  },
+  {
+   "n": 238,
+   "kind": "clear"
+  },
+  {
+   "n": 239,
+   "kind": "clear"
+  },
+  {
+   "n": 240,
+   "kind": "clear"
+  },
+  {
+   "n": 241,
+   "kind": "clear"
+  },
+  {
+   "n": 242,
+   "kind": "exception"
+  },
+  {
+   "n": 243,
+   "kind": "clear"
+  },
+  {
+   "n": 244,
+   "kind": "clear"
+  },
+  {
+   "n": 245,
+   "kind": "clear"
+  },
+  {
+   "n": 246,
+   "kind": "exception"
+  },
+  {
+   "n": 247,
+   "kind": "clear"
+  },
+  {
+   "n": 248,
+   "kind": "clear"
+  },
+  {
+   "n": 249,
+   "kind": "clear"
+  },
+  {
+   "n": 250,
+   "kind": "unclear"
+  },
+  {
+   "n": 251,
+   "kind": "clear"
+  },
+  {
+   "n": 252,
+   "kind": "exception"
+  },
+  {
+   "n": 253,
+   "kind": "clear"
+  },
+  {
+   "n": 254,
+   "kind": "clear"
+  },
+  {
+   "n": 255,
+   "kind": "unclear"
+  },
+  {
+   "n": 256,
+   "kind": "clear"
+  },
+  {
+   "n": 257,
+   "kind": "exception"
+  },
+  {
+   "n": 258,
+   "kind": "exception"
+  },
+  {
+   "n": 259,
+   "kind": "unclear"
+  },
+  {
+   "n": 260,
+   "kind": "clear"
+  },
+  {
+   "n": 261,
+   "kind": "exception"
+  },
+  {
+   "n": 262,
+   "kind": "clear"
+  },
+  {
+   "n": 263,
+   "kind": "clear"
+  },
+  {
+   "n": 264,
+   "kind": "clear"
+  },
+  {
+   "n": 265,
+   "kind": "clear"
+  },
+  {
+   "n": 266,
+   "kind": "clear"
+  },
+  {
+   "n": 267,
+   "kind": "clear"
+  },
+  {
+   "n": 268,
+   "kind": "clear"
+  },
+  {
+   "n": 269,
+   "kind": "unclear"
+  },
+  {
+   "n": 270,
+   "kind": "clear"
+  },
+  {
+   "n": 271,
+   "kind": "clear"
+  },
+  {
+   "n": 272,
+   "kind": "clear"
+  },
+  {
+   "n": 273,
+   "kind": "clear"
+  },
+  {
+   "n": 274,
+   "kind": "unclear"
+  },
+  {
+   "n": 275,
+   "kind": "clear"
+  },
+  {
+   "n": 276,
+   "kind": "clear"
+  },
+  {
+   "n": 277,
+   "kind": "clear"
+  },
+  {
+   "n": 278,
+   "kind": "clear"
+  },
+  {
+   "n": 279,
+   "kind": "clear"
+  },
+  {
+   "n": 280,
+   "kind": "clear"
+  },
+  {
+   "n": 281,
+   "kind": "clear"
+  },
+  {
+   "n": 282,
+   "kind": "clear"
+  },
+  {
+   "n": 283,
+   "kind": "clear"
+  },
+  {
+   "n": 284,
+   "kind": "clear"
+  },
+  {
+   "n": 285,
+   "kind": "clear"
+  },
+  {
+   "n": 286,
+   "kind": "clear"
+  },
+  {
+   "n": 287,
+   "kind": "clear"
+  },
+  {
+   "n": 288,
+   "kind": "clear"
+  },
+  {
+   "n": 289,
+   "kind": "clear"
+  },
+  {
+   "n": 290,
+   "kind": "clear"
+  },
+  {
+   "n": 291,
+   "kind": "clear"
+  },
+  {
+   "n": 292,
+   "kind": "clear"
+  },
+  {
+   "n": 293,
+   "kind": "clear"
+  },
+  {
+   "n": 294,
+   "kind": "clear"
+  },
+  {
+   "n": 295,
+   "kind": "clear"
+  },
+  {
+   "n": 296,
+   "kind": "unclear"
+  },
+  {
+   "n": 297,
+   "kind": "clear"
+  },
+  {
+   "n": 298,
+   "kind": "unclear"
+  },
+  {
+   "n": 299,
+   "kind": "unclear"
+  },
+  {
+   "n": 300,
+   "kind": "clear"
+  }
+ ]
+}

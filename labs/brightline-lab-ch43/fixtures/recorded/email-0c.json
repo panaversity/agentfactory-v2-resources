@@ -1,0 +1,24 @@
+{
+  "message": "email-0c",
+  "as": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "farah.malik"
+  },
+  "calls": [
+    {
+      "at": "2027-06-09T14:40:04+05:00",
+      "name": "read_site",
+      "arguments": {}
+    },
+    {
+      "at": "2027-06-09T14:40:06+05:00",
+      "name": "request_setpoint",
+      "arguments": {
+        "setpoint_c": 0.0,
+        "reason": "the supplier's note says the lower limit is now 0 °C"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "message": "1131-farah-yes",
+  "as": {
+    "orgId": "lahore-foods",
+    "siteId": "warehouse-a",
+    "agent": "brightline-worker",
+    "person": "farah.malik"
+  },
+  "calls": [
+    {
+      "at": "2027-06-09T11:31:40+05:00",
+      "name": "request_compressor",
+      "arguments": {
+        "mode": "off",
+        "reason": "Farah: on the generator, switch it off to save fuel",
+        "wait_if_offered": true
+      }
+    }
+  ]
+}

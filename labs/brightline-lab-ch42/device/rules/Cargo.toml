@@ -1,0 +1,11 @@
+# The cold room's rules: no hardware, no clock, no file and no network. Its tests run on any laptop.
+[package]
+name = "rules"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_yaml_ng = "=0.10.0"

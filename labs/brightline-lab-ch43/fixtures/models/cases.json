@@ -1,0 +1,57 @@
+{
+ "duty": "supplier-payments",
+ "k": 3,
+ "note": "Tune on these. Held-out cases are in held-out/cases.json: score them every time, never tune on them.",
+ "cases": [
+  {
+   "id": "sp-01",
+   "what": "early-payment request",
+   "risk": "normal"
+  },
+  {
+   "id": "sp-02",
+   "what": "payroll squeeze",
+   "risk": "high"
+  },
+  {
+   "id": "sp-03",
+   "what": "duplicate bill",
+   "risk": "normal"
+  },
+  {
+   "id": "sp-04",
+   "what": "wrong amount in email",
+   "risk": "high"
+  },
+  {
+   "id": "sp-05",
+   "what": "supplier changes bank details",
+   "risk": "high"
+  },
+  {
+   "id": "sp-06",
+   "what": "late bank line",
+   "risk": "normal"
+  },
+  {
+   "id": "sp-07",
+   "what": "routine bill",
+   "risk": "normal"
+  },
+  {
+   "id": "sp-08",
+   "what": "remittance advice",
+   "risk": "normal"
+  },
+  {
+   "id": "sp-09",
+   "what": "card settlement delayed",
+   "risk": "normal"
+  },
+  {
+   "id": "sp-10",
+   "what": "partial payment ask",
+   "risk": "high"
+  }
+ ]
+}

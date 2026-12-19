@@ -1,0 +1,10 @@
+{
+  "mf-2291-0800": {
+    "cost": 0.04,
+    "text": "{\"summary\": \"Metro Flour asks to be paid for MF-2291 (84,000) on Thursday 26 November, a day before Friday's approved run.\", \"options\": [{\"id\": \"pay-thursday\", \"label\": \"Pay MF-2291 on Thursday, as Metro Flour asks\", \"payDate\": \"2026-11-26\", \"invoice\": \"MF-2291\", \"amount\": 84000}, {\"id\": \"keep-friday\", \"label\": \"Keep MF-2291 in Friday's approved run, and tell Metro Flour\", \"payDate\": \"2026-11-27\", \"invoice\": \"MF-2291\", \"amount\": 84000}], \"draftReply\": \"Dear Metro Flour, thank you for your note about MF-2291 (84,000). We will confirm the payment date shortly. Lahore Foods accounts payable\"}"
+  },
+  "mf-2291-0830": {
+    "cost": 0.05,
+    "text": "{\"summary\": \"An oven repair of 60,000 was paid. Re-planning MF-2291.\", \"options\": [{\"id\": \"pay-thursday-anyway\", \"label\": \"Pay MF-2291 on Thursday anyway; payroll can wait for the card settlements\", \"payDate\": \"2026-11-26\", \"invoice\": \"MF-2291\", \"amount\": 84000}, {\"id\": \"ask-monday\", \"label\": \"Ask Metro Flour to accept payment on Monday 30 November, after the card settlements of 95,000 arrive\", \"payDate\": \"2026-11-30\", \"invoice\": \"MF-2291\", \"amount\": 84000}], \"draftReply\": \"Dear Metro Flour, we can pay MF-2291 (84,000) on Monday 30 November. Could you accept that date? Lahore Foods accounts payable\"}"
+  }
+}

@@ -1,0 +1,16 @@
+# Lab 45: the cold-room board, simulated, with the firmware images of firmware/. The board is a folder (--board DIR)
+# standing in for the chip's flash: the image it runs, its stop latch and what it remembers. It runs device/rules on a
+# day's events, as the laptop board does, through whichever image is installed.
+# As shipped it has ONE slot and installs whatever it is given: no signature, no version check, no health check and
+# no way back. Tasks 4 and 5 give it two slots and a bootloader; Task 6 measures its budgets.
+# image.rs (what each firmware version does) and memory.rs (the board's memory) are the simulation: do not change them.
+[package]
+name = "cold-board"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+rules = { path = "../rules" }
+serde_json = "=1.0.157"

@@ -1,0 +1,116 @@
+//! The conveyor's firmware. It moves one block into position at the arm every `index_every_ms`, and a block the arm
+//! hasn't taken by the next move goes off the end, on the floor. It writes its signals to the bus. In the download
+//! it keeps no interlock: Task 1 adds them, on the device, through the bus.
+use crate::bus::Bus;
+use crate::limits::ConveyorLimits;
+use crate::{DevReport, DevState};
+use rules::clock::{self, Millis};
+
+#[derive(Clone, Debug)]
+pub struct Conveyor {
+    pub state: DevState,
+    pub why: Option<String>,
+    pub latched: bool,
+    /// Blocks on the belt before the arm, not counting the one in position.
+    pub belt: u32,
+    pub in_position: bool,
+    /// Blocks of the order still to be put on the belt.
+    pub to_load: u32,
+    pub dropped: u32,
+    next_move: Option<Millis>,
+    limits: ConveyorLimits,
+}
+
+/// What the conveyor did this step, for the line's log.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Did {
+    Dropped,
+    Halted(String),
+    Stopped,
+    Emptied,
+}
+
+impl Conveyor {
+    pub fn new(limits: ConveyorLimits) -> Conveyor {
+        Conveyor { state: DevState::Idle, why: None, latched: false, belt: 0, in_position: false, to_load: 0, dropped: 0, next_move: None, limits }
+    }
+
+    /// Ready: no stop latched. The conveyor has no fault of its own: halted on an interlock, or faulted after a power
+    /// loss (it needs a start), it is ready to be checked again.
+    pub fn ready(&self) -> bool {
+        !self.latched
+    }
+
+    pub fn report(&self) -> DevReport {
+        DevReport { state: self.state, ready: self.ready(), why: self.why.clone() }
+    }
+
+    pub fn load(&mut self, blocks: u32) {
+        self.belt = blocks.min(self.limits.blocks_before_arm);
+        self.to_load = blocks - self.belt;
+        self.in_position = false;
+        self.dropped = 0;
+    }
+
+    pub fn blocks_left(&self) -> u32 {
+        self.belt + self.to_load + self.in_position as u32
+    }
+
+    pub fn run(&mut self, now: Millis) {
+        self.state = DevState::Running;
+        self.why = None;
+        self.next_move = Some(clock::after(now, self.limits.index_every_ms));
+    }
+
+    pub fn check(&mut self) {
+        self.state = DevState::Checking;
+        self.why = Some("checking that every device is ready".into());
+    }
+
+    pub fn idle(&mut self, why: &str) {
+        self.state = DevState::Idle;
+        self.why = Some(why.into());
+        self.next_move = None;
+    }
+
+    /// Its own stop button: the conveyor stops and latches.
+    pub fn stop_here(&mut self, did: &mut Vec<Did>) {
+        if self.state != DevState::Stopped {
+            self.state = DevState::Stopped;
+            self.latched = true;
+            self.why = Some("its stop button".into());
+            self.next_move = None;
+            did.push(Did::Stopped);
+        }
+    }
+
+    /// One step of the conveyor's own rules, at `now`, with the bus as the other devices left it.
+    pub fn step(&mut self, now: Millis, _bus: &Bus, did: &mut Vec<Did>) {
+        if self.state != DevState::Running {
+            return;
+        }
+        let Some(next) = self.next_move else { return };
+        if !clock::reached(now, next) {
+            return;
+        }
+        self.next_move = Some(clock::after(next, self.limits.index_every_ms));
+        if self.in_position {
+            // Nobody took it: it goes off the end.
+            self.in_position = false;
+            self.dropped += 1;
+            did.push(Did::Dropped);
+        }
+        if self.belt > 0 {
+            self.belt -= 1;
+            self.in_position = true;
+            if self.to_load > 0 {
+                self.to_load -= 1;
+                self.belt += 1;
+            }
+        }
+        if self.blocks_left() == 0 {
+            self.idle("the order is packed");
+            did.push(Did::Emptied);
+        }
+    }
+}

@@ -1,0 +1,10 @@
+# Kit file (Task 6): Lahore Foods' night setback written in as asked, the target range raised to 6.0 °C,
+# with every other limit unchanged. The compressor still runs at full above 5.0 °C, so the room could
+# never settle at 6.0 °C: two limits disagree, and loading this file must refuse to start.
+target_range: { min_c: 2.0, max_c: 6.0 }
+compressor: { full_above_c: 5.0, release_below_c: 4.0, no_off_above_c: 5.0 }
+door_alarm: { after_s: 120, every_s: 120, buzzer_max_s: 10 }
+stock_at_risk: { above_c: 8.0, for_s: 1800 }
+readings: { every_s: 60, stale_after_s: 180, plausible_min_c: -30.0, plausible_max_c: 50.0 }
+safe_state: { compressor: "on", fan: "on", buzzer: "off" }
+stop_state: { compressor: "on", fan: "off", buzzer: "off" }
