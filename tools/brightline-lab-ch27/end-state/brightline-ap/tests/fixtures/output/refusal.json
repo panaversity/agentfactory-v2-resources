@@ -1,0 +1,16 @@
+{
+  "recorded": false,
+  "scripted": true,
+  "note": "SCRIPTED, NOT RECORDED. Written by hand from the documented shape of a decline: status 200, stop_reason refusal, and content that can be empty. The id, the model and the usage numbers are made up. No model sent this.",
+  "invoice": "INV-8340",
+  "response": {
+    "id": "msg_scripted_refusal_0001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [],
+    "stop_reason": "refusal",
+    "stop_sequence": null,
+    "usage": { "input_tokens": 0, "output_tokens": 0 }
+  }
+}

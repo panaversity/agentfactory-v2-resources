@@ -1,0 +1,13 @@
+*                 @your-github-name
+/src/             @your-github-name
+/py/              @your-github-name
+/plugin/          @your-github-name
+/.github/         @your-github-name
+/servers/          @your-github-name
+/scripts/          @your-github-name
+/.codex/           @your-github-name
+/opencode.jsonc    @your-github-name
+/.mcp.json         @your-github-name
+# The golden set and the suite's threshold are Ana Morales's (Lab 24, Task 1). Your name stands in for hers.
+/data/golden/                 @your-github-name
+/data/golden/threshold.yaml   @your-github-name

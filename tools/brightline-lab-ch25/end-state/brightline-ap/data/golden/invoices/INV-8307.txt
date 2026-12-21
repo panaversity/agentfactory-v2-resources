@@ -1,0 +1,12 @@
+Ohio Valley Electric
+Statement of charges INV-8307
+
+Billed on: 2027-03-01
+Payment terms: Due on receipt
+Your purchase order: PO-7007
+Account: Brightline Wholesale Supply (vendor number V007 in your list)
+
+Goods and services per purchase order PO-7007   $2,411.33
+Charges before tax                       $2,411.33
+Tax                                          $0.00
+Amount due                               $2,411.33

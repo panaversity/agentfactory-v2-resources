@@ -1,0 +1,9 @@
+Lakefront Labels Inc. | Invoice INV-8306
+
+Date: 01/07/2027    Terms: Net 60    PO: PO-7006
+Bill to: Brightline Wholesale Supply, Accounts Payable    Vendor no.: V006
+
+Goods and services per purchase order PO-7006   $1,471.63
+Amount before tax                        $1,471.63
+Sales tax, 7.5%                            $110.37
+Invoice total                            $1,582.00

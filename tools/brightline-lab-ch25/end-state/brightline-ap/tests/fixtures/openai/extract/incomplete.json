@@ -1,0 +1,21 @@
+{
+  "recorded": false,
+  "scripted": true,
+  "note": "SCRIPTED, NOT RECORDED. Written by hand from the documented shape of a cut answer on the Responses API: status incomplete, with incomplete_details.reason max_output_tokens. Its text was written to parse as whole JSON, as the story needs, from the proposed values of INV-8340. The ids and the model are made up. No model sent this.",
+  "response": {
+    "id": "resp_scripted_incomplete_0001",
+    "object": "response",
+    "status": "incomplete",
+    "model": "gpt-6-luna",
+    "incomplete_details": { "reason": "max_output_tokens" },
+    "output": [
+      {
+        "id": "msg_scripted_0002",
+        "type": "message",
+        "role": "assistant",
+        "status": "incomplete",
+        "content": [{ "type": "output_text", "text": "{\"number\":\"INV-8340\",\"vendorId\":\"V001\",\"invoiceDate\":\"2027-04-16\",\"terms\":\"Net 30\",\"poNumber\":null,\"subtotalCents\":248000,\"taxCents\":18600,\"amountCents\":266600}" }]
+      }
+    ]
+  }
+}

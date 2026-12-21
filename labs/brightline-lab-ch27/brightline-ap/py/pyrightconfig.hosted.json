@@ -1,0 +1,6 @@
+{
+  "include": ["brightline_ap/hosted", "tests/test_hosted.py"],
+  "typeCheckingMode": "standard",
+  "venvPath": ".",
+  "venv": ".venv"
+}

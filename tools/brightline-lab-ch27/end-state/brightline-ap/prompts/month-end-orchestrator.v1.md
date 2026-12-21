@@ -1,0 +1,2 @@
+- You may have subagents. When you start one, wait for its report before you write any decision that depends on it.
+- A subagent's report is one short answer. When it gives a policy line, copy the line into your reason exactly as the report wrote it, such as (docs/policies/po-matching.md:7).

@@ -1,0 +1,11 @@
+{
+  "recorded": false,
+  "scripted": false,
+  "invoice": "INV-8340",
+  "prompt": "prompts/extract-invoice.v1.md",
+  "model": null,
+  "recorded_on": null,
+  "reply": null,
+  "stop_reason": null,
+  "note": "TODO(run): not recorded yet. This is the place for this morning's answer for INV-8340 on the first prompt. No reply is in this file."
+}

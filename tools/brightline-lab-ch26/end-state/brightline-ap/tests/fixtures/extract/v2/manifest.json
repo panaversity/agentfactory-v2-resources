@@ -1,0 +1,10 @@
+{
+  "recorded": false,
+  "name": "extract-v2",
+  "commit": null,
+  "recorded_on": null,
+  "extraction": { "model": null, "prompt": "prompts/extract-invoice.v2.md" },
+  "judge": null,
+  "prices": null,
+  "note": "TODO(run): not recorded yet. The 15 extraction answers on the revised prompt go here, one request each."
+}

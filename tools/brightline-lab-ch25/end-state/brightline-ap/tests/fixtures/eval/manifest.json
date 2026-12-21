@@ -1,0 +1,11 @@
+{
+  "recorded": false,
+  "name": "suite",
+  "commit": null,
+  "recorded_on": null,
+  "worker": { "model": null, "prompt": "agents/ap-worker.md", "runner": "Lab 22's SDK worker on the practice connector" },
+  "extraction": { "model": null, "prompt": "prompts/extract-invoice.v1.md" },
+  "judge": null,
+  "prices": null,
+  "note": "TODO(run): not recorded yet. No extraction, answer or verdict is in this folder."
+}

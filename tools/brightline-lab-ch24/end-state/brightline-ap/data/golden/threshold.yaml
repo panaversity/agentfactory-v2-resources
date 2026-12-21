@@ -1,0 +1,12 @@
+# The suite's threshold (Chapter 24). An owned file: only Ana changes it.
+# The suite passes when at least `pass` of `of` cases pass the checks by code, and every case that fails
+# is named under `allowed_to_fail`. A case that is not named there fails the suite, whatever the count.
+#
+# TODO(editor): this file's name, and which case it names, are proposals (the facts file, O24.3 and O24.9).
+# TODO(run): x14 is named because its invoice's layout calls the subtotal a total. Only a recorded
+# run can show that the model reads it that way. If the recorded run fails another case, name that one.
+pass: 40
+of: 41
+allowed_to_fail:
+  - case: x14
+    why: "INV-8317: the total is read as the subtotal"

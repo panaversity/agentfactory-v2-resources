@@ -1,0 +1,16 @@
+MIDWEST PACKAGING CO.
+INVOICE
+
+Invoice number: INV-8301
+Invoice date:   February 1, 2027
+Terms:          Net 30
+Customer:       Brightline Wholesale Supply, Accounts Payable
+Vendor number:  V001 (our number in your vendor list)
+Purchase order: PO-7001
+
+Description                                  Amount
+Goods and services per purchase order PO-7001   $4,488.37
+
+Subtotal                                 $4,488.37
+Sales tax (7.5%)                           $336.63
+Total due                                $4,825.00
