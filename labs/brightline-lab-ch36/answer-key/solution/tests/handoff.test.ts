@@ -45,6 +45,7 @@ describe("two conversations, one month (Task 6)", () => {
     expect([da.text, db.text].filter((t) => t.startsWith("started"))).toHaveLength(1);
     expect([da.text, db.text].filter((t) => t.includes("already running"))).toHaveLength(1);
     await reviewLink(id);
+    expect(await sql(`select n from step_runs where key = $1`, [`${id}:fetch invoices`])).toEqual([{ n: 1 }]); // one Workflow ran
     await conversation("c6b").submit("Where is November's reconciliation?", "op-6c");
     expect((await finish("c6b", "op-6c")).text).toContain("recon-acme-2026-11: waiting_review");
     // While the Workflow runs, the worker still answers about a single invoice.

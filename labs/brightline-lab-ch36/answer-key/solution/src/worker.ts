@@ -13,7 +13,7 @@ import { db } from "./db";
 import { TestClock } from "./test-clock";
 import { coordinator } from "./coordinator";
 import { reconTools } from "./tools/recon-tools";
-import { consumeEvent, hourlyCheck, localParts, previousMonth, processIdFor, processRecord, startOnce } from "./process";
+import { claimStart, consumeEvent, hourlyCheck, localParts, previousMonth, processIdFor, processRecord, startOnce } from "./process";
 import { claimReviewToken, publications } from "./recon";
 import { queueHandler, releaseHeld, webEvents, webhook } from "./webhook";
 import { CLIENTS } from "./contract";
@@ -297,7 +297,8 @@ export async function scheduled(time: number, env: Env) {
     const r = await startOnce(env.RECONCILE, processId, { client: c.id, month, processId });
     await consumeEvent(env, { eventId: `${processId}:started`, processId, kind: "started",
       body: { client: c.id, month, authorizedBy: "schedule", instanceId: processId } });
-    started.push(`${processId}${r.created ? "" : " (already running)"}`);
+    const first = r.created && await claimStart(env, processId);
+    started.push(`${processId}${first ? "" : " (already running)"}`);
   }
   return started;
 }

@@ -5,7 +5,7 @@ import { describe, it, expect } from "vitest";
 import { queueHandler } from "../src/webhook";
 import { scheduled } from "../src/worker";
 import { conversation, finish, postsFor } from "./helpers";
-import { signed, sql } from "./recon-helpers";
+import { reviewLink, signed, sql } from "./recon-helpers";
 
 const event = (id: string, invoice: string) => ({ eventId: id, type: "invoice.created", client: "acme", invoice });
 async function deliver(...bodies: any[]) {
@@ -58,5 +58,8 @@ describe("the schedule", () => {
     expect(await scheduled(Date.parse("2026-12-02T12:00:00Z"), env)).toEqual([]);
     const [p] = await sql(`select status, authorized_by from processes where process_id = $1`, ["recon-acme-2026-11"]);
     expect(p).toMatchObject({ authorized_by: "schedule" });
+    // Wait until both Workflows reach their review. One still working when this file ends can fail the run.
+    await reviewLink("recon-acme-2026-11");
+    await reviewLink("recon-lahore-foods-2026-11");
   });
 });
