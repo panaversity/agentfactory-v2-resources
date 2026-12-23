@@ -1,0 +1,20 @@
+Outcome: An email telling Harbor Books that order 1182 will be late. Done when the new dates, the reason and the next step are in the first three sentences.
+Context: This is for Priya, their buyer, who is planning a store opening. Use the attached notes.
+Format: Under 120 words, in plain language.
+Constraints: Leave out our internal notes. Don't offer a discount. Don't present an estimate as a promise. Draft only. I'll send it.
+
+The files are pasted below.
+
+--- carrier-and-office-notes.txt ---
+Notes on order 1182, Harbor Books (buyer: Priya Raman)
+
+Order: 40 shelf units and 12 display tables. Promised for Friday, January 15.
+
+Carrier's message, January 13:
+"Truck broke down in Toledo. The 40 shelf units are now on another truck and will be delivered on Tuesday, January 19, between 9 am and noon. The 12 display tables were not on this truck. They leave our depot on January 20 and should arrive by Friday, January 22. That second date is an estimate."
+
+Office notes, internal:
+- This is the third late delivery by this carrier this quarter. Sam wants to drop them in March.
+- Our margin on this order is 11 percent, so no discount.
+- Someone must be at the store to sign for the delivery. Priya needs to confirm who, by the end of Friday, January 15.
+- Priya told Sam that the store opens on Saturday, January 23.

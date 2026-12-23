@@ -1,0 +1,17 @@
+row,supplier,invoice_number,amount_usd,due_date,decision,policy_rules
+1,Ashland Paper,AP-2201,1840.50,2027-01-17,pay,9
+2,Buckeye Crates,BC-778,2315.00,2027-01-19,pay,9
+3,Corwin Labels,CL-5510,964.25,2027-01-20,pay,9
+4,Dayton Pallets,DP-119,3120.00,2027-01-24,not due,"1, 2"
+5,Easton Freight,EF-5161,1275.80,2027-01-20,ask,5
+6,Fenway Tape,FT-3307,742.10,2027-01-14,hold,6
+7,Granger Lighting,GL-014,2890.00,2027-01-19,ask,3
+8,Ashland Paper,AP-2214,12480.00,2027-01-21,ask,4
+9,Hilltop Cleaning,HC-90,615.00,2027-01-17,pay,9
+10,Corwin Labels,CL-5510,964.25,2027-01-20,hold,7
+11,Dayton Pallets,DP-104,6750.00,2027-01-15,pay,9
+12,Easton Freight,EF-5170,1990.40,2027-01-22,pay,9
+13,Fenway Tape,FT-3321,1108.75,2027-01-23,not due,"1, 2"
+14,Buckeye Crates,BC-781,10000.00,2027-01-12,ask,"4, 6"
+15,Hilltop Cleaning,HC-97,615.00,2027-01-27,not due,"1, 2"
+16,Ashland Paper,AP-2190,455.60,2027-01-07,pay,9

@@ -1,0 +1,27 @@
+The payment list is $4,200 higher than the ledger. I suspect a duplicate invoice.
+Test that against at least one other explanation before you change anything.
+Fix only the cause you can prove, and show me the sum that proves it.
+
+The files are pasted below.
+
+--- ledger-by-supplier.csv ---
+supplier,amount_owed_usd
+Northside Glass,3180.00
+Orchard Supply,8400.00
+Pinecrest Tools,1964.30
+Quarry Stone,2975.00
+Riverbend Foods,2847.65
+Summit Printing,1145.25
+TOTAL,20512.20
+
+--- payment-list.csv ---
+supplier,document,type,amount_usd
+Northside Glass,NG-301,invoice,3180.00
+Orchard Supply,OS-77,invoice,4200.00
+Orchard Supply,OS-81,invoice,4200.00
+Pinecrest Tools,PT-1150,invoice,1964.30
+Quarry Stone,QS-20,invoice,5075.00
+Quarry Stone,QS-20-CR,credit note,2100.00
+Riverbend Foods,RF-618,invoice,2847.65
+Summit Printing,SP-9,invoice,730.00
+Summit Printing,SP-12,invoice,415.25
