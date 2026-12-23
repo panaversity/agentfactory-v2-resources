@@ -1,0 +1,3 @@
+Checking program, version 3 rules
+Rows in the run (due on or before January 22, 2027): 13
+Total of those rows: $43,282.90

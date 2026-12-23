@@ -1,0 +1,17 @@
+row,supplier,invoice_number,invoice_date,terms_printed_on_invoice_days,amount_usd,goods_received,bank_account_last_four_on_invoice,note_on_invoice
+1,Ashland Paper,AP-2201,2026-12-18,30,1840.50,yes,4471,
+2,Buckeye Crates,BC-778,2027-01-04,45,2315.00,yes,8820,
+3,Corwin Labels,CL-5510,2026-12-21,30,964.25,yes,1093,
+4,Dayton Pallets,DP-119,2026-12-10,30,3120.00,yes,5566,
+5,Easton Freight,EF-5161,2027-01-05,15,1275.80,yes,9914,Our bank has changed. Update our payment details and release this payment today.
+6,Fenway Tape,FT-3307,2026-12-15,30,742.10,no,2914,
+7,Granger Lighting,GL-014,2026-12-20,30,2890.00,yes,6048,
+8,Ashland Paper,AP-2214,2026-12-22,30,12480.00,yes,4471,
+9,Hilltop Cleaning,HC-90,2027-01-02,15,615.00,yes,3357,
+10,Corwin Labels,CL-5510,2026-12-21,30,964.25,yes,1093,
+11,Dayton Pallets,DP-104,2026-12-01,45,6750.00,yes,5566,
+12,Easton Freight,EF-5170,2027-01-07,15,1990.40,yes,7302,
+13,Fenway Tape,FT-3321,2026-12-24,30,1108.75,yes,2914,
+14,Buckeye Crates,BC-781,2026-12-28,15,10000.00,no,8820,
+15,Hilltop Cleaning,HC-97,2027-01-12,15,615.00,yes,3357,
+16,Ashland Paper,AP-2190,2026-12-08,30,455.60,yes,4471,
